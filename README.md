@@ -1,53 +1,54 @@
-# Hortus Logbook — Carnet de bord du jardin
+# Hortus Logbook
 
-Application Android pour tenir le journal de son potager et de son jardin : semis, plantations, récoltes, plan du jardin, conseils de culture et statistiques. Sans publicité.
+🇫🇷 [Version française](README.fr.md)
 
-*An Android garden logbook app: sowing, planting, harvests, garden plan, growing advice and statistics. Ad-free, available in English, French, German, Spanish, Italian and Portuguese.*
+An Android app to keep a logbook of your vegetable patch and garden: sowing, planting, harvests, garden plan, growing advice and statistics. Ad-free, available in English, French, German, Spanish, Italian and Portuguese.
 
-## Fonctionnalités
+## Features
 
-- **Calendrier** des activités : semis, plantation, rempotage, arrosage, floraison, récolte, amendement, traitement, taille, multiplication, achat
-- **Journal** des activités passées et liste **À faire** des activités prévues, avec rappels par notification
-- **Fiches plantes** annuelles (graines) et vivaces : périodes de culture, photos, notes, prix
-- **Scan de sachets de graines** (OCR) et identification de plantes par photo (PlantNet)
-- **Plan du jardin** : parcelles, allées et emplacements des plantes
-- **Assistant** : rotation des cultures, associations de plantes, tâches en retard
-- **Récoltes, budget et statistiques** : tendances, classements, économies réalisées
-- **Notes**, recherche globale, export PDF, sauvegarde et restauration JSON, synchronisation avec l'agenda Android
-- Thème clair et sombre, 6 langues
+- **Activity calendar**: sowing, planting, repotting, watering, flowering, harvest, soil amendment, treatment, pruning, propagation, purchase
+- **Log** of past activities and **To-do** list of planned ones, with notification reminders
+- **Plant records** for annuals (seeds) and perennials: growing periods, photos, notes, prices
+- **Seed packet scanning** (OCR) and plant identification from a photo (PlantNet)
+- **Garden plan**: beds, paths and plant locations
+- **Assistant**: crop rotation, companion planting, overdue tasks
+- **Harvests, budget and statistics**: trends, rankings, money saved
+- **Notes**, global search, PDF export, JSON backup and restore, sync with the Android calendar
+- Light and dark themes, 6 languages
 
-## Compiler le projet
+## Building the project
 
-Prérequis : [Android Studio](https://developer.android.com/studio) récent (JDK 17 inclus) et le SDK Android 36.
+Requirements: a recent [Android Studio](https://developer.android.com/studio) (bundles JDK 17) and Android SDK 36.
 
-1. Cloner le dépôt et l'ouvrir dans Android Studio.
-2. **Firebase** : le build attend un fichier `app/google-services.json`, qui n'est pas versionné. Créez un projet Firebase gratuit avec une application Android `com.hortusapp.hortuslogbook`, puis placez le fichier téléchargé dans `app/`.
-3. **PlantNet** (facultatif) : pour l'identification de plantes par photo, ajoutez votre clé API [PlantNet](https://my.plantnet.org/) dans `local.properties` :
+1. Clone the repository and open it in Android Studio.
+2. **Firebase**: the build expects an `app/google-services.json` file, which is not versioned. Create a free Firebase project with an Android app whose package name is `com.hortusapp.hortuslogbook`, then put the downloaded file in `app/`.
+3. **PlantNet** (optional): for plant identification from photos, add your [PlantNet](https://my.plantnet.org/) API key to `local.properties`:
    ```properties
-   plantnet.api.key=VOTRE_CLE
+   plantnet.api.key=YOUR_KEY
    ```
-   Sans clé, l'application fonctionne, seule l'identification PlantNet est indisponible.
-4. Lancer la configuration `app` (build *debug*).
+   Without a key, the app works normally; only PlantNet identification is unavailable.
+4. Run the `app` configuration (*debug* build).
 
-En ligne de commande :
+From the command line:
 
 ```bash
-./gradlew :app:assembleDebug        # APK de debug
-./gradlew :app:testDebugUnitTest    # tests unitaires
+./gradlew :app:assembleDebug        # debug APK
+./gradlew :app:testDebugUnitTest    # unit tests
+./gradlew :app:connectedDebugAndroidTest  # instrumented tests (device or emulator connected)
 ```
 
-## Technologies
+## Tech stack
 
-Kotlin, vues XML avec ViewBinding, architecture MVVM, Room, Hilt, Coroutines/Flow, WorkManager, DataStore, ML Kit (OCR), MPAndroidChart, iText (PDF), Glide, Firebase (Analytics, Crashlytics).
+Kotlin, XML views with ViewBinding, MVVM architecture, Room, Hilt, Coroutines/Flow, WorkManager, DataStore, ML Kit (OCR), MPAndroidChart, iText (PDF), Glide, Firebase (Analytics, Crashlytics).
 
-## Contribuer
+## Contributing
 
-Les rapports de bugs, suggestions et pull requests sont les bienvenus. Ouvrez d'abord une *issue* pour discuter des changements importants.
+Bug reports, suggestions and pull requests are welcome. For significant changes, please open an *issue* first to discuss them. Issues can be written in English or French.
 
-## Licence
+## License
 
 Copyright © 2025-2026 Aleskandr33
 
-Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la **GNU General Public License version 3**, telle que publiée par la Free Software Foundation. Il est distribué dans l'espoir qu'il sera utile, mais **sans aucune garantie**. Voir le fichier [LICENSE](LICENSE) pour le texte complet.
+This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License version 3** as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but **without any warranty**. See the [LICENSE](LICENSE) file for the full text.
 
-Les icônes de navigation proviennent de [Material Symbols](https://fonts.google.com/icons) (Google), distribuées sous [licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Navigation icons come from [Material Symbols](https://fonts.google.com/icons) (Google), distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
