@@ -24,7 +24,7 @@ class PerennialRepository(private val perennialDao: PerennialDao) {
     suspend fun deletePerennial(perennial: Perennial) {
         try {
             perennial.photoPath?.let { PhotoUtils.deletePhoto(it) }
-            perennialDao.deletePerennial(perennial)
+            perennialDao.deletePerennialAndPlacements(perennial)
         } catch (e: Exception) {
             throw e
         }

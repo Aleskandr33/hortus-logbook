@@ -171,4 +171,46 @@ class PerennialDaoTest {
         assertEquals("Plante aromatique méditerranéenne", perennial.notes)
         assertTrue(perennial.syncToCalendar)
     }
+
+    @Test
+    fun deletePerennialAndPlacements_removesItFromGardenPlan() = runTest {
+        val placementDao = database.plantPlacementDao()
+        val planId = database.gardenPlanDao().insertGardenPlan(
+            GardenPlan(name = "Jardin", widthCm = 500, heightCm = 300)
+        ).toInt()
+        val plotId = database.gardenPlotDao().insertPlot(
+            GardenPlot(
+                gardenPlanId = planId, name = "Verger", shapeKey = "RECTANGLE",
+                xPosition = 0f, yPosition = 0f, widthCm = 400, heightCm = 200
+            )
+        ).toInt()
+
+        val appleId = dao.insertPerennial(
+            Perennial(name = "Pommier", typeKey = "TREE", periods = emptyList(), syncToCalendar = false)
+        ).toInt()
+        val pearId = dao.insertPerennial(
+            Perennial(name = "Poirier", typeKey = "TREE", periods = emptyList(), syncToCalendar = false)
+        ).toInt()
+
+        fun placementFor(perennialId: Int, name: String, x: Float) = PlantPlacement(
+            gardenPlotId = plotId, perennialId = perennialId, name = name,
+            xPosition = x, yPosition = 50f, widthCm = 100, heightCm = 100
+        )
+        placementDao.insertPlacement(placementFor(appleId, "Pommier", 50f))
+        placementDao.insertPlacement(placementFor(appleId, "Pommier", 200f))
+        placementDao.insertPlacement(placementFor(pearId, "Poirier", 300f))
+
+        val apple = dao.getPerennialById(appleId).first()!!
+        dao.deletePerennialAndPlacements(apple)
+
+        assertNull("La vivace doit être supprimée", dao.getPerennialById(appleId).first())
+        assertTrue(
+            "Tous ses emplacements doivent être retirés du plan",
+            placementDao.getPlacementsForPerennial(appleId).first().isEmpty()
+        )
+        assertEquals(
+            "Les autres vivaces restent sur le plan",
+            1, placementDao.getPlacementsForPerennial(pearId).first().size
+        )
+    }
 }

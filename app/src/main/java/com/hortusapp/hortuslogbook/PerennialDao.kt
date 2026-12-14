@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
@@ -39,6 +40,19 @@ interface PerennialDao {
 
     @Delete
     suspend fun deletePerennial(perennial: Perennial)
+
+    @Query("DELETE FROM plant_placements WHERE perennial_id = :perennialId")
+    suspend fun deletePlacementsForPerennial(perennialId: Int)
+
+    /**
+     * Supprime la vivace du catalogue et la retire de tous les plans du jardin,
+     * en une seule transaction.
+     */
+    @Transaction
+    suspend fun deletePerennialAndPlacements(perennial: Perennial) {
+        deletePlacementsForPerennial(perennial.id)
+        deletePerennial(perennial)
+    }
 
     @Query("""
         SELECT DISTINCT type_key

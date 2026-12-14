@@ -1254,7 +1254,25 @@ class GardenPlanFragment : Fragment() {
             .setView(dialogView)
             .setPositiveButton(R.string.close, null)
             .create()
-            
+
+        // Le retrait du plan ne dépend pas de la fiche de la vivace : il doit rester
+        // possible même si la plante a été supprimée du catalogue entre-temps.
+        deleteButton.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.delete_perennial)
+                .setMessage(getString(R.string.delete_confirmation_perennial_placement, placement.name))
+                .setPositiveButton(R.string.delete) { _, _ ->
+                    lifecycleScope.launch {
+                        // Supprimer uniquement le placement, pas la plante vivace elle-même
+                        viewModel.deletePlantPlacement(placement.id)
+                        refreshPlacements()
+                        dialog.dismiss()
+                    }
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+
         // Obtenir la référence à la plante vivace complète de manière asynchrone
         lifecycleScope.launch {
             try {
@@ -1337,36 +1355,18 @@ class GardenPlanFragment : Fragment() {
                         )
                         perennialDialog.show()
                     }
-                    
-                    // Configurer le bouton de suppression
-                    deleteButton.setOnClickListener {
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(R.string.delete_perennial)
-                            .setMessage(getString(R.string.delete_confirmation_perennial_placement, perennial.name))
-                            .setPositiveButton(R.string.delete) { _, _ ->
-                                lifecycleScope.launch {
-                                    // Supprimer uniquement le placement, pas la plante vivace elle-même
-                                    viewModel.deletePlantPlacement(placement.id)
-                                    refreshPlacements()
-                                }
-                            }
-                            .setNegativeButton(R.string.cancel, null)
-                            .show()
-                    }
                 } else {
-                    // Désactiver les boutons si la plante n'a pas été trouvée
+                    // Plante supprimée du catalogue : seuls les boutons qui ont besoin
+                    // de sa fiche sont désactivés, le retrait du plan reste possible
                     historyButton.isEnabled = false
                     statsButton.isEnabled = false
                     editButton.isEnabled = false
-                    deleteButton.isEnabled = false
                 }
             } catch (e: Exception) {
                 android.util.Log.e("GardenPlanFragment", "Erreur lors de la récupération de la plante: ${e.message}", e)
-                // Désactiver les boutons en cas d'erreur
                 historyButton.isEnabled = false
                 statsButton.isEnabled = false
                 editButton.isEnabled = false
-                deleteButton.isEnabled = false
             }
         }
         
