@@ -95,7 +95,6 @@ android {
         compose = false
     }
 
-    @Suppress("UnstableApiUsage")
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -139,9 +138,6 @@ dependencies {
     // Room Database
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    implementation(libs.androidx.datastore)
-    implementation(libs.androidx.datastore)
-    implementation(libs.androidx.datastore)
     implementation(libs.transport.api)
     ksp(libs.androidx.room.compiler)
 
@@ -154,8 +150,7 @@ dependencies {
     implementation(libs.places)
 
     // Data storage & serialization
-    implementation("androidx.datastore:datastore-preferences:1.0.0")
-    implementation("androidx.datastore:datastore-core:1.0.0") 
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
 
     // Charts & PDF
@@ -188,9 +183,6 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.test.core)
-    testImplementation(libs.androidx.junit)
-    testImplementation(libs.androidx.core.testing)
-    testImplementation(libs.kotlinx.coroutines.test)
 
     // Android Test
     androidTestImplementation(libs.androidx.junit)
