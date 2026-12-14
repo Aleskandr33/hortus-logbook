@@ -507,6 +507,7 @@
     <string name="pdf_harvests_title">Ernten %d</string>
     <string name="language_system">System</string>
     <string name="icons_credits">Icons erstellt von Tanah Basah – Flaticon</string>
+    <string name="license_info">Freie Software unter der GNU GPL v3</string>
 
 
     <!-- Notifications -->

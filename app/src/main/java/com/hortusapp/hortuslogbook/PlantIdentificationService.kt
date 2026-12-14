@@ -61,9 +61,6 @@ class PlantIdentificationService @Inject constructor(
                 return@withContext PlantIdentificationResult.Error("Fichier image introuvable")
             }
 
-            android.util.Log.d("PlantNet", "Clé API utilisée: '${API_KEY}' (longueur=${API_KEY.length})")
-            android.util.Log.d("PlantNet", "URL: $BASE_URL?api-key=$API_KEY&lang=fr&nb-results=$MAX_SUGGESTIONS")
-
             val requestBody = MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
                 .addFormDataPart(

@@ -516,6 +516,7 @@
     <string name="pdf_harvests_title">Raccolti %d</string>
     <string name="language_system">Sistema</string>
     <string name="icons_credits">Icone create da Tanah Basah – Flaticon</string>
+    <string name="license_info">Software libero con licenza GNU GPL v3</string>
 
 
     <!-- Notifications -->

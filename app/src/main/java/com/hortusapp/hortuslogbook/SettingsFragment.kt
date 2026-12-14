@@ -60,6 +60,7 @@ class SettingsFragment : Fragment() {
         setupCurrencySelection()
         setupVersionInfo()
         setupIconsCredits()
+        setupLicenseInfo()
         setupOnboardingButton()
         setupBackupOptions()
         setupPrivacySettings()
@@ -570,6 +571,13 @@ class SettingsFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
             binding.versionTextView.text = getString(R.string.version_unknown)
+        }
+    }
+
+    private fun setupLicenseInfo() {
+        binding.licenseTextView.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html"))
+            startActivity(intent)
         }
     }
 

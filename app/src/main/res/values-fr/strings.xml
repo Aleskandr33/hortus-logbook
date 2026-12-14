@@ -616,6 +616,7 @@
     <string name="harvests_menu_title">Récoltes</string>
     <string name="notes_menu_title">Notes</string>
     <string name="icons_credits">Icônes créées par Tanah Basah – Flaticon</string>
+    <string name="license_info">Logiciel libre sous licence GNU GPL v3</string>
 
     <string name="add_new_item">Ajouter un nouvel élément</string>
     <string name="would_you_like_to_add_seed">Voulez-vous ajouter une nouvelle graine ?</string>
