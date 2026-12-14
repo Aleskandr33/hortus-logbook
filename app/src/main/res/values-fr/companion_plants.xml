@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Aubergine</string>
+    <string name="plant_broccoli">Brocoli</string>
+    <string name="plant_cauliflower">Chou-fleur</string>
+    <string name="plant_beet">Betterave</string>
+    <string name="plant_melon">Melon</string>
+    <string name="plant_mint">Menthe</string>
+    <string name="plant_dill">Aneth</string>
+    <string name="plant_marjoram">Marjolaine</string>
+    <string name="plant_tarragon">Estragon</string>
+    <string name="plant_parsley">Persil</string>
+    <string name="plant_borage">Bourrache</string>
+    <string name="plant_chamomile">Camomille</string>
+    <string name="plant_summer_savory">Sarriette</string>
+    <string name="plant_watermelon">Pastèque</string>
+    <string name="plant_cantaloupe">Cantaloup</string>
+    <string name="plant_brussels_sprouts">Choux de Bruxelles</string>
+    <string name="plant_kohlrabi">Chou-rave</string>
+    <string name="plant_apple_trees">Pommiers</string>
+    <string name="plant_grapes">Raisin</string>
+    <string name="plant_raspberry">Framboise</string>
+    <string name="plant_comfrey">Consoude</string>
+    <string name="plant_aster">Aster</string>
+    <string name="plant_sweet_alyssum">Alysse odorant</string>
+    <string name="plant_geranium">Géranium</string>
+    <string name="plant_petunia">Pétunia</string>
+    <string name="plant_hyssop">Hysope</string>
+    <string name="plant_kale">Chou frisé</string>
+    <string name="plant_caraway">Carvi</string>
+    <string name="plant_field_mustard">Moutarde des champs</string>
+    <string name="plant_bush_bean">Haricot nain</string>
+    <string name="plant_pole_bean">Haricot à rames</string>
+    <string name="plant_berry_bushes">Arbustes à baies</string>
+</resources>

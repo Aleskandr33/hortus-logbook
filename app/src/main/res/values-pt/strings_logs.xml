@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garden Plan Logs -->
+    <string name="log_path_dialog_opening">Abrindo diálogo de caminho</string>
+    <string name="log_plan_selected">Plano selecionado: %1$d com %2$d canteiros</string>
+    <string name="log_path_dialog_closed">Diálogo de caminho fechado - atualização forçada</string>
+    <string name="log_refreshing_placements">Atualizando colocações</string>
+    <string name="log_db_pause">Pausando para permitir que as operações do banco de dados sejam concluídas</string>
+    <string name="log_data_retrieved">Dados recuperados: %1$d colocações (%2$d perenes, %3$d anuais, %4$d caminhos)</string>
+    <string name="log_path_found">CAMINHO encontrado: id=%1$d, nome=%2$s, textura=%3$s, posição=(%4$.1f, %5$.1f), dimensões=%6$dx%7$d</string>
+    <string name="log_no_path_found">NENHUM CAMINHO encontrado no banco de dados!</string>
+    <string name="log_map_created">Mapa criado com %1$d canteiros</string>
+    <string name="log_placements_updated">Colocações atualizadas na visualização</string>
+    <string name="log_view_redrawn">Visualização redesenhada</string>
+    <string name="log_plan_reloaded">Plano recarregado: %1$d</string>
+    <string name="log_refresh_error">Erro durante a atualização: %1$s</string>
+    <string name="log_path_dialog_error">Erro criando diálogo: %1$s</string>
+    <string name="log_path_dialog_unhandled_exception">Exceção não tratada em showAddPathDialog: %1$s</string>
+    <string name="log_double_click_plot">Duplo clique no canteiro detectado, abrindo editor</string>
+    <string name="log_double_click_placement">Duplo clique na colocação detectado, abrindo editor</string>
+    <string name="log_placement_dropped">Colocação solta: id=%1$d, tipo=%2$s, nova posição=(%3$.1f, %4$.1f)</string>
+    <string name="log_placement_using_move_element">Usando moveElement para mover o %1$s</string>
+    <string name="log_placement_using_update">Usando updatePlantPlacement para a colocação</string>
+    <string name="log_path_update">Atualizando caminho: id=%1$d, nome=%2$s, nova textura=%3$s</string>
+    <string name="log_mark_crop_error">Erro marcando e removendo cultura: %1$s</string>
+</resources>

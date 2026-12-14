@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Aubergine</string>
+    <string name="plant_broccoli">Brokkoli</string>
+    <string name="plant_cauliflower">Blumenkohl</string>
+    <string name="plant_beet">Rote Bete</string>
+    <string name="plant_melon">Melone</string>
+    <string name="plant_mint">Minze</string>
+    <string name="plant_dill">Dill</string>
+    <string name="plant_marjoram">Majoran</string>
+    <string name="plant_tarragon">Estragon</string>
+    <string name="plant_parsley">Petersilie</string>
+    <string name="plant_borage">Borretsch</string>
+    <string name="plant_chamomile">Kamille</string>
+    <string name="plant_summer_savory">Bohnenkraut</string>
+    <string name="plant_watermelon">Wassermelone</string>
+    <string name="plant_cantaloupe">Cantaloupe</string>
+    <string name="plant_brussels_sprouts">Rosenkohl</string>
+    <string name="plant_kohlrabi">Kohlrabi</string>
+    <string name="plant_apple_trees">Apfelbäume</string>
+    <string name="plant_grapes">Weintrauben</string>
+    <string name="plant_raspberry">Himbeere</string>
+    <string name="plant_comfrey">Beinwell</string>
+    <string name="plant_aster">Aster</string>
+    <string name="plant_sweet_alyssum">Duftsteinrich</string>
+    <string name="plant_geranium">Geranium</string>
+    <string name="plant_petunia">Petunie</string>
+    <string name="plant_hyssop">Ysop</string>
+    <string name="plant_kale">Grünkohl</string>
+    <string name="plant_caraway">Kümmel</string>
+    <string name="plant_field_mustard">Ackersenf</string>
+    <string name="plant_bush_bean">Buschbohne</string>
+    <string name="plant_pole_bean">Stangenbohne</string>
+    <string name="plant_berry_bushes">Beerensträucher</string>
+</resources>

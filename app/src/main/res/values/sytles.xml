@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="CustomCategoryCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_margin">8dp</item>
+        <item name="contentPadding">16dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceVariant</item>
+    </style>
+
+    <!-- Style pour les chips de filtre avec point -->
+    <style name="Widget.Material3.Chip.Filter.Dot" parent="Widget.Material3.Chip.Filter">
+        <item name="chipIconSize">8dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="iconStartPadding">0dp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="closeIconVisible">false</item>
+    </style>
+
+    <style name="ActionIconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="tint">@color/on_surface</item>
+    </style>
+
+
+
+</resources>

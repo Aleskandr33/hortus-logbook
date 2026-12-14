@@ -1,0 +1,31 @@
+# --- Android Studio / IntelliJ ---
+*.iml
+/.idea/
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+
+# --- Gradle / Kotlin ---
+.gradle/
+.kotlin/
+build/
+
+# --- Configuration locale et secrets (ne jamais committer) ---
+local.properties
+google-services.json
+*.jks
+*.keystore
+*.p12
+keystore.properties
+.env*
+
+# --- Artefacts de build signés (release, staging) ---
+*.apk
+*.aab
+*.dm
+/app/release/
+/app/staging/
+
+# --- Claude Code (paramètres locaux) ---
+.claude/settings.local.json

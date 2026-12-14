@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Tronc d'arbre -->
+    <path
+        android:fillColor="#8B4513"
+        android:pathData="M12,22L12,13L12,22z" 
+        android:strokeWidth="2"
+        android:strokeColor="#5D4037"/>
+    
+    <!-- Feuillage en forme de triangle -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M12,2 L4,13 L20,13 Z" />
+        
+    <!-- Deuxième niveau de feuillage -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M12,6 L6,13 L18,13 Z" />
+        
+    <!-- Signe plus dans le coin -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M19,5L21,5L21,3L19,3L19,1L17,1L17,3L15,3L15,5L17,5L17,7L19,7L19,5z" />
+</vector>

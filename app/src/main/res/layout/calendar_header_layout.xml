@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- En-tête mois + année cliquable + toggle semaine/mois -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <TextView
+            android:id="@+id/headerTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Janvier" />
+
+        <TextView
+            android:id="@+id/yearTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textSize="18sp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:drawableEnd="@drawable/ic_dropdown_arrow"
+            android:drawablePadding="4dp"
+            tools:text="2025" />
+
+        <ImageButton
+            android:id="@+id/todayButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/go_to_today"
+            android:padding="6dp"
+            android:src="@drawable/ic_today"
+            android:visibility="gone"
+            tools:ignore="ImageContrastCheck" />
+
+        <ImageButton
+            android:id="@+id/calendarViewToggle"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/toggle_calendar_view"
+            android:padding="6dp"
+            android:src="@drawable/ic_calendar_week"
+            tools:ignore="ImageContrastCheck" />
+
+    </LinearLayout>
+
+    <!-- Jours de la semaine -->
+    <LinearLayout
+        android:id="@+id/daysOfWeekContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="0dp"
+        android:paddingBottom="4dp" />
+
+</LinearLayout>

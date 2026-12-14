@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/plantDetailsTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceHeadline6"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="16dp"
+        android:text="Plant Name" />
+
+    <TextView
+        android:id="@+id/plantingDateText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceBody1"
+        android:gravity="center"
+        android:paddingBottom="16dp"
+        android:text="Planting date: 01/01/2023" />
+        
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp">
+
+        <ImageButton
+            android:id="@+id/buttonHistory"
+            style="@style/ActionIconButton"
+            app:srcCompat="@drawable/historique"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/view_history"/>
+
+        <ImageButton
+            android:id="@+id/buttonStats"
+            style="@style/ActionIconButton"
+            app:srcCompat="@drawable/statistiques"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/see_statistics"/>
+
+        <ImageButton
+            android:id="@+id/buttonEdit"
+            style="@style/ActionIconButton"
+            android:contentDescription="@string/edit_button"
+            app:srcCompat="@drawable/edition"
+            android:layout_marginEnd="16dp"/>
+
+        <ImageButton
+            android:id="@+id/buttonDelete"
+            style="@style/ActionIconButton"
+            android:contentDescription="@string/delete_button"
+            app:srcCompat="@drawable/poubelle" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Melanzana</string>
+    <string name="plant_broccoli">Broccolo</string>
+    <string name="plant_cauliflower">Cavolfiore</string>
+    <string name="plant_beet">Barbabietola</string>
+    <string name="plant_melon">Melone</string>
+    <string name="plant_mint">Menta</string>
+    <string name="plant_dill">Aneto</string>
+    <string name="plant_marjoram">Maggiorana</string>
+    <string name="plant_tarragon">Dragoncello</string>
+    <string name="plant_parsley">Prezzemolo</string>
+    <string name="plant_borage">Borragine</string>
+    <string name="plant_chamomile">Camomilla</string>
+    <string name="plant_summer_savory">Santoreggia</string>
+    <string name="plant_watermelon">Anguria</string>
+    <string name="plant_cantaloupe">Melone cantalupo</string>
+    <string name="plant_brussels_sprouts">Cavoletti di Bruxelles</string>
+    <string name="plant_kohlrabi">Cavolo rapa</string>
+    <string name="plant_apple_trees">Meli</string>
+    <string name="plant_grapes">Uva</string>
+    <string name="plant_raspberry">Lampone</string>
+    <string name="plant_comfrey">Consolida</string>
+    <string name="plant_aster">Astro</string>
+    <string name="plant_sweet_alyssum">Alisso</string>
+    <string name="plant_geranium">Geranio</string>
+    <string name="plant_petunia">Petunia</string>
+    <string name="plant_hyssop">Issopo</string>
+    <string name="plant_kale">Cavolo riccio</string>
+    <string name="plant_caraway">Cumino</string>
+    <string name="plant_field_mustard">Senape selvatica</string>
+    <string name="plant_bush_bean">Fagiolo nano</string>
+    <string name="plant_pole_bean">Fagiolo rampicante</string>
+    <string name="plant_berry_bushes">Cespugli di bacche</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="indicator_width">16dp</dimen>
+    <dimen name="indicator_height">3dp</dimen>
+    <dimen name="indicator_margin">4dp</dimen>
+    <dimen name="manage_plan_button_text_size">12sp</dimen>
+    <dimen name="plant_ranking_item_height">72dp</dimen>
+    <dimen name="card_corner_radius">12dp</dimen>
+</resources>

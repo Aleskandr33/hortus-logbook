@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garden Plan Logs -->
+    <string name="log_path_dialog_opening">Abriendo diálogo de sendero</string>
+    <string name="log_plan_selected">Plan seleccionado: %1$d con %2$d parcelas</string>
+    <string name="log_path_dialog_closed">Diálogo de sendero cerrado - actualización forzada</string>
+    <string name="log_refreshing_placements">Actualizando colocaciones</string>
+    <string name="log_db_pause">Pausando para permitir que las operaciones de base de datos se completen</string>
+    <string name="log_data_retrieved">Datos recuperados: %1$d colocaciones (%2$d perennes, %3$d anuales, %4$d senderos)</string>
+    <string name="log_path_found">SENDERO encontrado: id=%1$d, nombre=%2$s, textura=%3$s, posición=(%4$.1f, %5$.1f), dimensiones=%6$dx%7$d</string>
+    <string name="log_no_path_found">¡NO se encontró SENDERO en la base de datos!</string>
+    <string name="log_map_created">Mapa creado con %1$d parcelas</string>
+    <string name="log_placements_updated">Colocaciones actualizadas en la vista</string>
+    <string name="log_view_redrawn">Vista redibujada</string>
+    <string name="log_plan_reloaded">Plan recargado: %1$d</string>
+    <string name="log_refresh_error">Error durante la actualización: %1$s</string>
+    <string name="log_path_dialog_error">Error creando diálogo: %1$s</string>
+    <string name="log_path_dialog_unhandled_exception">Excepción no manejada en showAddPathDialog: %1$s</string>
+    <string name="log_double_click_plot">Doble clic en parcela detectado, abriendo editor</string>
+    <string name="log_double_click_placement">Doble clic en colocación detectado, abriendo editor</string>
+    <string name="log_placement_dropped">Colocación soltada: id=%1$d, tipo=%2$s, nueva posición=(%3$.1f, %4$.1f)</string>
+    <string name="log_placement_using_move_element">Usando moveElement para mover el %1$s</string>
+    <string name="log_placement_using_update">Usando updatePlantPlacement para la colocación</string>
+    <string name="log_path_update">Actualizando sendero: id=%1$d, nombre=%2$s, nueva textura=%3$s</string>
+    <string name="log_mark_crop_error">Error marcando y eliminando cultivo: %1$s</string>
+</resources>

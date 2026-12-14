@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garden Plan Logs -->
+    <string name="log_path_dialog_opening">Öffnen des Pfad-Hinzufügen-Dialogs</string>
+    <string name="log_plan_selected">Plan ausgewählt: %1$d mit %2$d Parzellen</string>
+    <string name="log_path_dialog_closed">Pfad-Dialog geschlossen - erzwungene Aktualisierung</string>
+    <string name="log_refreshing_placements">Aktualisierung der Platzierungen</string>
+    <string name="log_db_pause">Pause, um der Datenbank Zeit zu geben…</string>
+    <string name="log_data_retrieved">Daten abgerufen: %1$d Platzierungen (%2$d Stauden, %3$d Einjährige, %4$d Pfade)</string>
+    <string name="log_path_found">PFAD gefunden: id=%1$d, Name=%2$s, Textur=%3$s, Position=(%4$.1f, %5$.1f), Abmessungen=%6$dx%7$d</string>
+    <string name="log_no_path_found">KEIN PFAD in der Datenbank gefunden!</string>
+    <string name="log_map_created">Karte erstellt mit %1$d Parzellen</string>
+    <string name="log_placements_updated">Platzierungen in der Ansicht aktualisiert</string>
+    <string name="log_view_redrawn">Ansicht neu gezeichnet</string>
+    <string name="log_plan_reloaded">Plan neu geladen: %1$d</string>
+    <string name="log_refresh_error">Fehler beim Aktualisieren: %1$s</string>
+    <string name="log_path_dialog_error">Fehler beim Erstellen des Dialogs: %1$s</string>
+    <string name="log_path_dialog_unhandled_exception">Unbehandelte Ausnahme in showAddPathDialog: %1$s</string>
+    <string name="log_double_click_plot">Doppelklick auf Parzelle erkannt, Editor wird geöffnet</string>
+    <string name="log_double_click_placement">Doppelklick auf Platzierung erkannt, Editor wird geöffnet</string>
+    <string name="log_placement_dropped">Platzierung abgelegt: id=%1$d, Typ=%2$s, neue Position=(%3$.1f, %4$.1f)</string>
+    <string name="log_placement_using_move_element">Verwende moveElement zum Verschieben von %1$s</string>
+    <string name="log_placement_using_update">Verwende updatePlantPlacement für die Platzierung</string>
+    <string name="log_path_update">Pfad-Update: id=%1$d, Name=%2$s, neue Textur=%3$s</string>
+    <string name="log_mark_crop_error">Fehler beim Markieren und Löschen der Kultur: %1$s</string>
+</resources>

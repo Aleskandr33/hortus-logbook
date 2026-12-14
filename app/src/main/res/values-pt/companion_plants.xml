@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Berinjela</string>
+    <string name="plant_broccoli">Brócolis</string>
+    <string name="plant_cauliflower">Couve-flor</string>
+    <string name="plant_beet">Beterraba</string>
+    <string name="plant_melon">Melão</string>
+    <string name="plant_mint">Hortelã</string>
+    <string name="plant_dill">Endro</string>
+    <string name="plant_marjoram">Manjerona</string>
+    <string name="plant_tarragon">Estragão</string>
+    <string name="plant_parsley">Salsa</string>
+    <string name="plant_borage">Borragem</string>
+    <string name="plant_chamomile">Camomila</string>
+    <string name="plant_summer_savory">Segurelha de Verão</string>
+    <string name="plant_watermelon">Melancia</string>
+    <string name="plant_cantaloupe">Melão Cantaloupe</string>
+    <string name="plant_brussels_sprouts">Couve de Bruxelas</string>
+    <string name="plant_kohlrabi">Couve-rábano</string>
+    <string name="plant_apple_trees">Macieiras</string>
+    <string name="plant_grapes">Uvas</string>
+    <string name="plant_raspberry">Framboesa</string>
+    <string name="plant_comfrey">Confrei</string>
+    <string name="plant_aster">Áster</string>
+    <string name="plant_sweet_alyssum">Alisso Doce</string>
+    <string name="plant_geranium">Gerânio</string>
+    <string name="plant_petunia">Petúnia</string>
+    <string name="plant_hyssop">Hissopo</string>
+    <string name="plant_kale">Couve</string>
+    <string name="plant_caraway">Alcaravia</string>
+    <string name="plant_field_mustard">Mostarda do Campo</string>
+    <string name="plant_bush_bean">Feijão de Vagem</string>
+    <string name="plant_pole_bean">Feijão de Vara</string>
+    <string name="plant_berry_bushes">Arbustos de Frutas Vermelhas</string>
+</resources>

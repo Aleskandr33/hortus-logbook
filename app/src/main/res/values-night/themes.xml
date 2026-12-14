@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- values-night/themes.xml -->
+    <style name="Theme.CarnetDeBordDuJardin" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/primary_variant</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="backgroundTint">@color/secondary_dark</item>
+        <item name="android:textColor">@color/on_secondary_dark</item>
+        <item name="colorSurfaceVariant">@color/surface_variant_dark</item>
+        <item name="colorOnSurface">@color/on_surface_dark</item>
+
+        <!-- Edge-to-edge géré par enableEdgeToEdge() dans les activités -->
+        <item name="android:windowBackground">@color/surface_dark</item>
+
+        <item name="calendarSelectedDayBackground">@color/calendar_selected_day</item>
+        <item name="calendarCurrentDayBackground">@color/calendar_current_day</item>
+        <item name="android:textColorPrimary">@color/on_surface_dark</item>
+
+        <!-- Typographie Nunito -->
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:fontFamily">@font/nunito</item>
+
+        <!-- Reprendre la config des composants Material du thème light -->
+        <item name="materialCardViewStyle">@style/Widget.App.CardView</item>
+        <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
+        <item name="chipStyle">@style/Widget.App.Chip</item>
+    </style>
+</resources>

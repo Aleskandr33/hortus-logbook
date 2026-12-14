@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/legend_card"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- En-tête de la légende -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/garden_legend"
+                android:textAppearance="?attr/textAppearanceSubtitle1"
+                android:textStyle="bold"/>
+
+            <ImageButton
+                android:id="@+id/button_toggle_legend"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/garden_legend"
+                android:src="@drawable/ic_expand_more"/>
+        </LinearLayout>
+
+        <!-- Contenu de la légende - peut être masqué/affiché -->
+        <LinearLayout
+            android:id="@+id/legend_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <!-- Section plantes annuelles -->
+            <TextView
+                android:id="@+id/legend_annual_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/garden_legend_annual"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textStyle="bold"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/legend_annual_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_garden_legend"/>
+
+            <TextView
+                android:id="@+id/legend_annual_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_annual_plants"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textStyle="italic"
+                android:paddingBottom="8dp"
+                android:visibility="gone"/>
+
+            <!-- Section plantes vivaces -->
+            <TextView
+                android:id="@+id/legend_perennial_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/garden_legend_perennial"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textStyle="bold"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/legend_perennial_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_garden_legend"/>
+
+            <TextView
+                android:id="@+id/legend_perennial_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_perennial_plants"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textStyle="italic"
+                android:paddingBottom="8dp"
+                android:visibility="gone"/>
+
+            <!-- Message si aucune plante -->
+            <TextView
+                android:id="@+id/legend_all_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/garden_legend_empty"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textStyle="italic"
+                android:padding="8dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

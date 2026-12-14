@@ -1,0 +1,1508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Hortus Logbook</string>
+    <string name="default_garden_name">Meu Jardim</string>
+    <string name="version_format_string">Versão: %s</string>
+    <string name="area_breakdown">Divisão de Área</string>
+    <string name="plots_area">Área dos Canteiros</string>
+    <string name="perennials_area">Área das Perenes</string>
+
+    <!-- Garden Assistant Advice Strings -->
+    <!-- Seasonal Advice -->
+    <string name="advice_spring_planting_title">Plantio de Primavera</string>
+    <string name="advice_spring_planting_desc">É um bom momento para começar a plantar seus vegetais e flores de verão.</string>
+    <string name="advice_soil_preparation_title">Preparação do Solo</string>
+    <string name="advice_soil_preparation_desc">Prepare seu solo com composto e matéria orgânica antes do plantio.</string>
+    <string name="advice_summer_watering_title">Rega de Verão</string>
+    <string name="advice_summer_watering_desc">Lembre-se de regar profundamente, mas com menos frequência para encorajar o crescimento profundo das raízes.</string>
+    <string name="advice_harvest_time_title">Hora da Colheita</string>
+    <string name="advice_harvest_time_desc">Verifique seu jardim diariamente por produtos maduros - muitos vegetais têm melhor sabor quando colhidos jovens.</string>
+    <string name="advice_fall_cleanup_title">Limpeza de Outono</string>
+    <string name="advice_fall_cleanup_desc">Limpe folhas caídas e detritos para prevenir doenças durante o inverno.</string>
+    <string name="advice_cover_crops_title">Plante Culturas de Cobertura</string>
+    <string name="advice_cover_crops_desc">Considere plantar culturas de cobertura em canteiros vazios para melhorar a saúde do solo.</string>
+    <string name="advice_winter_planning_title">Planejamento de Inverno</string>
+    <string name="advice_winter_planning_desc">Planeje seu jardim para o próximo ano e encomende sementes cedo para melhor seleção.</string>
+    <string name="advice_indoor_seeds_title">Início de Sementes em Casa</string>
+    <string name="advice_indoor_seeds_desc">Inicie sementes em casa para transplante no início da primavera.</string>
+
+    <!-- Maintenance Advice -->
+    <string name="advice_watering_reminder_title">Lembrete de Rega Regular</string>
+    <string name="advice_watering_reminder_desc">Nenhuma atividade de rega registrada recentemente. Lembre-se de regar suas plantas regularmente nesta época quente.</string>
+    <string name="advice_soil_improvement_title">Melhoria do Solo</string>
+    <string name="advice_soil_improvement_desc">Considere adicionar composto ou outras emendas ao seu solo para melhorar a fertilidade.</string>
+
+    <!-- Success Recognition -->
+    <string name="advice_successful_harvests_title">Colheitas Bem-sucedidas!</string>
+    <string name="advice_successful_harvests_desc">Você colheu %s kg de produtos no último mês. Bom trabalho!</string>
+    <string name="advice_diverse_garden_title">Jardim Diversificado</string>
+    <string name="advice_diverse_garden_desc">Você está cultivando %d plantas diferentes! A diversidade ajuda com a resistência a pragas e saúde do solo.</string>
+
+    <string name="advice_variety_format"> (%s)</string>
+    <string name="division">divisão</string>
+    <string name="legend_count_format">×%d</string>
+
+    <!-- New assistant tab advice strings -->
+    <string name="advice_current_sowing_title">Semeadura Atual: %s</string>
+    <string name="advice_current_sowing_desc">É hora de semear %s</string>
+    <string name="advice_upcoming_sowing_title">Próxima Semeadura: %s</string>
+    <string name="advice_upcoming_sowing_desc">Prepare-se para semear %s nos próximos dias</string>
+    <string name="advice_planting_title">Plantio: %s</string>
+    <string name="advice_planting_desc">É hora de plantar %s</string>
+    <string name="advice_flowering_title">Florescimento: %s</string>
+    <string name="advice_flowering_desc">%s está atualmente florescendo</string>
+    <string name="advice_harvest_title">Colheita: %s</string>
+    <string name="advice_harvest_desc">%s está pronto para ser colhido</string>
+    <string name="advice_pruning_title">Poda: %s</string>
+    <string name="advice_pruning_desc">É hora de podar %s</string>
+    <string name="advice_multiplication_title">Multiplicação: %s</string>
+    <string name="advice_multiplication_desc">Período favorável para multiplicar %s</string>
+
+    <!-- Grouped activity titles -->
+    <string name="advice_current_sowing_title_grouped">Semeaduras Atuais</string>
+    <string name="advice_current_sowing_desc_grouped">Plantas para semear agora</string>
+    <string name="advice_upcoming_sowing_title_grouped">Próximas Semeaduras</string>
+    <string name="advice_upcoming_sowing_desc_grouped">Plantas para preparar para semeadura</string>
+    <string name="advice_sowing_pending_title_grouped">Semeaduras a Fazer</string>
+    <string name="advice_sowing_pending_desc_grouped">Sementes prontas para serem semeadas agora</string>
+    <string name="advice_sowing_completed_title_grouped">Recentemente Semeadas</string>
+    <string name="advice_sowing_completed_desc_grouped">Sementes semeadas recentemente</string>
+    <string name="advice_planting_title_grouped">Plantio</string>
+    <string name="advice_planting_desc_grouped">Plantas prontas para transplantar</string>
+    <string name="advice_planting_pending_title_grouped">Plantios a Fazer</string>
+    <string name="advice_planting_pending_desc_grouped">Plantas semeadas prontas para transplante</string>
+    <string name="advice_planting_completed_title_grouped">Recentemente Plantadas</string>
+    <string name="advice_planting_completed_desc_grouped">Plantas transplantadas recentemente</string>
+    <string name="advice_flowering_title_grouped">Florescimento</string>
+    <string name="advice_flowering_desc_grouped">Plantas atualmente em flor</string>
+    <string name="advice_flowering_pending_title_grouped">Florescimentos a Observar</string>
+    <string name="advice_flowering_pending_desc_grouped">Plantas prontas para florescer</string>
+    <string name="advice_flowering_observed_title_grouped">Recentemente Observadas</string>
+    <string name="advice_flowering_observed_desc_grouped">Florescimentos observados recentemente</string>
+    <string name="advice_harvest_title_grouped">Colheita</string>
+    <string name="advice_harvest_desc_grouped">Plantas prontas para colheita</string>
+    <string name="advice_harvest_pending_title_grouped">Colheitas a Fazer</string>
+    <string name="advice_harvest_pending_desc_grouped">Anuais e perenes recentemente semeadas/plantadas prontas para colheita</string>
+    <string name="advice_harvest_recent_title_grouped">Recentemente Colhidas</string>
+    <string name="advice_harvest_recent_desc_grouped">Plantas colhidas recentemente</string>
+    <string name="advice_pruning_title_grouped">Poda</string>
+    <string name="advice_pruning_desc_grouped">Plantas para podar</string>
+    <string name="advice_pruning_pending_title_grouped">Podas a Fazer</string>
+    <string name="advice_pruning_pending_desc_grouped">Perenes prontas para poda</string>
+    <string name="advice_pruning_recent_title_grouped">Recentemente Podadas</string>
+    <string name="advice_pruning_recent_desc_grouped">Perenes podadas recentemente</string>
+    <string name="advice_multiplication_title_grouped">Multiplicação</string>
+    <string name="advice_multiplication_desc_grouped">Plantas para multiplicar</string>
+    <string name="advice_multiplication_pending_title_grouped">Multiplicações a Fazer</string>
+    <string name="advice_multiplication_pending_desc_grouped">Perenes prontas para multiplicação</string>
+    <string name="advice_multiplication_recent_title_grouped">Recentemente Multiplicadas</string>
+    <string name="advice_multiplication_recent_desc_grouped">Perenes multiplicadas recentemente</string>
+    <string name="advice_rotation_title">Rotação de Culturas</string>
+    <string name="advice_rotation_desc">Considere alternar famílias de plantas em seus canteiros para preservar a fertilidade do solo.</string>
+
+    <!-- Plant families for rotation -->
+    <string name="plant_family_solanaceae">Solanáceas (Tomates, Pimentões)</string>
+    <string name="plant_family_brassicaceae">Brássicas (Couves, Rabanetes)</string>
+    <string name="plant_family_apiaceae">Umbelíferas (Cenouras, Salsa)</string>
+    <string name="plant_family_fabaceae">Leguminosas (Feijões, Ervilhas)</string>
+    <string name="plant_family_cucurbitaceae">Cucurbitáceas (Abóboras, Pepinos)</string>
+    <string name="plant_family_allium">Alliáceas (Cebolas, Alho)</string>
+    <string name="plant_family_asteraceae">Compostas (Alface, Alcachofra)</string>
+    <string name="plant_family_poaceae">Gramíneas (Milho, Cereais)</string>
+    <string name="plant_family_amaranthaceae">Amarantáceas (Quinoa, Amaranto)</string>
+    <string name="plant_family_lamiaceae">Lamiáceas (Manjericão, Ervas)</string>
+    <string name="plant_family_chenopodiaceae">Quenopodiáceas (Espinafre, Beterraba)</string>
+    <string name="plant_family_polygonaceae">Poligonáceas (Ruibarbo, Azeda)</string>
+    <string name="plant_family_rosaceae">Rosáceas (Morango, Pimpinela)</string>
+    <string name="plant_family_other">Outras plantas</string>
+
+    <!-- Rotation advice grouped -->
+    <string name="advice_rotation_title_grouped">Recomendações de Rotação de Culturas</string>
+    <string name="advice_rotation_desc_grouped">Próximas culturas sugeridas para seus canteiros</string>
+    <string name="version_unknown">Versão desconhecida</string>
+    <string name="version">Versão %1$s</string>
+    <string name="about">Sobre</string>
+
+    <!-- Garden Plan -->
+    <string name="garden_plan_title">Plano do Jardim</string>
+    <string name="garden_plan_menu_title">Plano do Jardim</string>
+    <string name="plan_name">Nome do plano</string>
+    <string name="width_cm">Largura (cm)</string>
+    <string name="height_cm">Altura (cm)</string>
+    <string name="grid_size_cm">Tamanho da grade (cm)</string>
+    <string name="set_as_default">Definir como padrão</string>
+    <string name="default_plan">Padrão</string>
+    <string name="add_new_plan">Adicionar novo plano</string>
+    <string name="manage_plans">Gerenciar planos</string>
+    <string name="duplicate">Duplicar</string>
+    <string name="edit_mode">Modo de edição</string>
+    <string name="view_mode">Modo de visualização</string>
+    <string name="add_plot">Adicionar canteiro</string>
+    <string name="edit_plot">Editar canteiro</string>
+    <string name="delete_plot">Excluir canteiro</string>
+    <string name="delete_plot_confirmation">Tem certeza de que deseja excluir o canteiro \"%1$s\"?</string>
+    <string name="plot_name">Nome do canteiro</string>
+    <string name="plot_shape">Forma</string>
+    <string name="plot_shape_rectangle">Retângulo</string>
+    <string name="plot_shape_circle">Círculo</string>
+    <string name="plot_shape_triangle">Triângulo</string>
+    <string name="rotation_degrees">Rotação (graus)</string>
+    <string name="plot_color">Cor:</string>
+    <string name="select_color">Selecionar cor</string>
+    <string name="plot_details">Detalhes do canteiro</string>
+    <string name="add_plant">Adicionar planta</string>
+    <string name="select_plot">Selecionar canteiro do jardim</string>
+    <string name="selected_plot_format">Canteiro selecionado: %s</string>
+    <string name="no_plots_available">Nenhum canteiro do jardim disponível</string>
+    <string name="would_you_like_to_add_plot">Gostaria de adicionar um novo canteiro do jardim?</string>
+    <string name="add_new_plot_instruction">Adicione seu novo canteiro do jardim, depois retorne à atividade para selecioná-lo</string>
+    <string name="error_loading_plots">Erro ao carregar canteiros do jardim: %s</string>
+    <string name="error_select_plot">Por favor, selecione um canteiro do jardim para plantio</string>
+    <string name="annual_plants">Plantas anuais</string>
+    <string name="no_annual_plants">Nenhuma planta anual neste canteiro</string>
+    <string name="plants">plantas</string>
+    <string name="plant">planta</string>
+    <string name="add_annual_plant">Adicionar planta anual</string>
+    <string name="add_perennial_plant">Adicionar planta perene</string>
+    <string name="edit_plant">Editar planta</string>
+    <string name="annual">Anual</string>
+    <string name="perennial">Perene</string>
+    <string name="garden_legend">Legenda</string>
+    <string name="garden_legend_annual">Plantas anuais</string>
+    <string name="garden_legend_perennial">Plantas perenes</string>
+    <string name="garden_legend_empty">Nenhuma planta no plano</string>
+    <string name="no_perennial_plants">Nenhuma planta perene no jardim</string>
+    <string name="custom">Personalizado</string>
+    <string name="plant_name">Nome da planta</string>
+    <string name="planting_description">Descrição do plantio</string>
+    <string name="create_planting_activity">Criar atividade de plantio</string>
+    <string name="mark_completed">Marcar como concluído</string>
+    <string name="mark_crop_completed">Marcar cultura como concluída</string>
+    <string name="mark_crop_completed_dialog_title">Concluir cultura</string>
+    <string name="mark_crop_completed_dialog_message">Marcar a cultura \"%1$s\" como concluída? A cultura não aparecerá mais nos canteiros ativos, mas as informações serão salvas no histórico.</string>
+    <string name="crop_completed_successfully">Cultura marcada como concluída</string>
+    <string name="plant_details">Detalhes da planta</string>
+    <string name="name_colon">Nome: %1$s</string>
+    <string name="shape_colon">Forma: %1$s</string>
+    <string name="dimensions_colon">Dimensões: %1$d × %2$d cm</string>
+    <string name="notes_colon">Notas:</string>
+    <string name="planting_date_colon">Plantado em: %1$s</string>
+    <string name="dimensions_format">%1$d × %2$d cm</string>
+    <string name="unknown_plant">Planta desconhecida</string>
+    <string name="custom_plant">Planta personalizada</string>
+    <string name="error_dimensions">Por favor, insira dimensões válidas</string>
+    <string name="error_select_seed">Por favor, selecione uma semente</string>
+    <string name="error_select_perennial">Por favor, selecione uma perene</string>
+    <string name="error_plant_name">Por favor, insira um nome de planta</string>
+    <string name="selected_perennial">Planta selecionada: %s</string>
+    <string name="delete_plan">Excluir plano</string>
+    <string name="delete_plan_confirmation">Tem certeza de que deseja excluir o plano \"%1$s\"?</string>
+    <string name="copy_of_format">Cópia de %1$s</string>
+    <string name="cannot_delete_plan">Não é possível excluir o plano</string>
+    <string name="last_plan_message">Você não pode excluir o último plano. Crie um novo antes de excluir este.</string>
+    <string name="delete_confirmation_plant">Tem certeza de que deseja excluir a planta \"%1$s\"?</string>
+    <string name="delete_confirmation_perennial_placement">Tem certeza de que deseja remover \"%1$s\" do plano do jardim? Isso apenas a removerá do plano, não do seu banco de dados de plantas perenes.</string>
+    <string name="duplicate_plan">Duplicar plano</string>
+    <string name="edit_plan">Editar plano</string>
+
+    <!-- General UI -->
+    <string name="menu_description">Menu</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+    <string name="edit">Editar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="later">Mais tarde</string>
+    <string name="apply_button">Aplicar</string>
+    <string name="select_type_button">Selecionar tipo</string>
+
+    <!-- Navigation Menu -->
+    <string name="seed_menu_title">Anuais</string>
+    <string name="perennial_menu_title">Perenes</string>
+    <string name="calendar_menu_title">Calendário</string>
+    <string name="log_menu_title">Registro</string>
+    <string name="todo_menu_title">Planeado</string>
+    <string name="harvests_menu_title">Colheitas</string>
+    <string name="note_menu_title">Notas</string>
+    <string name="more_menu_title">Mais</string>
+    <string name="edit_nav_title">Editar</string>
+    <string name="customize_nav_title">Personalizar Menu</string>
+    <string name="customize_nav_instructions">Escolha quais atalhos exibir na barra de navegação:</string>
+    <string name="position_1">Posição 1:</string>
+    <string name="position_2">Posição 2:</string>
+    <string name="position_3">Posição 3:</string>
+    <string name="reset_to_default">Padrão</string>
+    <string name="notes_menu_title">Notas</string>
+    <string name="garden_assistant_menu_title">Assistente</string>
+
+    <!-- Activities -->
+    <string name="new_activity">Nova Atividade</string>
+    <string name="activity_type">Tipo de Atividade</string>
+    <string name="description">Descrição</string>
+    <string name="empty_state_message">Nenhuma atividade registrada</string>
+    <string name="empty_state_filtered_message">Nenhuma atividade para esta data</string>
+    <string name="all_activities">Todas as atividades</string>
+    <string name="filtered_date_format">Filtrado: %1$s</string>
+    <string name="edit_activity_description">Editar atividade</string>
+    <string name="delete_activity_description">Excluir atividade</string>
+
+    <string name="error_select_type">Por favor, selecione um tipo de atividade</string>
+    <string name="error_add_description">Por favor, adicione uma descrição</string>
+    <string name="error_select_category">Por favor, selecione uma categoria</string>
+    <string name="error_enter_quantity">Por favor, insira uma quantidade</string>
+    <string name="error_invalid_quantity">A quantidade deve ser um número válido</string>
+
+    <!-- Activity Types -->
+    <string name="sowing">Semeadura</string>
+    <string name="planting">Plantio</string>
+    <string name="flowering">Florescimento</string>
+    <string name="harvest">Colheita</string>
+    <string name="pruning">Poda</string>
+    <string name="multiplication">Multiplicação</string>
+    <string name="planting_period">Período de plantio</string>
+
+    <!-- Categories -->
+    <string name="vegetables">Vegetais</string>
+    <string name="fruits">Frutas</string>
+    <string name="herbs">Ervas</string>
+    <string name="category">Categoria</string>
+    <string name="period_start">Início do período</string>
+    <string name="period_end">Fim do período</string>
+    <string name="harvest_category_vegetable">Vegetais</string>
+    <string name="harvest_category_fruit">Frutas</string>
+    <string name="harvest_category_herb">Ervas</string>
+
+    <string name="delete_activity_title">Excluir atividade</string>
+    <string name="delete_activity_confirm">Tem certeza de que deseja excluir esta atividade?</string>
+    <string name="close">Fechar</string>
+    <string name="no_activities_for_filter">Nenhuma atividade para este filtro nesta data</string>
+
+    <!-- Calendar Filters -->
+    <string name="filter_sowing">Semeadura</string>
+    <string name="filter_planting">Plantio</string>
+    <string name="filter_flowering">Florescimento</string>
+    <string name="filter_harvest">Colheita</string>
+    <string name="filter_pruning">Poda</string>
+    <string name="filter_multiplication">Multiplicação</string>
+
+    <!-- Seed Categories -->
+    <string name="seed_category_vegetable">Vegetal</string>
+    <string name="seed_category_flower">Flor</string>
+    <string name="seed_category_herb">Erva</string>
+    <string name="seed_category_green_manure">Adubo verde</string>
+
+    <!-- Plant Types -->
+    <string name="plant_type_bulb">Bulbo</string>
+    <string name="plant_type_ground_cover">Cobertura do solo</string>
+    <string name="plant_type_bush">Arbusto</string>
+    <string name="plant_type_shrub">Arbusto</string>
+    <string name="plant_type_tree">Árvore</string>
+    <string name="plant_type_climbing">Trepadeira</string>
+    <string name="plant_type_mushroom">Cogumelo</string>
+    <string name="plant_type_other">Outro</string>
+
+    <!-- Multiplication Methods -->
+    <string name="multiplication_method_division">Divisão</string>
+    <string name="multiplication_method_cutting">Estaca</string>
+    <string name="multiplication_method_layering">Mergulhia</string>
+    <string name="multiplication_method_grafting">Enxerto</string>
+    <string name="multiplication_method_sucker">Rebento</string>
+    <string name="multiplication_method_sowing">Semeadura</string>
+    <string name="multiplication_method_other">Outro</string>
+
+    <!-- Seeds -->
+    <string name="empty_seed_message">Nenhuma semente registrada</string>
+    <string name="add_seed_description">Adicionar semente</string>
+    <string name="edit_seed">Editar semente</string>
+    <string name="delete_seed">Excluir semente</string>
+    <string name="new_seed">Nova semente</string>
+    <string name="seed_photo_description">Semente</string>
+
+    <!-- Garden Assistant -->
+    <string name="garden_assistant_title">Assistente do Jardim</string>
+    <string name="garden_assistant_welcome">Bem-vindo ao seu assistente pessoal do jardim! Com base nos dados do seu jardim, aqui estão algumas dicas e recomendações.</string>
+    <string name="refresh_advice">Atualizar</string>
+    <string name="no_advice_available">Nenhum conselho disponível para esta categoria</string>
+    <string name="assistant_tab_all">Todos</string>
+    <string name="assistant_tab_sowing">Semeadura</string>
+    <string name="assistant_tab_planting">Plantio</string>
+    <string name="assistant_tab_flowering">Florescimento</string>
+    <string name="assistant_tab_harvest">Colheita</string>
+    <string name="assistant_tab_pruning">Poda</string>
+    <string name="assistant_tab_multiplication">Multiplicação</string>
+    <string name="companion_planting">Cultivo Associado</string>
+    <string name="assistant_tab_rotation">Rotação</string>
+
+    <!-- Garden Assistant BottomSheet -->
+    <string name="assistant_title">Assistente do jardim</string>
+    <string name="assistant_section_overdue">Atrasado</string>
+    <string name="assistant_section_this_month">Este mês</string>
+    <string name="assistant_section_tips">Dicas</string>
+    <string name="assistant_no_advice">Nenhuma dica por agora — o seu jardim está em forma!</string>
+    <string name="assistant_open">Abrir assistente</string>
+    <string name="assistant_overdue_suffix">atrasado</string>
+    <string name="assistant_overdue_badge">ATRASADO</string>
+    <string name="assistant_overdue_desc">O período de %1$s começou em %2$s. Não se esqueça!</string>
+    <string name="assistant_urgency_banner">%d atrasado(s)</string>
+
+    <string name="priority_high">Alta</string>
+    <string name="priority_medium">Média</string>
+    <string name="priority_low">Baixa</string>
+    <string name="ic_refresh">Ícone de atualizar</string>
+
+    <!-- Companion Planting Advice -->
+    <string name="advice_companion_good_title">Boas Companheiras</string>
+    <string name="advice_companion_good_desc">Essas plantas se complementam bem no seu jardim: %s</string>
+    <string name="advice_companion_bad_title">Combinações a Evitar</string>
+    <string name="advice_companion_bad_desc">Essas plantas podem se prejudicar mutuamente: %s. Tente mantê-las separadas no seu jardim.</string>
+    <string name="advice_companion_suggestions_title">Sugestões de Cultivo Associado</string>
+    <string name="advice_companion_suggestions_desc">Considere adicionar essas combinações ao seu jardim: %s</string>
+
+    <!-- Grouped companion planting titles -->
+    <string name="advice_companion_good_title_grouped">Boas Companheiras</string>
+    <string name="advice_companion_good_desc_grouped">Combinações benéficas de plantas em seu jardim</string>
+    <string name="advice_companion_bad_title_grouped">Combinações a Evitar</string>
+    <string name="advice_companion_bad_desc_grouped">Pares de plantas que podem se prejudicar</string>
+    <string name="advice_companion_suggestions_title_grouped">Sugestões de Cultivo Associado</string>
+    <string name="advice_companion_suggestions_desc_grouped">Combinações recomendadas para tentar</string>
+
+    <!-- Plant names for companion planting -->
+    <string name="plant_tomato">Tomate</string>
+    <string name="plant_carrot">Cenoura</string>
+    <string name="plant_cucumber">Pepino</string>
+    <string name="plant_bean">Feijão</string>
+    <string name="plant_lettuce">Alface</string>
+    <string name="plant_potato">Batata</string>
+    <string name="plant_corn">Milho</string>
+    <string name="plant_pea">Ervilha</string>
+    <string name="plant_cabbage">Repolho</string>
+    <string name="plant_onion">Cebola</string>
+    <string name="plant_basil">Manjericão</string>
+    <string name="plant_marigold">Calêndula</string>
+    <string name="plant_strawberry">Morango</string>
+    <string name="plant_zucchini">Abobrinha</string>
+    <string name="plant_garlic">Alho</string>
+    <string name="plant_pepper">Pimentão</string>
+    <string name="plant_radish">Rabanete</string>
+    <string name="plant_turnip">Nabo</string>
+    <string name="plant_spinach">Espinafre</string>
+    <string name="plant_celery">Aipo</string>
+    <string name="plant_chive">Cebolinha</string>
+    <string name="plant_sage">Sálvia</string>
+    <string name="plant_rosemary">Alecrim</string>
+    <string name="plant_leek">Alho-poró</string>
+    <string name="plant_fennel">Funcho</string>
+    <string name="plant_sunflower">Girassol</string>
+    <string name="plant_nasturtium">Capuchinha</string>
+    <string name="plant_pumpkin">Abóbora</string>
+    <string name="plant_squash">Abóbora</string>
+    <string name="plant_oregano">Orégano</string>
+    <string name="plant_asparagus">Aspargo</string>
+    <string name="plant_rue">Arruda</string>
+    <string name="plant_thyme">Tomilho</string>
+    <string name="plant_fruit_trees">Árvores frutíferas</string>
+    <string name="plant_rose">Rosa</string>
+    <string name="plant_brassica">Brássica</string>
+    <string name="plant_aromatic_herbs">Ervas aromáticas</string>
+    <string name="plant_most_vegetables">Maioria dos vegetais</string>
+
+    <!-- Plant ranking strings -->
+    <string name="ranking_position_format">%1$d</string>
+    <string name="plants_count_format">%1$d plantas</string>
+    <string name="activities_count_format">%1$d atividades</string>
+    <string name="cultivations_count_format">%1$d cultivos</string>
+
+    <!-- Perennials -->
+    <string name="empty_perennial_message">Nenhuma perene registrada</string>
+    <string name="add_perennial_description">Adicionar perene</string>
+    <string name="edit_perennial">Editar perene</string>
+    <string name="delete_perennial">Excluir perene</string>
+    <string name="new_perennial">Nova perene</string>
+    <string name="perennial_type_vivace">Perene</string>
+    <string name="perennial_type_fruit_tree">Árvore frutífera</string>
+    <string name="perennial_photo_description">Perene</string>
+
+    <!-- Periods -->
+    <string name="flowering_period">Período de florescimento</string>
+    <string name="harvest_period">Período de colheita</string>
+    <string name="multiplication_period">Período de multiplicação</string>
+    <string name="sowing_period">Período de semeadura</string>
+    <string name="from">De</string>
+    <string name="to">Para</string>
+    <string name="start_date">Data de início</string>
+    <string name="end_date">Data de fim</string>
+    <string name="period">Período</string>
+    <string name="period_date_range_format">%1$s - %2$s</string>
+    <string name="edit_period">Editar período</string>
+    <string name="others">Outros</string>
+
+    <!-- Plant Details -->
+    <string name="name">Nome</string>
+    <string name="variety">Variedade</string>
+    <string name="notes">Notas</string>
+    <string name="multiplication_method">Método de multiplicação</string>
+
+    <!-- Harvests -->
+    <string name="quantity_format">%.3f kg</string>
+    <string name="show_quantity_format">0.00kg</string>
+    <string name="total_quantity_format">Total: %.2f kg</string>
+    <string name="harvests_section_vegetables">Vegetais</string>
+    <string name="harvests_section_fruits">Frutas</string>
+    <string name="harvests_section_herbs">Ervas</string>
+    <string name="harvest_quantity_format" formatted="false">%s : %.3f kg</string>
+    <string name="harvest_date_format" formatted="false">%s\n%.1f kg</string>
+    <string name="weight_format">%.2f</string>
+    <string name="weight_format_with_unit">%.2f kg</string>
+    <string name="last_harvest_quantity">%.2f</string>
+
+    <!-- Calendar -->
+    <string name="previous_year">Ano anterior</string>
+    <string name="next_year">Próximo ano</string>
+    <string name="previous_month">Mês anterior</string>
+    <string name="next_month">Próximo mês</string>
+    <string name="period_date_format">%1$s</string>
+    <string name="sync_with_calendar">Sincronizar com calendário</string>
+    <string name="date_du">""</string>
+
+    <!-- Notes -->
+    <string name="new_note">Nova nota</string>
+    <string name="note_title">Título</string>
+    <string name="note_content">Conteúdo</string>
+    <string name="empty_note_message">Nenhuma nota</string>
+    <string name="add_note_description">Adicionar nota</string>
+    <string name="edit_note">Editar nota</string>
+    <string name="delete_note">Excluir nota</string>
+    <string name="note_photo_description">Nota</string>
+
+    <!-- Settings -->
+    <string name="settings">Configurações</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="language_settings">Idioma</string>
+    <string name="french">Francês</string>
+    <string name="english">Inglês</string>
+    <string name="german">Alemão</string>
+    <string name="italian">Italiano</string>
+    <string name="spanish">Espanhol</string>
+    <string name="portuguese">Português</string>
+    <string name="restart_required">Reinicialização necessária</string>
+    <string name="language_change_message">O idioma foi alterado. O aplicativo precisa ser reiniciado para aplicar as mudanças.</string>
+    <string name="restart_now">Reiniciar agora</string>
+    <string name="settings_menu_title">Configurações</string>
+    <string name="language_menu_title">Idioma</string>
+    <string name="storage_permission_required">Permissão de armazenamento necessária para exportação de PDF</string>
+    <string name="pdf_export_success">PDF exportado com sucesso</string>
+    <string name="error_message_format">Erro: %1$s</string>
+    <string name="year_format">%d</string>
+    <string name="harvest_quantity_accessibility_description">%.2f</string>
+    <string name="pdf_harvests_title">Colheitas %d</string>
+    <string name="language_system">Sistema</string>
+    <string name="icons_credits">Ícones criados por Tanah Basah – Flaticon</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notificações</string>
+    <string name="notifications_enable">Ativar notificações</string>
+    <string name="notifications_disabled_title">Notificações desativadas</string>
+    <string name="notifications_disabled_message">As notificações ajudam você a não perder momentos importantes no seu jardim. Você pode ativá-las nas configurações do aplicativo.</string>
+    <string name="notification_title">Atividade a fazer</string>
+    <string name="notification_days_format">Dias de antecedência</string>
+    <string name="notification_days_format_same_day">Notificação no mesmo dia</string>
+
+    <!-- Images et descriptions -->
+    <string name="image_description">Ícone de atividade</string>
+    <string name="add_activity_description">Adicionar atividade</string>
+    <string name="menu_button_description">Abrir menu</string>
+
+    <!-- États vides et filtres -->
+    <string name="empty_state_text">Nenhuma atividade registrada</string>
+    <string name="filter_chip_text">Todas as atividades</string>
+
+    <!-- General Statistics -->
+    <string name="general_statistics_title">Visão Geral do Jardim</string>
+    <string name="garden_overview_tab">Visão Geral</string>
+    <string name="rankings_tab">Classificações</string>
+    <string name="plots_tab">Canteiros</string>
+    <string name="trends_tab">Tendências</string>
+    <string name="recommendations_tab">Dicas</string>
+
+    <!-- Garden Overview -->
+    <string name="total_cultivated_area">Área total cultivada</string>
+    <string name="total_plants_count">Total de plantas</string>
+    <string name="biodiversity_count">Espécies de plantas</string>
+    <string name="annual_production">Produção anual</string>
+    <string name="yield_per_square_meter">Rendimento por m²</string>
+    <string name="peak_production_month_stat">Mês de pico</string>
+    <string name="category_distribution">Distribuição por categoria</string>
+    <string name="harvest_category_distribution">Colheita por categoria</string>
+
+    <!-- Rankings -->
+    <string name="top_productive_plants">Plantas mais produtivas</string>
+    <string name="best_yield_per_area">Melhor rendimento por planta (plantações)</string>
+    <string name="most_cultivated_plants">Plantas mais cultivadas</string>
+    <string name="least_maintenance_plants">Plantas de baixa manutenção</string>
+    <string name="multi_plant_activities">Atividades multi-plantas</string>
+    <string name="common_associations">Associações comuns</string>
+    <string name="efficiency_ranking">Classificação de eficiência</string>
+
+    <!-- Plot Analysis -->
+    <string name="most_productive_plots">Canteiros mais produtivos</string>
+    <string name="plot_occupancy_rate">Taxa de ocupação</string>
+    <string name="crop_rotation_diversity">Diversidade de culturas</string>
+    <string name="optimal_density_zones">Zonas de densidade ideal</string>
+    <string name="plot_performance">Desempenho do canteiro</string>
+
+    <!-- Trends -->
+    <string name="production_evolution">Evolução da produção</string>
+    <string name="crop_diversification">Diversificação de culturas</string>
+    <string name="seasonal_calendar">Calendário sazonal</string>
+    <string name="maintenance_heatmap">Calendário de manutenção</string>
+    <string name="yearly_comparison">Comparação anual</string>
+
+    <!-- Activity Patterns -->
+    <string name="gardening_sessions">Sessões de jardinagem</string>
+    <string name="activity_correlations">Padrões de atividade</string>
+    <string name="workload_per_plant">Carga de trabalho por planta</string>
+    <string name="efficiency_ratio">Taxa de eficiência</string>
+    <string name="activity_frequency">Frequência de atividade</string>
+
+    <!-- Recommendations -->
+    <string name="suggested_varieties">Variedades sugeridas</string>
+    <string name="optimal_schedule">Cronograma ideal</string>
+    <string name="association_tips">Dicas de associação</string>
+
+    <!-- Association Analysis -->
+    <string name="plant_associations">Associações de plantas</string>
+    <string name="association_efficiency">Eficiência da associação</string>
+    <string name="polyculture_benefits">Benefícios da policultura</string>
+
+    <!-- Formats -->
+    <string name="area_format">%.1f m²</string>
+    <string name="percentage_format">%.1f%%</string>
+    <string name="activities_per_plant_format">%.1f atividades/planta</string>
+    <string name="plants_per_activity_format">%.1f plantas/atividade</string>
+    <string name="efficiency_format">%.1fx mais eficiente</string>
+    <string name="species_count_format">%d espécies</string>
+    <string name="plants_association_format">%s</string>
+    <string name="no_data_general">Nenhum dado disponível</string>
+    <string name="loading_statistics">Carregando estatísticas…</string>
+    <string name="general_statistics_menu_title">Estatísticas</string>
+    <string name="retry">Tentar novamente</string>
+
+    <!-- Year selector -->
+    <string name="select_year">Selecionar ano</string>
+    <string name="all_years">Todos os anos</string>
+    <string name="current_year">Ano atual</string>
+    <string name="year_format_stats">%d</string>
+
+    <!-- Types d'activités perennial -->
+    <string name="perennial_type">Tipo</string>
+    <string name="perennial_category">Categoria</string>
+    <string name="perennial_sowing_period">Período de semeadura</string>
+    <string name="perennial_flowering_period">Período de florescimento</string>
+    <string name="perennial_harvest_period">Período de colheita</string>
+    <string name="perennial_multiplication_period">Período de multiplicação</string>
+    <string name="perennial_multiplication_method">Método de multiplicação</string>
+    <string name="perennial_notes">Notas</string>
+    <string name="perennial_name">Nome</string>
+    <string name="perennial_variety">Variedade</string>
+    <string name="perennial_pruning_period">Período de poda</string>
+    <string name="perennial_sync_with_calendar">Sincronizar com calendário</string>
+    <string name="perennial_category_fruit_tree">Árvore frutífera</string>
+    <string name="perennial_cancel">Cancelar</string>
+    <string name="perennial_save">Salvar</string>
+
+    <!-- Activity Types -->
+    <string name="type_sowing">Semeadura</string>
+    <string name="type_planting">Plantio</string>
+    <string name="type_watering">Rega</string>
+    <string name="type_harvest">Colheita</string>
+    <string name="type_amendment">Correção</string>
+    <string name="type_treatment">Tratamento</string>
+    <string name="type_pruning">Poda</string>
+    <string name="type_cutting">Estaca</string>
+    <string name="type_grafting">Enxerto</string>
+    <string name="type_multiplication">Multiplicação</string>
+    <string name="type_purchase">Compra</string>
+    <string name="type_other">Outro</string>
+    <!-- Categorias de compra (fase 9.5) -->
+    <string name="purchase_category_seeds">Sementes</string>
+    <string name="purchase_category_plants">Plantas</string>
+    <string name="purchase_category_tools">Ferramentas</string>
+    <string name="purchase_category_amendments">Adubos / Fertilizantes</string>
+    <string name="purchase_category_equipment">Equipamento</string>
+    <string name="purchase_category_other">Outro</string>
+    <string name="purchase_cost_hint">Custo (€)</string>
+    <string name="purchase_cost_hint_format">Custo (%s)</string>
+    <string name="purchase_category_hint">Categoria</string>
+    <string name="purchase_stats_title">Despesas</string>
+    <string name="purchase_total_label">Total de despesas</string>
+    <string name="purchase_no_data">Nenhuma compra registrada para este período</string>
+    <string name="purchase_cost_format">%1$,.2f %2$s</string>
+
+    <!-- Categories -->
+    <string name="category_vegetable">Vegetal</string>
+    <string name="category_flower">Flor</string>
+    <string name="category_herb">Erva</string>
+    <string name="category_green_manure">Adubo verde</string>
+    <string name="category_other">Outro</string>
+    <string name="category_fruit">Fruta</string>
+    
+    <!-- Plant type sections -->
+    <string name="annual_plants_section">Plantas anuais</string>
+    <string name="perennial_plants_section">Plantas perenes</string>
+
+    <string name="filter">Filtro</string>
+    <string name="photo_description">Descrição da foto</string>
+    <string name="add_pruning_period">Adicionar período de poda</string>
+    <string name="add_multiplication_period">Adicionar período de multiplicação</string>
+    <string name="pruning_periods_list">Lista de períodos de poda</string>
+    <string name="multiplication_periods_list">Lista de períodos de multiplicação</string>
+    <string name="empty_log_message">Nenhuma atividade corresponde aos seus critérios</string>
+    <string name="filter_description">Filtro</string>
+    <string name="settings_button">Configurações</string>
+    <string name="image_title">Imagem de título</string>
+    <string name="logo">logo</string>
+    <string name="widget_description">Calendário de atividades do jardim</string>
+    <string name="edit_button">Editar</string>
+    <string name="delete_button">Excluir</string>
+    <string name="activities_list_title">Lista de atividades</string>
+    <string name="export_pdf_description">Exportar para PDF</string>
+    <string name="cancel_button">Cancelar</string>
+    <string name="export_pdf">PDF</string>
+    <string name="recolte">Colheita</string>
+    <string name="error_enter_name">Por favor, insira um nome</string>
+    <string name="unknown_error">Erro desconhecido</string>
+    <string name="error_title">Erro</string>
+    <string name="ok">OK</string>
+    <string name="error_photo_creation">Erro ao criar arquivo de foto</string>
+    <string name="validate_name">Nome é obrigatório</string>
+    <string name="validate_type">Tipo é obrigatório</string>
+    <string name="permission_title">Permissão Necessária</string>
+    <string name="permission_camera_message">O acesso à câmera é necessário para tirar fotos do seu jardim.</string>
+    <string name="permission_allow">Permitir</string>
+    <string name="permission_later">Mais tarde</string>
+    <string name="apply">Aplicar</string>
+    <string name="error_select_activity_type">Por favor, selecione um tipo de atividade</string>
+    <string name="error_select_multiplication_method">Por favor, selecione um método de multiplicação</string>
+    <string name="filtered_activities_title">%1$s de %2$s</string>
+    <string name="backup_existing_data">Dados existentes: Sementes=%1$d, Atividades=%2$d, Perenes=%3$d, Notas=%4$d</string>
+    <string name="backup_import_data">Dados para importar: Atividades=%1$d, Sementes=%2$d, Perenes=%3$d, Notas=%4$d</string>
+    <string name="backup_activities_inserted">Atividades inseridas: %1$d</string>
+    <string name="backup_seeds_inserted">Sementes inseridas: %1$d</string>
+    <string name="backup_perennials_inserted">Perenes inseridas: %1$d</string>
+    <string name="backup_notes_inserted">Notas inseridas: %1$d</string>
+    <string name="backup_garden_plans_inserted">Planos de jardim inseridos: %1$d</string>
+    <string name="backup_garden_plots_inserted">Canteiros de jardim inseridos: %1$d</string>
+    <string name="backup_plant_placements_inserted">Posicionamentos de plantas inseridos: %1$d</string>
+    <string name="backup_garden_data_info">Dados existentes do jardim: Planos=%1$d, Canteiros=%2$d, Posicionamentos=%3$d | Para importar: Planos=%4$d, Canteiros=%5$d, Posicionamentos=%6$d</string>
+    <string name="backup_merge_success">Mesclagem concluída com sucesso</string>
+    <string name="backup_merge_error">Erro durante a mesclagem</string>
+
+    <!-- Backup Categories -->
+    <string name="backup_category_activities">Atividades</string>
+    <string name="backup_category_seeds">Sementes</string>
+    <string name="backup_category_perennials">Perenes</string>
+    <string name="backup_category_notes">Notas</string>
+    <string name="backup_category_garden_plans">Planos do Jardim</string>
+    <string name="backup_category_garden_plots">Canteiros do Jardim</string>
+    <string name="backup_category_plant_placements">Posicionamento de Plantas</string>
+    <string name="backup_category_associations">Associações de Plantas</string>
+
+    <!-- Selective Backup -->
+    <string name="selective_backup_title">Selecionar Dados para Exportar</string>
+    <string name="selective_backup_subtitle">Escolha quais categorias de dados incluir no seu backup</string>
+    <string name="backup_count_format">%1$s (%2$d itens)</string>
+    <string name="backup_dependencies_warning">Algumas categorias dependem de outras. Dependências ausentes serão automaticamente selecionadas.</string>
+    <string name="backup_no_data_warning">Nenhum dado disponível para algumas categorias selecionadas</string>
+    <string name="export_selective">Exportar Selecionados</string>
+    <string name="select_all">Selecionar Todos</string>
+    <string name="deselect_all">Desmarcar Todos</string>
+
+    <!-- Annual Crop Adapter -->
+    <string name="activity_details_with_date">%1$s, %2$s</string>
+    <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
+
+    <!-- Advanced Rotation Advice -->
+    <string name="rotation_next_year_title">Rotação do próximo ano: %1$s</string>
+    <string name="rotation_current_season_title">Rotação %2$s: %1$s</string>
+    <string name="rotation_urgent_title">Rotação urgente: %1$s</string>
+    <string name="rotation_after_family_advice">Após %1$s, favoreça: %2$s</string>
+    <string name="rotation_plant_now_advice">Após %1$s, plante agora: %2$s</string>
+    <string name="rotation_no_current_crops">Nenhuma cultura adequada para a estação atual</string>
+    <string name="rotation_monoculture_detected">Monocultura %1$s detectada</string>
+    <string name="rotation_bad_succession">Sucessão desfavorável %1$s → %2$s</string>
+    <string name="rotation_problems_detected">Problemas de rotação detectados: %1$s</string>
+    <string name="rotation_general_advice">Considere a rotação de culturas para manter a saúde do solo</string>
+    <string name="rotation_succession_advice">Após %1$s → %2$s</string>
+    <string name="rotation_change_family">Mudar de família (anterior: %1$s)</string>
+
+    <!-- Rotation explanations based on nutrition levels -->
+    <string name="rotation_reason_heavy_feeder">Após essas plantas que consomem muitos nutrientes, favoreça culturas que restaurem o solo</string>
+    <string name="rotation_reason_soil_improver">Após essas plantas enriquecedoras, você pode cultivar vegetais exigentes</string>
+    <string name="rotation_reason_light_feeder">Após essas culturas leves, o solo está pronto para plantas mais exigentes</string>
+    <string name="rotation_reason_medium_feeder">Varie com diferentes famílias para otimizar o uso do solo</string>
+
+    <!-- Plant family benefits -->
+    <string name="benefit_nitrogen_fixation">Fixação de nitrogênio</string>
+    <string name="benefit_soil_improvement">Melhoria do solo</string>
+    <string name="benefit_pest_cycle_break">Quebra o ciclo de pragas</string>
+    <string name="benefit_nitrogen_usage">Usa o nitrogênio disponível</string>
+    <string name="benefit_soil_structure">Melhora a estrutura do solo</string>
+    <string name="benefit_high_production">Alta produção</string>
+    <string name="benefit_soil_rest">Descansa o solo</string>
+    <string name="benefit_fast_growth">Crescimento rápido</string>
+    <string name="benefit_plot_cleaning">Limpeza do canteiro</string>
+    <string name="benefit_nutritional_balance">Equilíbrio nutricional</string>
+    <string name="benefit_versatility">Versatilidade</string>
+    <string name="benefit_smooth_transition">Transição suave</string>
+
+    <!-- Plot default naming -->
+    <string name="default_plot_name_card">Canteiro %1$d</string>
+    <string name="rotation_no_plots_title">Conselho Geral de Rotação</string>
+
+    <!-- Seasons -->
+    <string name="season_spring">Primavera</string>
+    <string name="season_summer">Verão</string>
+    <string name="season_autumn">Outono</string>
+    <string name="season_winter">Inverno</string>
+
+    <!-- Crop Names -->
+    <string name="crop_tomato">Tomate</string>
+    <string name="crop_pepper">Pimentão</string>
+    <string name="crop_eggplant">Berinjela</string>
+    <string name="crop_potato">Batata</string>
+    <string name="crop_cabbage">Repolho</string>
+    <string name="crop_radish">Rabanete</string>
+    <string name="crop_turnip">Nabo</string>
+    <string name="crop_arugula">Rúcula</string>
+    <string name="crop_broccoli">Brócolis</string>
+    <string name="crop_bean">Feijão</string>
+    <string name="crop_pea">Ervilha</string>
+    <string name="crop_broad_bean">Fava</string>
+    <string name="crop_lentil">Lentilha</string>
+    <string name="crop_zucchini">Abobrinha</string>
+    <string name="crop_cucumber">Pepino</string>
+    <string name="crop_squash">Abóbora</string>
+    <string name="crop_melon">Melão</string>
+    <string name="crop_onion">Cebola</string>
+    <string name="crop_garlic">Alho</string>
+    <string name="crop_shallot">Chalota</string>
+    <string name="crop_leek">Alho-poró</string>
+    <string name="crop_carrot">Cenoura</string>
+    <string name="crop_parsley">Salsa</string>
+    <string name="crop_celery">Aipo</string>
+    <string name="crop_parsnip">Pastinaca</string>
+    <string name="crop_lettuce">Alface</string>
+    <string name="crop_spinach">Espinafre</string>
+    <string name="crop_beet">Beterraba</string>
+    <string name="crop_chard">Acelga</string>
+    <string name="crop_corn_salad">Canónigos</string>
+    <string name="crop_chicory">Chicória</string>
+    <string name="crop_green_manure">Adubo verde</string>
+    <string name="crop_cover_plants">Plantas de cobertura</string>
+    <string name="db_category_vegetable">Vegetal</string>
+
+    <!-- Formes de placement -->
+    <string name="shape_circle">Círculo</string>
+    <string name="shape_rectangle">Retângulo</string>
+    <string name="shape_path">Caminho</string>
+
+    <!-- Textures de chemin -->
+    <string name="texture_concrete">Concreto</string>
+    <string name="texture_wood_chips">Lascas de madeira</string>
+    <string name="texture_straw">Palha</string>
+    <string name="texture_stepping_stones">Pedras de caminhada</string>
+    <string name="texture_gravel">Cascalho</string>
+    <string name="texture_mulch">Cobertura morta</string>
+
+    <!-- Dialogue de placement -->
+    <string name="select_shape">Selecionar Forma</string>
+    <string name="select_texture">Selecionar Textura</string>
+    <string name="path_options">Opções de caminho</string>
+    <string name="path_added_success">Caminho adicionado com sucesso!</string>
+    <string name="add_path">Adicionar Caminho</string>
+    <string name="path_width">Largura do Caminho (cm)</string>
+    <string name="path_length">Comprimento do Caminho (cm)</string>
+    <string name="path_name">Nome do Caminho</string>
+    <string name="default_path_name"></string>
+    <string name="saving">Salvando…</string>
+    <string name="path_created_successfully">Caminho criado com sucesso</string>
+    <string name="error_creating_path">Erro ao criar caminho</string>
+    <string name="select_plan_first">Por favor, selecione primeiro um plano de jardim</string>
+    <string name="add_at_least_one_plot">Por favor, adicione pelo menos um canteiro primeiro</string>
+    <string name="edit_path">Editar Caminho</string>
+    <string name="edit_perennial_placement">Editar %1$s</string>
+    <string name="delete_path">Excluir Caminho</string>
+    <string name="delete_confirmation_path">Tem certeza de que deseja excluir o caminho "%1$s"?</string>
+    <string name="select_path_texture">Selecionar Textura</string>
+    <string name="path_color">Cor:</string>
+    <string name="db_category_vegetable_en">Vegetal</string>
+    <string name="db_category_fruit">Fruta</string>
+    <string name="db_category_fruit_en">Frutas</string>
+    <string name="db_category_herb">Aromática</string>
+    <string name="db_category_herb_en">Erva</string>
+
+    <string name="loading_harvests_for_year">Carregando colheitas para o ano: %1$d</string>
+    <string name="log_split_harvests">Colheitas divididas: %1$s</string>
+    <string name="log_processing_parts">Processando partes: %1$s</string>
+    <string name="log_final_parsed_harvests">Colheitas finais analisadas: %1$s</string>
+    <string name="log_empty_harvests">Últimas colheitas vazias para %1$s</string>
+    <string name="log_error_parsing">Erro ao analisar: %1$s</string>
+    <string name="log_received_harvests">Colheitas recebidas: %1$s</string>
+    <string name="log_vegetables_count">Contagem de vegetais: %1$d</string>
+    <string name="log_fruits_count">Contagem de frutas: %1$d</string>
+    <string name="log_herbs_count">Contagem de ervas: %1$d</string>
+    <string name="pdf_export_error">Erro de exportação</string>
+    <string name="error_prefix">Erro: %1$s</string>
+    <string name="log_pdf_export_error">Erro de exportação</string>
+    <string name="harvests_filename">colheitas_%1$d_%2$d.pdf</string>
+    <string name="filter_all_types">Todos</string>
+    <string name="filter_selected_count">%1$d selecionados</string>
+    <string name="filter_single_type">%1$s</string>
+    <string name="error_enter_title">Por favor, insira um título</string>
+    <string name="error_enter_content">Por favor, insira conteúdo</string>
+    <string name="delete_note_title">Excluir nota</string>
+    <string name="delete_note_message">Tem certeza de que deseja excluir esta nota?</string>
+    <string name="channel_name">Atividades do jardim</string>
+    <string name="channel_description">Notificações para atividades do jardim a fazer</string>
+    <string name="error_notification_permission">Permissão de notificação negada</string>
+    <string name="log_notification_scheduled">Agendando notificação para atividade ID: %d</string>
+    <string name="log_work_request_success">Solicitação de trabalho enfileirada com sucesso</string>
+    <string name="log_work_request_failure">Falha ao enfileirar solicitação de trabalho: %1$s</string>
+    <string name="log_work_request_state">Estado da solicitação de trabalho: %1$s</string>
+    <string name="log_scheduling_error">Exceção ao agendar notificação</string>
+    <string name="log_notification_permission">Tem permissão de notificação: %1$b</string>
+    <string name="notification_content_format">%1$s: %2$s</string>
+    <string name="log_activity_planned">Atividade planejada para: %1$s</string>
+    <string name="log_notification_planned">Notificação planejada para: %1$s</string>
+    <string name="log_current_time">Hora atual: %1$s</string>
+    <string name="log_delay_hours">Atraso em horas: %1$d</string>
+    <string name="log_delay_too_long">Atraso muito longo, criando cadeia de solicitações de trabalho</string>
+    <string name="log_creating_notification">Criando notificação com atraso: %1$d segundos</string>
+    <string name="log_starting_work">Iniciando doWork com activityId: %1$s</string>
+    <string name="log_activity_id_null">ID da atividade é nulo</string>
+    <string name="log_processing_intermediate">Processando trabalho intermediário</string>
+    <string name="log_scheduling_next">Agendando próximo trabalho intermediário, atraso restante: %1$d</string>
+    <string name="log_processing_final">Processando notificação final para atividade: %1$d</string>
+    <string name="log_activity_not_found">Atividade não encontrada com ID: %1$d</string>
+    <string name="log_error_processing">Erro ao processar notificação</string>
+    <string name="pdf_annual_plants">Plantas anuais</string>
+    <string name="pdf_vegetables">Vegetais</string>
+    <string name="pdf_fruits">Frutas</string>
+    <string name="pdf_flowers">Flores</string>
+    <string name="pdf_herbs">Ervas</string>
+    <string name="pdf_green_manure">Adubo verde</string>
+    <string name="pdf_perennials">Perenes</string>
+    <string name="pdf_trees">Árvores</string>
+    <string name="pdf_shrubs">Arbustos</string>
+    <string name="pdf_small_shrubs">Arbustos pequenos</string>
+    <string name="pdf_climbing">Trepadeiras</string>
+    <string name="pdf_ground_cover">Cobertura do solo</string>
+    <string name="pdf_others">Outros</string>
+    <string name="pdf_sowing">Semeadura</string>
+    <string name="pdf_planting">Plantio</string>
+    <string name="pdf_flowering">Florescimento</string>
+    <string name="pdf_harvesting">Colheita</string>
+    <string name="pdf_pruning">Poda</string>
+    <string name="pdf_multiplication">Multiplicação</string>
+    <string name="pdf_plant">Planta</string>
+    <string name="pdf_total_quantity">Quantidade total (kg)</string>
+    <string name="delete_perennial_title">Excluir perene</string>
+    <string name="delete_perennial_message">Tem certeza de que deseja excluir esta perene?</string>
+    <string name="permission_storage_required">Permissão necessária para exportação de PDF</string>
+    <string name="permission_storage_title">Permissão Necessária</string>
+    <string name="permission_storage_message">O acesso ao armazenamento é necessário para salvar o PDF.</string>
+    <string name="perennial_calendar_filename">calendario_perenes_%1$d.pdf</string>
+    <string name="pdf_error_message">Erro: %1$s</string>
+    <string name="log_pdf_export_start">Iniciando função exportPdf</string>
+    <string name="log_perennial_count">Número de perenes: %1$d</string>
+    <string name="log_pdf_generating">Gerando PDF…</string>
+    <string name="log_pdf_success">PDF gerado com sucesso</string>
+    <string name="log_pdf_error">Rastreamento completo da pilha:</string>
+    <string name="log_pdf_error_message">Mensagem: %1$s</string>
+    <string name="log_pdf_error_path">Caminho: %1$s</string>
+    <string name="error_photo_file_creation">Erro ao criar arquivo de foto</string>
+    <string name="camera_permission_title">Permissão Necessária</string>
+    <string name="camera_permission_message">O acesso à câmera é necessário para tirar fotos</string>
+    <string name="permission_cancel">Cancelar</string>
+    <string name="delete_seed_title">Excluir semente</string>
+    <string name="delete_seed_message">Tem certeza de que deseja excluir esta semente?</string>
+    <string name="storage_permission_title">Permissão Necessária</string>
+    <string name="storage_permission_message">O acesso ao armazenamento é necessário para salvar o PDF.</string>
+    <string name="pdf_calendar_filename">calendario_%1$d.pdf</string>
+    <string name="log_export_path">Iniciando exportação - Caminho: %1$s</string>
+    <string name="log_file_exists">Arquivo existe: %1$b</string>
+    <string name="log_parent_exists">Pasta pai existe: %1$b</string>
+    <string name="log_stack_trace">Rastreamento completo da pilha:</string>
+    <string name="log_error_message">Mensagem: %1$s</string>
+    <string name="log_error_cause">Causa: %1$s</string>
+    <string name="log_error_path">Caminho: %1$s</string>
+    <string name="permissions_granted">Permissões concedidas</string>
+    <string name="permissions_required">Permissões necessárias para importação/exportação</string>
+    <string name="file_access_error">Erro ao acessar arquivo: %1$s</string>
+    <string name="permission_required_title">Permissão Necessária</string>
+    <string name="permission_storage_message_import">O acesso ao armazenamento é necessário para importação/exportação de dados.</string>
+    <string name="notification_disabled_title">Notificações Desativadas</string>
+    <string name="notification_description">As notificações ajudam você a não perder…</string>
+    <string name="backup_filename">backup_hortus_%1$d.json</string>
+    <string name="error_persistent_permissions">Erro ao obter permissões persistentes</string>
+    <string name="notification_slider_hint">Deslize para ajustar dias antes da notificação</string>
+    <string name="notification_days_format_singular">%1$d dia antes</string>
+    <string name="notification_days_format_plural">%1$d dias antes</string>
+    <string name="import_error">Erro de importação</string>
+    <string name="import_file_access_error">Erro ao acessar arquivo: %1$s</string>
+    <string name="empty_todo_message">Nenhuma atividade a fazer</string>
+    <string name="add_activity_button">Botão adicionar atividade</string>
+
+    <string name="add_new_item">Adicionar novo item</string>
+    <string name="would_you_like_to_add_seed">Gostaria de adicionar uma nova semente?</string>
+    <string name="would_you_like_to_add_perennial">Gostaria de adicionar uma nova planta perene?</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="add_new_seed_instruction">Adicione sua nova semente, depois retorne à atividade para selecioná-la</string>
+    <string name="add_new_perennial_instruction">Adicione sua nova planta perene, depois retorne à atividade para selecioná-la</string>
+
+    <!-- New activity types -->
+    <string name="type_flowering">Florescimento</string>
+    <string name="type_repotting">Replantio</string>
+
+    <!-- Plant statistics -->
+    <string name="plant_statistics">Estatísticas</string>
+    <string name="activity_counts">Atividades</string>
+    <string name="sowing_count">Semeaduras</string>
+    <string name="planting_count">Plantios</string>
+    <string name="flowering_count">Florescimentos</string>
+    <string name="harvest_count">Colheitas</string>
+    <string name="watering_count">Regas</string>
+    <string name="repotting_count">Replantios</string>
+    <string name="total_plants_planted">Plantas plantadas</string>
+    <string name="plants_count">Número de plantas</string>
+    <string name="error_invalid_plants_count">Número inválido de plantas</string>
+
+    <string name="harvest_statistics">Colheitas</string>
+    <string name="total_harvested">Total colhido</string>
+    <string name="average_harvest">Média por colheita</string>
+    <string name="max_harvest">Colheita máxima</string>
+    <string name="last_harvest_date">Última colheita</string>
+
+    <string name="growth_times">Tempos de crescimento</string>
+    <string name="days_sowing_to_harvest">Da semeadura à colheita</string>
+    <string name="days_planting_to_harvest">Do plantio à colheita</string>
+    <string name="days_flowering_to_harvest">Do florescimento à colheita</string>
+    <string name="days_format">%d dias</string>
+
+    <string name="recent_harvests">Colheitas recentes</string>
+    <string name="no_statistics_available">Nenhuma estatística disponível</string>
+    <string name="see_statistics">Ver estatísticas</string>
+    <string name="back_to_plant">Voltar à planta</string>
+
+    <!-- Add to values-en/strings.xml -->
+
+    <!-- Yield statistics -->
+    <string name="yield_statistics">Rendimento</string>
+    <string name="yield_per_plant">Rendimento por planta</string>
+    <string name="yield_per_plant_format">%1$.2f kg</string>
+
+    <!-- Seasonality -->
+    <string name="seasonality">Sazonalidade</string>
+    <string name="peak_production_month">Produção de pico</string>
+    <string name="peak_production_month_format">Produção de pico em %1$s</string>
+    <string name="harvest_quantity_title">Quantidade de colheita</string>
+
+    <!-- Annual comparison -->
+    <string name="annual_comparison">Comparação anual</string>
+    <string name="growth_rate_format">Evolução: %1$s</string>
+    <string name="not_enough_years_data">Dados anuais insuficientes</string>
+
+    <!-- Período ativo -->
+    <string name="active_period">Período ativo</string>
+    <string name="active_period_format">%1$d dias</string>
+    <string name="first_activity_date">Primeira atividade</string>
+    <string name="last_activity_date">Última atividade</string>
+    <string name="active_period_title">Período ativo</string>
+
+    <string name="harvest_quantity">%1$.3f kg</string>
+    <string name="planting_quantity">%1$d plantas</string>
+
+    <!-- Maintenance level -->
+    <string name="maintenance_level">Nível de manutenção</string>
+    <string name="maintenance_level_label">Nível</string>
+    <string name="maintenance_level_low">Baixo</string>
+    <string name="maintenance_level_medium">Médio</string>
+    <string name="maintenance_level_high">Alto</string>
+    <string name="maintenance_level_unknown">Desconhecido</string>
+    <string name="maintenance_score">Pontuação</string>
+    <string name="activity_count">Contagem de atividades</string>
+    <string name="maintenance_score_format">%1$d/100</string>
+
+    <!-- Forecast -->
+    <string name="forecast">Previsão</string>
+    <string name="next_sowing_date">Próxima semeadura</string>
+    <string name="next_harvest_date">Próxima colheita</string>
+    <string name="estimated_yield">Rendimento estimado</string>
+    <string name="not_enough_data">Dados insuficientes</string>
+    <string name="no_data_available">Nenhum dado</string>
+
+    <!-- New strings for harvest window -->
+    <string name="harvest_window">Janela de colheita</string>
+    <string name="harvest_window_format">%d dias</string>
+
+    <!-- New strings for comparative analysis -->
+    <string name="comparative_analysis">Análise comparativa</string>
+    <string name="average_yield_for_species">Rendimento médio da espécie</string>
+    <string name="yield_percentile">Desempenho relativo</string>
+    <string name="yield_percentile_format">Top %d%%</string>
+
+    <!-- New strings for lifecycle prediction -->
+    <string name="lifecycle_prediction">Previsão do ciclo de vida</string>
+    <string name="productivity_peak_year">Ano de pico de produtividade</string>
+    <string name="remaining_life_years">Vida produtiva restante</string>
+    <string name="remaining_years_format">%d anos</string>
+
+    <!-- Month names -->
+    <string-array name="month_names">
+        <item>Janeiro</item>
+        <item>Fevereiro</item>
+        <item>Março</item>
+        <item>Abril</item>
+        <item>Maio</item>
+        <item>Junho</item>
+        <item>Julho</item>
+        <item>Agosto</item>
+        <item>Setembro</item>
+        <item>Outubro</item>
+        <item>Novembro</item>
+        <item>Dezembro</item>
+    </string-array>
+
+    <!-- Photo related strings -->
+    <string name="add_photo">Adicionar foto</string>
+    <string name="delete_photo">Excluir foto</string>
+    <string name="delete_photo_confirm">Deseja excluir esta foto?</string>
+    <string name="delete_photo_yes">Excluir</string>
+    <string name="photo_content_description">Foto</string>
+    <string name="photo_placeholder_description">Nenhuma foto</string>
+    <string name="error_loading_photo">Erro ao carregar foto</string>
+
+    <!-- Scan / OCR / PlantNet -->
+    <string name="scan_seed_packet">Digitalizar embalagem de sementes</string>
+    <string name="identify_plant">Identificar uma planta</string>
+    <string name="ocr_result_title">Resultados da digitalização</string>
+    <string name="ocr_result_plant_name">Nome da planta</string>
+    <string name="ocr_result_variety">Variedade</string>
+    <string name="ocr_result_sowing">Períodos de sementeira detetados</string>
+    <string name="ocr_result_planting">Períodos de plantação detetados</string>
+    <string name="ocr_result_harvest">Períodos de colheita detetados</string>
+    <string name="ocr_result_prefill">Pré-preencher o formulário</string>
+    <string name="ocr_no_text">Nenhum texto detetado nesta imagem</string>
+    <string name="ocr_analyzing">A analisar imagem…</string>
+    <string name="plantnet_result_title">Planta identificada</string>
+    <string name="plantnet_confidence">Confiança: %1$d%%</string>
+    <string name="plantnet_no_connection">Sem ligação à internet disponível</string>
+    <string name="plantnet_no_result">Nenhuma planta identificada</string>
+    <string name="plantnet_select_organ">Selecionar a parte fotografada</string>
+    <string name="organ_leaf">Folha</string>
+    <string name="organ_flower">Flor</string>
+    <string name="organ_fruit">Fruto</string>
+    <string name="organ_bark">Casca</string>
+    <string name="organ_auto">Deteção automática</string>
+
+    <!-- Plant Placement dialog -->
+    <string name="error_enter_width">Por favor, insira uma largura</string>
+    <string name="error_invalid_width">A largura deve ser um número válido</string>
+    <string name="error_enter_height">Por favor, insira uma altura</string>
+    <string name="error_invalid_height">A altura deve ser um número válido</string>
+    <string name="error_select_plant">Por favor, selecione pelo menos uma planta</string>
+    <string name="plants_added_success">%d plantas adicionadas com sucesso</string>
+    <string name="plant_added_success">Planta adicionada com sucesso</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_export">Exportar</string>
+    <string name="backup_import">Importar</string>
+    <string name="backup_success">Backup bem-sucedido</string>
+    <string name="backup_error">Erro de backup</string>
+    <string name="backup_error_with_message">Erro de backup: %1$s</string>
+    <string name="restore_backup_title">Restaurar backup</string>
+    <string name="restore_backup_message">Aviso: Esta ação substituirá todos os dados existentes. Deseja continuar?</string>
+    <string name="restore_success">Restauração bem-sucedida</string>
+    <string name="restore_error">Erro de restauração</string>
+    <string name="restore_error_with_message">Erro de restauração: %1$s</string>
+    <string name="restore">Restaurar</string>
+    <string name="restore_backup_method_choice">Como deseja importar os dados?</string>
+    <string name="merge">Mesclar</string>
+    <string name="replace">Substituir</string>
+    <string name="merge_confirmation_title">Mesclar dados</string>
+    <string name="merge_confirmation_message">Novos dados serão adicionados aos dados existentes. Esta ação não pode ser desfeita.</string>
+    <string name="replace_confirmation_title">Substituir dados</string>
+    <string name="replace_confirmation_message">Todos os dados existentes serão apagados e substituídos por novos dados. Esta ação não pode ser desfeita.</string>
+    <string name="ok_button">OK</string>
+
+    <!-- Last harvests constants -->
+    <string name="last_harvest_quantity_with_date" formatted="false">%.2f kg - %s</string>
+    <string name="last_harvest_accessibility_description" formatted="false">Colheita de %.2f kg em %s</string>
+
+    <!-- Storage Keys -->
+    <string name="storage_key_sowing">SEMEADURA</string>
+    <string name="storage_key_planting">PLANTIO</string>
+    <string name="storage_key_watering">REGA</string>
+    <string name="storage_key_harvest">COLHEITA</string>
+    <string name="storage_key_amendment">CORREÇÃO</string>
+    <string name="storage_key_treatment">TRATAMENTO</string>
+    <string name="storage_key_pruning">PODA</string>
+    <string name="storage_key_cutting">ESTACA</string>
+    <string name="storage_key_grafting">ENXERTO</string>
+    <string name="storage_key_other">OUTRO</string>
+
+    <!-- Period Types Headers -->
+    <string name="period_type_sowing">Período de semeadura</string>
+    <string name="period_type_planting">Período de plantio</string>
+    <string name="period_type_flowering">Período de florescimento</string>
+    <string name="period_type_harvest">Período de colheita</string>
+    <string name="period_type_pruning">Período de poda</string>
+    <string name="period_type_multiplication">Período de multiplicação</string>
+
+    <!-- Filter Headers -->
+    <string name="filter_type_header">Filtrar tipo</string>
+    <string name="category_type_header">Tipo de categoria</string>
+    <string name="plant_type_header">Tipo de planta</string>
+
+    <!-- Error Messages -->
+    <string name="error_invalid_activity_type">Tipo de atividade inválido</string>
+    <string name="error_invalid_category">Categoria inválida</string>
+    <string name="error_invalid_plant_type">Tipo de planta inválido</string>
+    <string name="error_invalid_period_type">Tipo de período inválido</string>
+
+    <string name="take_photo">Tirar uma foto</string>
+    <string name="choose_from_gallery">Escolher da galeria</string>
+    <string name="note_photo">Foto da nota</string>
+    <string name="photo_placeholder">Local da foto</string>
+    <string name="perennial_photo">Foto da perene</string>
+    <string name="seed_photo">Foto da semente</string>
+
+    <!-- Premium Features -->
+    <string name="premium_button">Atualizar para Premium</string>
+    <string name="premium_activated">Premium ativado</string>
+    <string name="premium_dialog_title">Atualizar para Premium</string>
+    <string name="premium_dialog_message">Aproveite o aplicativo sem anúncios!</string>
+    <string name="premium_purchase">Comprar</string>
+    <string name="premium_success">Compra bem-sucedida! Chega de anúncios.</string>
+    <string name="premium_error">Erro ao ativar a versão premium. Tente novamente.</string>
+
+    <!-- Premium Section -->
+    <string name="premium_section_title">Versão Premium</string>
+    <string name="premium_benefits">Aproveite o Hortus Logbook sem anúncios e apoie o desenvolvimento de novos recursos.</string>
+
+    <string name="next">Próximo</string>
+    <string name="skip">Pular</string>
+    <string name="get_started">Começar</string>
+    <string name="onboarding_image_description">Ilustração do recurso</string>
+    <string name="help_title">Ajuda</string>
+    <string name="show_onboarding">Ver introdução</string>
+
+    <!-- Onboarding screens titles -->
+    <string name="onboarding_title_1">Como usar o Hortus Logbook?</string>
+    <string name="onboarding_title_2">Gerencie suas sementes e plantios</string>
+    <string name="onboarding_title_3">Acompanhe o crescimento das suas plantas</string>
+    <string name="onboarding_title_4">Registre suas colheitas</string>
+
+    <!-- Onboarding screens descriptions -->
+    <string name="onboarding_description_1">Adicione suas sementes de plantas anuais com datas importantes!</string>
+    <string name="onboarding_description_2">Adicione suas plantas perenes com datas importantes!</string>
+    <string name="onboarding_description_3">Crie o plano do seu jardim!</string>
+    <string name="onboarding_description_4">Adicione as atividades realizadas ou aquelas que você planeja, com o botão "+"!</string>
+
+    <string name="catalogs_title">Catálogos</string>
+    <string name="download_catalogs">Ver catálogos</string>
+    <string name="catalogs_description">Acesse catálogos de plantas para importar no seu aplicativo.</string>
+
+    <string name="plants_selection">Plantas relacionadas</string>
+    <string name="select_seeds">Anuais</string>
+    <string name="select_perennials">Perenes</string>
+    <string name="selected_seeds_format">Anuais: %1$s</string>
+    <string name="selected_perennials_format">Perenes: %1$s</string>
+    <string name="no_seeds_available">Nenhuma semente disponível</string>
+    <string name="no_perennials_available">Nenhuma planta perene disponível</string>
+    <string name="error_loading_seeds">Erro ao carregar sementes</string>
+    <string name="error_loading_perennials">Erro ao carregar perenes</string>
+    <string name="error_loading_plants">Erro ao carregar plantas: %1$s</string>
+    <string name="error_saving_associations">Erro ao salvar associações: %1$s</string>
+
+    <string name="expand_activity">Mostrar detalhes</string>
+    <string name="edit_activity">Editar atividade</string>
+
+    <string name="view_history">Ver histórico</string>
+    <string name="plant_history_title">Histórico: %1$s</string>
+    <string name="no_activities_found">Nenhuma atividade encontrada</string>
+    <string name="no_activities_for_plant">Nenhuma atividade foi registrada para esta planta</string>
+    <string name="long_maturation_plant_message">Não aplicável para este tipo de planta</string>
+    <string name="long_maturation_plant_description">Árvores e arbustos têm ciclos de crescimento que abrangem vários anos</string>
+
+    <string name="flowering_comparison">Comparação de Florescimento</string>
+    <string name="flowering_day_of_year">Data de Florescimento</string>
+    <string name="flowering_difference_format">%1$d dias %2$s que o ano anterior</string>
+    <string name="earlier">mais cedo</string>
+    <string name="similar_period">na mesma época</string>
+    <string name="flowering_comparison_with_difference">%1$s (%2$s)</string>
+    <string name="flowering_earlier">Florescimento mais cedo que o ano anterior</string>
+    <string name="flowering_later">Florescimento mais tarde que o ano anterior</string>
+    <string name="flowering_similar">Florescimento similar ao ano anterior</string>
+
+    <!-- Garden Plan Help Dialog -->
+    <string name="dont_show_again">Não mostrar novamente</string>
+    <string name="garden_plan_help_title">Guia de Uso do Plano do Jardim</string>
+    <string name="garden_plan_help_zoom">• Zoom: Belisque com dois dedos para ampliar ou reduzir no plano do jardim.</string>
+    <string name="garden_plan_help_pan">• Panorâmica: Arraste com um dedo para se mover pelo plano do jardim.</string>
+    <string name="garden_plan_help_edit_mode">• Modo de Edição: Alterne o modo de edição com o botão no topo para fazer alterações no seu plano.</string>
+    <string name="garden_plan_help_move_plots">• Mover Canteiros: No modo de edição, pressione e segure um canteiro e arraste para movê-lo.</string>
+    <string name="garden_plan_help_select_plots">• Selecionar Canteiros: Toque em um canteiro para selecioná-lo. Você pode adicionar plantas aos canteiros selecionados.</string>
+    <string name="garden_plan_help_double_click">• Duplo clique: No modo de edição, clicar duas vezes em um canteiro, caminho ou planta perene abre o diálogo de edição.</string>
+
+    <!-- Default values for garden plan -->
+    <string name="default_plot_width">100</string>
+    <string name="default_plot_height">100</string>
+    <string name="default_plot_rotation">0</string>
+    <string name="default_plan_width">500</string>
+    <string name="default_plan_height">500</string>
+    <string name="default_grid_size">20</string>
+    <string name="default_plot_name">Canteiro</string>
+
+    <!-- Consent related strings -->
+    <string name="consent_privacy_title">Preferências de Privacidade</string>
+    <string name="consent_privacy_description">Valorizamos sua privacidade. Por favor, selecione suas preferências sobre coleta de dados.</string>
+    <string name="consent_analytics">Análises</string>
+    <string name="consent_analytics_description">Permitir que coletemos dados de uso anônimos para melhorar a experiência do aplicativo.</string>
+    <string name="consent_ads">Anúncios Personalizados</string>
+    <string name="consent_ads_description">Permitir que mostremos anúncios personalizados baseados nos seus interesses.</string>
+    <string name="consent_dialog_title">Configurações de Privacidade</string>
+    <string name="consent_continue">Continuar</string>
+    <string name="consent_settings">Configurações de Privacidade</string>
+
+    <!-- Plant Statistics - Proximity and Density Analysis -->
+    <string name="favorable_neighbors_format">Vizinhos benéficos: %s</string>
+    <string name="unfavorable_neighbors_format">Vizinhos prejudiciais: %s</string>
+    <string name="no_proximity_data">Nenhum dado de proximidade disponível</string>
+    <string name="optimal_density_format">Densidade ideal: %.1f plantas/m² (%.1fkg/planta)</string>
+    <string name="current_density_format">Densidade atual: %.1f plantas/m² (%.1fkg/planta)</string>
+    <string name="no_density_data">Nenhum dado de densidade disponível</string>
+    <string name="proximity_analysis_title">Análise de Proximidade</string>
+    <string name="density_analysis_title">Análise de Densidade</string>
+
+    <!-- Garden Assistant - Rotation advice temporal info -->
+    <string name="this_year">(este ano)</string>
+    <string name="years_ago_format">(%d ano%s atrás)</string>
+    <string name="year_suffix_singular"></string>
+    <string name="year_suffix_plural">s</string>
+    <string name="after_family_format">Após %s%s</string>
+
+    <!-- Plurals -->
+    <plurals name="days_before_notification">
+        <item quantity="one">%d dia antes</item>
+        <item quantity="many">%d dias antes</item>
+        <item quantity="other">%d dias antes</item>
+    </plurals>
+
+    <plurals name="harvest_count">
+        <item quantity="one">%d colheita</item>
+        <item quantity="many">%d colheitas</item>
+        <item quantity="other">%d colheitas</item>
+    </plurals>
+
+    <!-- Yield by plant type statistics -->
+    <string name="yield_by_plant_type">Rendimento por Tipo de Planta</string>
+    <string name="seeds_production">Produção Anual</string>
+    <string name="perennials_production">Produção Perene</string>
+    <string name="seeds_yield_per_m2">Rendimento Anual/m²</string>
+    <string name="perennials_yield_per_m2">Rendimento Perene/m²</string>
+
+    <!-- Trends Tab Strings -->
+    <string name="growth_metrics">Métricas de Crescimento</string>
+    <string name="production_growth_rate">Taxa de Crescimento da Produção</string>
+    <string name="yield_improvement">Melhoria do Rendimento</string>
+    <string name="yearly_production_trend">Tendência de Produção Anual</string>
+    <string name="monthly_activity_trend">Distribuição Mensal de Atividades</string>
+    <string name="seasonal_distribution">Distribuição Sazonal</string>
+    <string name="diversity_evolution">Evolução da Biodiversidade</string>
+    <string name="no_trends_data">Nenhum dado de tendências disponível para o período selecionado</string>
+
+    <!-- Seasons -->
+    <string name="spring">Primavera</string>
+    <string name="summer">Verão</string>
+    <string name="fall">Outono</string>
+    <string name="winter">Inverno</string>
+
+    <!-- Month names arrays -->
+    <string-array name="month_names_short">
+        <item>Jan</item>
+        <item>Fev</item>
+        <item>Mar</item>
+        <item>Abr</item>
+        <item>Mai</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Ago</item>
+        <item>Set</item>
+        <item>Out</item>
+        <item>Nov</item>
+        <item>Dez</item>
+    </string-array>
+
+    <!-- Activities count plurals -->
+    <plurals name="activities_count">
+        <item quantity="one">%d atividade</item>
+        <item quantity="many">%d atividades</item>
+        <item quantity="other">%d atividades</item>
+    </plurals>
+
+    <!-- Recommendations Tab Strings -->
+    <string name="variety_suggestions">Sugestões de Variedades</string>
+    <string name="space_optimization_tips">Dicas de Otimização de Espaço</string>
+    <string name="seasonal_recommendations">Recomendações Sazonais</string>
+    <string name="plant_association_tips">Dicas de Associação de Plantas</string>
+    <string name="improvement_suggestions">Sugestões de Melhoria</string>
+    <string name="no_recommendations_data">Nenhuma recomendação disponível para o período selecionado</string>
+
+    <!-- Recommendation Details -->
+    <string name="expected_yield">Rendimento esperado:</string>
+    <string name="expected_impact">Impacto esperado:</string>
+    <string name="effort_required">Esforço necessário:</string>
+    <string name="expected_improvement">Melhoria esperada:</string>
+    <string name="companion_plants">Plantas companheiras:</string>
+    <string name="benefits">Benefícios:</string>
+    <string name="space_optimization">Otimização de Espaço</string>
+
+    <!-- Difficulty Levels -->
+    <string name="difficulty_easy">Fácil</string>
+    <string name="difficulty_medium">Médio</string>
+    <string name="difficulty_hard">Difícil</string>
+
+    <!-- Effort Levels -->
+    <string name="effort_low">Baixo</string>
+    <string name="effort_medium">Médio</string>
+    <string name="effort_high">Alto</string>
+
+    <!-- Improvement Areas -->
+    <string name="area_productivity">Produtividade</string>
+    <string name="area_efficiency">Eficiência</string>
+    <string name="area_diversity">Diversidade</string>
+    <string name="area_budget">Orçamento</string>
+    <string name="aggregation_sum">Total</string>
+    <string name="aggregation_average">Média / ano</string>
+    <string name="average_mode_label">Mostrando médias anuais</string>
+    <string name="average_mode_label_with_count">Médias anuais ao longo de %d anos</string>
+
+    <!-- Recommendation Content Strings -->
+    <string name="high_yielding_variety_format">%s (variedade de alto rendimento)</string>
+    <string name="based_on_high_productivity">Baseado na alta produtividade no seu jardim</string>
+    <string name="consider_vertical_gardening">Considere jardinagem vertical para otimização de espaço</string>
+    <string name="low_activity_month_suggestion">Mês de baixa atividade - considere planejar mais atividades</string>
+    <string name="complementary_plant">planta complementar</string>
+    <string name="improved_yield">Rendimento melhorado</string>
+    <string name="pest_control">Controle de pragas</string>
+    <string name="production_declining_suggestion">A produção está diminuindo - considere melhoria do solo</string>
+    <string name="rec_missing_prices">Defina preços para as suas plantas colhidas para acompanhar as economias estimadas</string>
+    <string name="rec_budget_exceeded">As despesas do jardim superam o valor produzido estimado — considere reduzir compras ou melhorar rendimentos</string>
+    <string name="rec_low_biodiversity">Baixa diversidade vegetal — considere adicionar novas espécies para melhorar a resiliência</string>
+    <string name="rec_consecutive_decline">A produção tem diminuído durante 2 ou mais anos consecutivos — reveja os seus métodos de cultivo</string>
+    <string name="rec_seasonal_creux">Mês historicamente pouco ativo — considere planear mais atividades no jardim</string>
+
+    <!-- Companion Planting Advice -->
+    <string name="good_companions_for">Boas companheiras para %s</string>
+    <string name="avoid_combinations_for">Evitar perto de %s</string>
+    <string name="suggested_companions_for">Considere adicionar perto de %s</string>
+    <string name="companion_benefits_desc">Essas companheiras funcionam bem juntas: %s</string>
+    <string name="antagonist_warning_desc">Mantenha essas plantas separadas: %s</string>
+    <string name="consider_adding_companions">Considere adicionar: %s</string>
+    <string name="positive_impact">Positivo</string>
+    <string name="prevent_issues">Prevenir problemas</string>
+    <string name="avoid_growth_issues">Evitar problemas de crescimento</string>
+
+    <!-- Search -->
+    <string name="search_hint">Pesquisar plantas, atividades, notas…</string>
+    <string name="search_section_seeds">Anuais</string>
+    <string name="search_section_perennials">Perenes</string>
+    <string name="search_section_activities">Atividades</string>
+    <string name="search_section_todo">A fazer</string>
+    <string name="search_section_notes">Notas</string>
+    <string name="search_no_results">Sem resultados</string>
+    <string name="search_see_all">Ver tudo (%d)</string>
+    <string name="search_button_description">Pesquisar</string>
+
+    <!-- Calendar view toggle -->
+    <string name="toggle_calendar_view">Alternar vista semana/mês</string>
+    <string name="go_to_today">Hoje</string>
+
+    <!-- Activity panel -->
+    <string name="expand">Expandir</string>
+    <string name="panel_title">Planejamento</string>
+    <string name="activity_created_confirmation">%s planejado</string>
+    <string name="date_outside_period">Esta data está fora do período</string>
+
+    <!-- Import warnings -->
+    <string name="import_warning_plot_skipped">Canteiro "%1$s" ignorado (plano de jardim ausente)</string>
+    <string name="import_warning_placement_skipped">Posicionamento "%1$s" ignorado (canteiro ausente)</string>
+    <string name="import_partial_success_title">Importação concluída com avisos</string>
+    <string name="import_partial_success_message">A importação foi bem-sucedida, mas alguns itens foram ignorados:\n\n%1$s</string>
+    <string name="include_photos_backup">Incluir fotos no backup</string>
+    <string name="backup_photos_compressing">Comprimindo fotos…</string>
+    <string name="backup_filename_zip">backup_hortus_%1$d.zip</string>
+
+    <!-- Orçamento / Economias (fases 9.5 + 9.6) -->
+    <string name="budget_tab">Orçamento</string>
+    <string name="budget_summary_title">Resumo financeiro</string>
+    <string name="price_per_kg_hint">Preço mercado (€/kg)</string>
+    <string name="price_per_kg_hint_format">Preço mercado (%s/kg)</string>
+    <string name="price_per_kg_label">Preço de mercado</string>
+    <string name="produced_value_label">Valor da colheita</string>
+    <string name="produced_value_format">%1$,.2f %2$s</string>
+    <string name="estimated_savings_label">Economias estimadas</string>
+    <string name="estimated_savings_positive">+%1$,.2f %2$s</string>
+    <string name="estimated_savings_negative">-%1$,.2f %2$s</string>
+    <string name="purchase_count_label">Compras</string>
+    <string name="purchase_count_format">%d compras</string>
+    <string name="produced_value_by_plant">Valor da colheita por planta</string>
+    <string name="yearly_expenses_chart_title">Despesas anuais</string>
+    <string name="yearly_savings_chart_title">Evolução das economias por ano</string>
+    <string name="year_comparison_badge">%1$s vs %2$d</string>
+    <string name="budget_empty_state">Nenhuma compra registada.\nAdicione uma atividade Compra com valor para acompanhar as despesas.</string>
+    <string name="define_prices_hint">Defina um preço de mercado nas fichas das suas plantas para calcular o valor da colheita.</string>
+    <string name="currency_settings_title">Moeda</string>
+    <string name="currency_settings_description">Escolha o símbolo de moeda para exibir os valores.</string>
+    <string name="currency_current_label">Atual: %s</string>
+    <string name="harvest_value_by_plant_title">Top plantas por valor colhido</string>
+    <string name="harvest_value_by_category_title">Valor da colheita por categoria</string>
+    <string name="harvest_value_format">%1$,.2f %2$s (%3$,.1f kg)</string>
+    <string name="no_harvest_value_data">Nenhum preço de mercado definido nas fichas das plantas.</string>
+
+    <!-- Calendar sync (9.8) -->
+    <string name="calendar_sync_title">Sincronização do calendário</string>
+    <string name="calendar_sync_enable">Sincronizar atividades com o calendário</string>
+    <string name="calendar_sync_select">Selecionar calendário</string>
+    <string name="calendar_sync_reminder">Lembrete</string>
+    <string name="calendar_sync_reminder_none">Nenhum</string>
+    <string name="calendar_sync_reminder_30min">30 minutos antes</string>
+    <string name="calendar_sync_reminder_1h">1 hora antes</string>
+    <string name="calendar_sync_reminder_2h">2 horas antes</string>
+    <string name="calendar_sync_reminder_1d">1 dia antes</string>
+    <string name="calendar_sync_reminder_2d">2 dias antes</string>
+    <string name="calendar_sync_enabled_toast">%d atividades sincronizadas</string>
+    <string name="calendar_sync_disabled_toast">Eventos do calendário removidos</string>
+    <string name="calendar_permission_denied">Permissão de calendário necessária</string>
+    <string name="calendar_sync_no_calendars">Nenhum calendário disponível neste dispositivo</string>
+    <string name="calendar_sync_select_first">Por favor, selecione primeiro um calendário</string>
+
+    <!-- Harvest dashboard (9.11) -->
+    <string name="harvest_dashboard_total">Total colhido</string>
+    <string name="harvest_dashboard_count">Colheitas</string>
+    <string name="harvest_dashboard_top">Melhor planta</string>
+    <string name="harvest_filter_all">Todos</string>
+    <string name="harvest_count_format">%d colheitas</string>
+    <string name="harvest_subtotal">Subtotal</string>
+    <string name="harvest_grand_total">Total geral</string>
+    <string name="harvest_generated_date">Gerado em %s</string>
+    <string name="harvest_empty">Nenhuma colheita registrada este ano</string>
+
+</resources>

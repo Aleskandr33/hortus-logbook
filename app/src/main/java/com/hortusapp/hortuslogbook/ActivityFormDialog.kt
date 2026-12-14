@@ -1,0 +1,760 @@
+package com.hortusapp.hortuslogbook
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.widget.ArrayAdapter
+import androidx.core.view.isVisible
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.hortusapp.hortuslogbook.databinding.DialogAddActivityBinding
+import com.hortusapp.hortuslogbook.constants.ActivityType
+import com.hortusapp.hortuslogbook.constants.HarvestCategory
+import com.hortusapp.hortuslogbook.constants.MultiplicationMethod
+import com.hortusapp.hortuslogbook.constants.PurchaseCategory
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.util.Locale
+import com.hortusapp.hortuslogbook.di.DialogEntryPoint
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class ActivityFormDialog(
+    private val context: Context,
+    private val lifecycleOwner: LifecycleOwner,
+    private val selectedDate: Long?,
+    private val existingActivity: GardenActivity? = null,
+    private val onActivityCreated: (GardenActivity, Boolean) -> Unit
+) {
+    private val dialog = BottomSheetDialog(context)
+    private val binding = DialogAddActivityBinding.inflate(LayoutInflater.from(context))
+
+    // Listes des plantes sélectionnées
+    private val selectedSeeds = mutableListOf<Seed>()
+    private val selectedPerennials = mutableListOf<Perennial>()
+
+    // Accès aux dépendances via Hilt EntryPoint
+    private val entryPoint by lazy {
+        EntryPointAccessors.fromApplication(context.applicationContext, DialogEntryPoint::class.java)
+    }
+
+    // Références aux repositories pour accéder aux données
+    private val seedRepository by lazy { entryPoint.seedRepository() }
+    private val perennialRepository by lazy { entryPoint.perennialRepository() }
+    private val activityPlantRepository by lazy { entryPoint.activityPlantAssociationRepository() }
+    private val gardenPlanRepository by lazy { entryPoint.gardenPlanRepository() }
+    private val settingsManager by lazy { entryPoint.settingsManager() }
+    
+    // Pour la sélection de parcelle
+    private val availablePlots = mutableListOf<GardenPlot>()
+    private var selectedPlot: GardenPlot? = null
+
+    init {
+        dialog.setContentView(binding.root)
+        // Charger les parcelles disponibles
+        loadAvailablePlots()
+    }
+
+    fun show() {
+        setupTypeDropdown()
+        setupCategoryDropdown()
+        setupMultiplicationMethodDropdown()
+        setupPurchaseCategoryDropdown()
+        setupButtons()
+        setupPlantSelectionButtons()
+
+        // Initialiser la visibilité de la sélection de parcelle et multiplication
+        binding.plotSelectionLayout.isVisible = false
+        binding.selectedPlotTextView.isVisible = false
+        binding.multiplicationMethodLayout.isVisible = false
+        binding.purchaseCategoryLayout.isVisible = false
+        binding.costLayout.isVisible = false
+
+        // Apply currency from settings
+        lifecycleOwner.lifecycleScope.launch {
+            val currency = settingsManager.currency.first()
+            binding.costInputLayout.hint = context.getString(R.string.purchase_cost_hint_format, currency)
+        }
+
+        existingActivity?.let { activity ->
+            binding.descriptionInput.setText(activity.description)
+
+            activity.quantity?.let { quantity ->
+                binding.quantityInput.setText(String.format(Locale.getDefault(), "%.3f", quantity))
+            }
+
+            // Afficher le nombre de plantes si disponible
+            activity.plantsCount?.let { count ->
+                binding.plantsCountInput.setText(String.format(Locale.getDefault(), "%d", count))
+            }
+
+            val activityType = ActivityType.fromStorageKey(activity.typeKey)
+            binding.typeDropdown.setText(activityType.toLocalizedString(context), false)
+            updateFormVisibility(activityType)
+
+            activity.categoryKey?.let { categoryKey ->
+                val category = HarvestCategory.fromStorageKey(categoryKey)
+                binding.categoryDropdown.setText(category.toLocalizedString(context), false)
+            }
+
+            activity.multiplicationMethodKey?.let { methodKey ->
+                val method = MultiplicationMethod.fromStorageKey(methodKey)
+                binding.multiplicationMethodDropdown.setText(method.toLocalizedString(context), false)
+            }
+
+            // Pré-remplissage pour PURCHASE
+            if (activityType == ActivityType.PURCHASE) {
+                activity.purchaseCategoryKey?.let { key ->
+                    val cat = PurchaseCategory.fromStorageKey(key)
+                    binding.purchaseCategoryDropdown.setText(cat.toLocalizedString(context), false)
+                }
+                activity.cost?.let { cost ->
+                    binding.costInput.setText(String.format(Locale.getDefault(), "%.2f", cost))
+                }
+            }
+
+            // Charger les plantes associées à l'activité existante
+            loadAssociatedPlants(activity.id)
+            
+            // Charger la parcelle associée à l'activité si c'est une plantation ou un semis
+            if ((activityType == ActivityType.PLANTING || activityType == ActivityType.SOWING) && activity.gardenPlotId != null) {
+                lifecycleOwner.lifecycleScope.launch {
+                    try {
+                        val plot = withContext(Dispatchers.IO) {
+                            gardenPlanRepository.getPlotById(activity.gardenPlotId)
+                        }
+                        plot?.let {
+                            selectedPlot = it
+                            updateSelectedPlotVisibility()
+                        }
+                    } catch (e: Exception) {
+                        android.util.Log.e("ActivityFormDialog", "Erreur lors du chargement de la parcelle: ${e.message}")
+                    }
+                }
+            }
+        }
+
+        dialog.show()
+    }
+
+    private fun setupTypeDropdown() {
+        val types = ActivityType.entries
+            .map { it.toLocalizedString(context) }
+
+        val adapter = ArrayAdapter(context, R.layout.list_item, types)
+        binding.typeDropdown.apply {
+            setAdapter(adapter)
+
+            setOnItemClickListener { _, _, position, _ ->
+                val selectedType = ActivityType.fromLocalizedString(types[position], context)
+                updateFormVisibility(selectedType)
+            }
+        }
+    }
+
+    private fun setupCategoryDropdown() {
+        val categories = HarvestCategory.entries
+            .map { it.toLocalizedString(context) }
+
+        val adapter = ArrayAdapter(context, R.layout.list_item, categories)
+        binding.categoryDropdown.setAdapter(adapter)
+    }
+
+    private fun setupMultiplicationMethodDropdown() {
+        val methods = MultiplicationMethod.entries
+            .map { it.toLocalizedString(context) }
+
+        val adapter = ArrayAdapter(context, R.layout.list_item, methods)
+        binding.multiplicationMethodDropdown.setAdapter(adapter)
+    }
+
+    private fun setupPurchaseCategoryDropdown() {
+        val categories = PurchaseCategory.entries
+            .map { it.toLocalizedString(context) }
+
+        val adapter = ArrayAdapter(context, R.layout.list_item, categories)
+        binding.purchaseCategoryDropdown.setAdapter(adapter)
+    }
+
+    private fun updateFormVisibility(type: ActivityType) {
+        val isHarvest = type == ActivityType.HARVEST
+        val isPlanting = type == ActivityType.PLANTING
+        val isMultiplication = type == ActivityType.MULTIPLICATION
+        val isPurchase = type == ActivityType.PURCHASE
+
+        // Champs récolte
+        binding.categoryLayout.isVisible = isHarvest
+        binding.quantityLayout.isVisible = isHarvest
+
+        // Nombre de plantes (plantation)
+        binding.plantsCountLayout.isVisible = isPlanting
+
+        // Méthode de multiplication
+        binding.multiplicationMethodLayout.isVisible = isMultiplication
+
+        // Sélection de parcelle
+        val shouldShowPlotSelection = type == ActivityType.PLANTING || type == ActivityType.SOWING
+        binding.plotSelectionLayout.isVisible = shouldShowPlotSelection
+        binding.selectedPlotTextView.isVisible = selectedPlot != null
+
+        // Champs achat
+        binding.purchaseCategoryLayout.isVisible = isPurchase
+        binding.costLayout.isVisible = isPurchase
+
+        // Masquer la sélection de plantes pour un achat
+        binding.selectSeedsButton.isVisible = !isPurchase
+        binding.selectPerennialsButton.isVisible = !isPurchase
+    }
+
+    private fun setupPlantSelectionButtons() {
+        // Bouton pour sélectionner des graines (annuelles)
+        binding.selectSeedsButton.setOnClickListener {
+            selectSeeds()
+        }
+
+        // Bouton pour sélectionner des vivaces
+        binding.selectPerennialsButton.setOnClickListener {
+            selectPerennials()
+        }
+
+        // Initialisation de l'affichage des plantes sélectionnées
+        updateSelectedPlantsVisibility()
+    }
+
+    private fun updateSelectedPlantsVisibility() {
+        // Mettre à jour l'affichage des plantes sélectionnées
+        binding.selectedSeedsTextView.apply {
+            isVisible = selectedSeeds.isNotEmpty()
+            text = if (selectedSeeds.isNotEmpty()) {
+                context.getString(
+                    R.string.selected_seeds_format,
+                    selectedSeeds.joinToString(", ") { seed ->
+                        seed.variety?.let { "${seed.name} (${seed.variety})" } ?: seed.name
+                    }
+                )
+            } else ""
+        }
+
+        binding.selectedPerennialsTextView.apply {
+            isVisible = selectedPerennials.isNotEmpty()
+            text = if (selectedPerennials.isNotEmpty()) {
+                context.getString(
+                    R.string.selected_perennials_format,
+                    selectedPerennials.joinToString(", ") { perennial ->
+                        perennial.variety?.let { "${perennial.name} (${perennial.variety})" } ?: perennial.name
+                    }
+                )
+            } else ""
+        }
+    }
+
+    private fun selectSeeds() {
+        // Utiliser le lifecycleScope pour les opérations asynchrones
+        lifecycleOwner.lifecycleScope.launch {
+            try {
+                // Récupérer la liste de toutes les graines
+                val seeds = withContext(Dispatchers.IO) {
+                    seedRepository.getAllSeeds().first()
+                }
+
+                if (seeds.isEmpty()) {
+                    showEmptySeedsDialog()
+                    return@launch
+                }
+
+                // Créer une vue personnalisée avec le bouton d'ajout en en-tête
+                val customTitleView = LayoutInflater.from(context).inflate(R.layout.dialog_title_with_add_button, null, false)
+                val titleTextView = customTitleView.findViewById<android.widget.TextView>(R.id.dialogTitle)
+                val addButton = customTitleView.findViewById<android.widget.ImageButton>(R.id.addButton)
+
+                titleTextView.text = context.getString(R.string.select_seeds)
+
+                // Préparer la liste des noms et les états de sélection
+                val seedNames = seeds.map { seed ->
+                    seed.variety?.let { "${seed.name} (${seed.variety})" } ?: seed.name
+                }
+                val checkedItems = seeds.map { seed -> selectedSeeds.any { it.id == seed.id } }.toBooleanArray()
+
+                // Créer le dialogue sans l'afficher encore
+                val alertDialog = MaterialAlertDialogBuilder(context)
+                    .setCustomTitle(customTitleView)
+                    .setMultiChoiceItems(seedNames.toTypedArray(), checkedItems) { _, which, isChecked ->
+                        // Mettre à jour la sélection
+                        if (isChecked) {
+                            if (!selectedSeeds.any { it.id == seeds[which].id }) {
+                                selectedSeeds.add(seeds[which])
+                            }
+                        } else {
+                            selectedSeeds.removeAll { it.id == seeds[which].id }
+                        }
+                    }
+                    .setPositiveButton(context.getString(R.string.ok_button)) { _, _ ->
+                        updateSelectedPlantsVisibility()
+                    }
+                    .setNegativeButton(context.getString(R.string.cancel_button), null)
+                    .create()
+
+                // Configurer le bouton d'ajout
+                addButton.setOnClickListener {
+                    // Fermer le dialogue de sélection
+                    alertDialog.dismiss()
+
+                    // Ouvrer le fragment SeedList (qui contient les mécanismes pour ajouter une graine)
+                    val mainActivity = context as? MainActivity
+                    if (mainActivity != null) {
+                        // Ouvrir le fragment SeedList
+                        mainActivity.showSeedList()
+                        // Afficher un message guidance
+                        showMessage(context.getString(R.string.add_new_seed_instruction))
+                    }
+                }
+
+                // Afficher le dialogue
+                alertDialog.show()
+            } catch (e: Exception) {
+                showMessage(context.getString(R.string.error_loading_seeds))
+            }
+        }
+    }
+
+    private fun showEmptySeedsDialog() {
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.no_seeds_available))
+            .setMessage(context.getString(R.string.would_you_like_to_add_seed))
+            .setPositiveButton(context.getString(R.string.yes)) { _, _ ->
+                // Ouvrer le fragment SeedList
+                val mainActivity = context as? MainActivity
+                if (mainActivity != null) {
+                    mainActivity.showSeedList()
+                    showMessage(context.getString(R.string.add_new_seed_instruction))
+                }
+            }
+            .setNegativeButton(context.getString(R.string.no), null)
+            .show()
+    }
+
+    private fun selectPerennials() {
+        // Utiliser le lifecycleScope pour les opérations asynchrones
+        lifecycleOwner.lifecycleScope.launch {
+            try {
+                // Récupérer la liste de toutes les plantes vivaces
+                val perennials = withContext(Dispatchers.IO) {
+                    perennialRepository.getAllPerennials().first()
+                }
+
+                if (perennials.isEmpty()) {
+                    showEmptyPerennialsDialog()
+                    return@launch
+                }
+
+                // Créer une vue personnalisée avec le bouton d'ajout en en-tête
+                val customTitleView = LayoutInflater.from(context).inflate(R.layout.dialog_title_with_add_button, null, false)
+                val titleTextView = customTitleView.findViewById<android.widget.TextView>(R.id.dialogTitle)
+                val addButton = customTitleView.findViewById<android.widget.ImageButton>(R.id.addButton)
+
+                titleTextView.text = context.getString(R.string.select_perennials)
+
+                // Préparer la liste des noms et les états de sélection
+                val perennialNames = perennials.map { perennial ->
+                    perennial.variety?.let { "${perennial.name} (${perennial.variety})" } ?: perennial.name
+                }
+                val checkedItems = perennials.map { perennial -> selectedPerennials.any { it.id == perennial.id } }.toBooleanArray()
+
+                // Créer le dialogue sans l'afficher encore
+                val alertDialog = MaterialAlertDialogBuilder(context)
+                    .setCustomTitle(customTitleView)
+                    .setMultiChoiceItems(perennialNames.toTypedArray(), checkedItems) { _, which, isChecked ->
+                        // Mettre à jour la sélection
+                        if (isChecked) {
+                            if (!selectedPerennials.any { it.id == perennials[which].id }) {
+                                selectedPerennials.add(perennials[which])
+                            }
+                        } else {
+                            selectedPerennials.removeAll { it.id == perennials[which].id }
+                        }
+                    }
+                    .setPositiveButton(context.getString(R.string.ok_button)) { _, _ ->
+                        updateSelectedPlantsVisibility()
+                    }
+                    .setNegativeButton(context.getString(R.string.cancel_button), null)
+                    .create()
+
+                // Configurer le bouton d'ajout
+                addButton.setOnClickListener {
+                    // Fermer le dialogue de sélection
+                    alertDialog.dismiss()
+
+                    // Ouvrir le fragment PerennialList
+                    val mainActivity = context as? MainActivity
+                    if (mainActivity != null) {
+                        mainActivity.showPerennialList()
+                        showMessage(context.getString(R.string.add_new_perennial_instruction))
+                    }
+                }
+
+                // Afficher le dialogue
+                alertDialog.show()
+            } catch (e: Exception) {
+                showMessage(context.getString(R.string.error_loading_perennials))
+            }
+        }
+    }
+
+    private fun showEmptyPerennialsDialog() {
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.no_perennials_available))
+            .setMessage(context.getString(R.string.would_you_like_to_add_perennial))
+            .setPositiveButton(context.getString(R.string.yes)) { _, _ ->
+                // Ouvrer le fragment PerennialList
+                val mainActivity = context as? MainActivity
+                if (mainActivity != null) {
+                    mainActivity.showPerennialList()
+                    showMessage(context.getString(R.string.add_new_perennial_instruction))
+                }
+            }
+            .setNegativeButton(context.getString(R.string.no), null)
+            .show()
+    }
+
+    private fun loadAssociatedPlants(activityId: Long) {
+        if (activityId == 0L) return
+
+        lifecycleOwner.lifecycleScope.launch {
+            try {
+                // Charger les graines associées
+                withContext(Dispatchers.IO) {
+                    val seeds = activityPlantRepository.getSeedsForActivity(activityId).first()
+                    selectedSeeds.clear()
+                    selectedSeeds.addAll(seeds)
+                }
+
+                // Charger les vivaces associées
+                withContext(Dispatchers.IO) {
+                    val perennials = activityPlantRepository.getPerennialsForActivity(activityId).first()
+                    selectedPerennials.clear()
+                    selectedPerennials.addAll(perennials)
+                }
+
+                // Mettre à jour l'affichage
+                updateSelectedPlantsVisibility()
+            } catch (e: Exception) {
+                showMessage(context.getString(R.string.error_loading_plants, e.message))
+            }
+        }
+    }
+
+    private fun setupButtons() {
+        binding.cancelButton.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        binding.saveButton.setOnClickListener {
+            if (validateForm()) {
+                createActivity()
+                dialog.dismiss()
+            }
+        }
+        
+        // Configuration du bouton de sélection de parcelle
+        binding.selectPlotButton.setOnClickListener {
+            selectPlot()
+        }
+    }
+    
+    private fun loadAvailablePlots() {
+        lifecycleOwner.lifecycleScope.launch {
+            try {
+                // Obtenir d'abord le plan par défaut
+                val defaultPlan = withContext(Dispatchers.IO) {
+                    val defaultPlanFlow = gardenPlanRepository.getDefaultGardenPlan().first()
+                    defaultPlanFlow ?: run {
+                        val allPlans = gardenPlanRepository.getAllGardenPlans().first()
+                        if (allPlans.isNotEmpty()) allPlans[0] else null
+                    }
+                }
+                
+                if (defaultPlan != null) {
+                    // Charger les parcelles pour ce plan
+                    val plots = withContext(Dispatchers.IO) {
+                        gardenPlanRepository.getPlotsForPlan(defaultPlan.id).first()
+                    }
+                    
+                    availablePlots.clear()
+                    availablePlots.addAll(plots)
+                    
+                    android.util.Log.d("ActivityFormDialog", "Parcelles chargées: ${availablePlots.size}")
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("ActivityFormDialog", "Erreur lors du chargement des parcelles: ${e.message}")
+                showMessage(context.getString(R.string.error_loading_plots, e.message))
+            }
+        }
+    }
+    
+    private fun selectPlot() {
+        if (availablePlots.isEmpty()) {
+            showEmptyPlotsDialog()
+            return
+        }
+        
+        // Préparer la liste des noms de parcelles
+        val plotNames = availablePlots.map { it.name }.toTypedArray()
+        
+        // Déterminer l'index de la parcelle actuellement sélectionnée
+        val currentSelectionIndex = if (selectedPlot != null) {
+            availablePlots.indexOfFirst { it.id == selectedPlot?.id }
+        } else -1
+        
+        // Afficher un dialogue de sélection
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.select_plot))
+            .setSingleChoiceItems(plotNames, currentSelectionIndex) { _, which ->
+                selectedPlot = availablePlots[which]
+                // Mettre à jour l'affichage de la parcelle sélectionnée
+                updateSelectedPlotVisibility()
+            }
+            .setPositiveButton(context.getString(R.string.ok_button), null)
+            .setNegativeButton(context.getString(R.string.cancel_button)) { _, _ ->
+                // Annuler la sélection si demandé
+                if (currentSelectionIndex == -1) {
+                    selectedPlot = null
+                    updateSelectedPlotVisibility()
+                }
+            }
+            .show()
+    }
+    
+    private fun updateSelectedPlotVisibility() {
+        binding.selectedPlotTextView.apply {
+            isVisible = selectedPlot != null
+            text = selectedPlot?.let {
+                context.getString(R.string.selected_plot_format, it.name)
+            } ?: ""
+        }
+    }
+    
+    private fun showEmptyPlotsDialog() {
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.no_plots_available))
+            .setMessage(context.getString(R.string.would_you_like_to_add_plot))
+            .setPositiveButton(context.getString(R.string.yes)) { _, _ ->
+                // Rediriger vers le fragment du plan du jardin pour ajouter une parcelle
+                val mainActivity = context as? MainActivity
+                if (mainActivity != null) {
+                    // Ouvrir le fragment GardenPlan en appelant le fragment via FragmentManager
+                    mainActivity.supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, GardenPlanFragment())
+                        .addToBackStack(null)
+                        .commit()
+                    // Afficher un message d'instruction
+                    showMessage(context.getString(R.string.add_new_plot_instruction))
+                }
+            }
+            .setNegativeButton(context.getString(R.string.no), null)
+            .show()
+    }
+
+    private fun validateForm(): Boolean {
+        var isValid = true
+
+        if (binding.typeDropdown.text.isNullOrEmpty()) {
+            binding.typeInputLayout.error = context.getString(R.string.error_select_activity_type)
+            isValid = false
+        } else {
+            binding.typeInputLayout.error = null
+        }
+
+        binding.descriptionInput.error = null
+
+        try {
+            val activityType = ActivityType.fromLocalizedString(
+                binding.typeDropdown.text.toString(),
+                context
+            )
+
+            if (activityType == ActivityType.HARVEST) {
+                if (binding.categoryDropdown.text.isNullOrEmpty()) {
+                    binding.categoryInputLayout.error = context.getString(R.string.error_select_category)
+                    isValid = false
+                } else {
+                    binding.categoryInputLayout.error = null
+                }
+
+                val quantityText = binding.quantityInput.text?.toString()
+                if (quantityText.isNullOrEmpty()) {
+                    binding.quantityInput.error = context.getString(R.string.error_enter_quantity)
+                    isValid = false
+                } else {
+                    try {
+                        quantityText.replace(',', '.').toFloat()
+                        binding.quantityInput.error = null
+                    } catch (e: NumberFormatException) {
+                        binding.quantityInput.error = context.getString(R.string.error_invalid_quantity)
+                        isValid = false
+                    }
+                }
+            }
+
+            // Validation pour les activités de plantation
+            if (activityType == ActivityType.PLANTING) {
+                // Validation du nombre de plantes
+                val plantsCountText = binding.plantsCountInput.text?.toString()
+                if (!plantsCountText.isNullOrEmpty()) {
+                    try {
+                        plantsCountText.toInt()
+                        binding.plantsCountInput.error = null
+                    } catch (e: NumberFormatException) {
+                        binding.plantsCountInput.error = context.getString(R.string.error_invalid_plants_count)
+                        isValid = false
+                    }
+                }
+                
+                // La sélection d'une parcelle est maintenant optionnelle pour PLANTING
+            }
+            
+            // Validation pour les activités de semis - aucune validation spécifique requise
+            if (activityType == ActivityType.SOWING) {
+                // La sélection d'une parcelle est optionnelle pour SOWING
+            }
+
+            // Validation pour les activités de multiplication
+            if (activityType == ActivityType.MULTIPLICATION) {
+                if (binding.multiplicationMethodDropdown.text.isNullOrEmpty()) {
+                    binding.multiplicationMethodInputLayout.error = context.getString(R.string.error_select_multiplication_method)
+                    isValid = false
+                } else {
+                    binding.multiplicationMethodInputLayout.error = null
+                }
+            }
+        } catch (e: IllegalArgumentException) {
+            binding.typeInputLayout.error = e.message
+            isValid = false
+        }
+
+        return isValid
+    }
+
+    private fun createActivity() {
+        try {
+            val activityType = ActivityType.fromLocalizedString(
+                binding.typeDropdown.text.toString(),
+                context
+            )
+
+            val categoryKey = if (binding.categoryLayout.isVisible) {
+                val category = HarvestCategory.fromLocalizedString(
+                    binding.categoryDropdown.text.toString(),
+                    context
+                )
+                category.storageKey
+            } else null
+
+            val plantsNames = mutableListOf<String>()
+
+            selectedSeeds.forEach { seed ->
+                val plantText = seed.variety?.let { "${seed.name} (${seed.variety})" } ?: seed.name
+                plantsNames.add(plantText)
+            }
+
+            selectedPerennials.forEach { perennial ->
+                val plantText = perennial.variety?.let { "${perennial.name} (${perennial.variety})" } ?: perennial.name
+                plantsNames.add(plantText)
+            }
+
+            val originalDescription = binding.descriptionInput.text.toString().trim()
+            val plantsDescription = if (plantsNames.isNotEmpty()) {
+                if (originalDescription.isNotEmpty()) {
+                    "\n\n${plantsNames.joinToString(", ")}"
+                } else {
+                    plantsNames.joinToString(", ")
+                }
+            } else {
+                ""
+            }
+
+            // Récupérer le nombre de plantes pour les plantations
+            val plantsCount = if (activityType == ActivityType.PLANTING) {
+                binding.plantsCountInput.text?.toString()?.toIntOrNull()
+            } else null
+
+            // Récupérer la méthode de multiplication
+            val multiplicationMethodKey = if (activityType == ActivityType.MULTIPLICATION && binding.multiplicationMethodLayout.isVisible) {
+                val methodText = binding.multiplicationMethodDropdown.text.toString()
+                if (methodText.isNotEmpty()) {
+                    try {
+                        MultiplicationMethod.fromLocalizedString(methodText, context).storageKey
+                    } catch (e: IllegalArgumentException) {
+                        null
+                    }
+                } else null
+            } else null
+
+            // Lire le coût et la catégorie d'achat pour PURCHASE
+            val cost = if (activityType == ActivityType.PURCHASE) {
+                binding.costInput.text.toString().replace(',', '.').toFloatOrNull()
+            } else null
+
+            val purchaseCategoryKey = if (activityType == ActivityType.PURCHASE) {
+                val catText = binding.purchaseCategoryDropdown.text.toString()
+                if (catText.isNotEmpty()) {
+                    try {
+                        PurchaseCategory.fromLocalizedString(catText, context).storageKey
+                    } catch (e: IllegalArgumentException) { null }
+                } else null
+            } else null
+
+            val activity = GardenActivity(
+                id = existingActivity?.id ?: 0,
+                typeKey = activityType.storageKey,
+                date = selectedDate ?: System.currentTimeMillis(),
+                description = originalDescription + plantsDescription,
+                categoryKey = categoryKey,
+                quantity = if (binding.quantityLayout.isVisible) {
+                    binding.quantityInput.text.toString().toFloatOrNull()
+                } else null,
+                plantsCount = plantsCount,
+                gardenPlotId = if (activityType == ActivityType.PLANTING || activityType == ActivityType.SOWING) selectedPlot?.id?.toLong() else null,
+                multiplicationMethodKey = multiplicationMethodKey,
+                cost = cost,
+                purchaseCategoryKey = purchaseCategoryKey
+            )
+
+            val shouldNotify = existingActivity == null && activity.date > System.currentTimeMillis()
+
+            onActivityCreated(activity, shouldNotify)
+
+            if (existingActivity != null) {
+                saveAssociatedPlants(existingActivity.id)
+            }
+
+            (context as? MainActivity)?.trackUserAction()
+        } catch (e: IllegalArgumentException) {
+            binding.typeInputLayout.error = e.message
+        }
+    }
+
+    fun saveAssociatedPlants(activityId: Long) {
+        if (activityId == 0L) return  // Si l'ID d'activité est 0, on ne fait rien
+
+        lifecycleOwner.lifecycleScope.launch {
+            try {
+                val seedIds = selectedSeeds.map { it.id }
+                activityPlantRepository.updateActivitySeedAssociations(activityId, seedIds)
+
+                val perennialIds = selectedPerennials.map { it.id }
+                activityPlantRepository.updateActivityPerennialAssociations(activityId, perennialIds)
+            } catch (e: Exception) {
+                showMessage(context.getString(R.string.error_saving_associations, e.message))
+            }
+        }
+    }
+
+    private fun showMessage(message: String) {
+        MaterialAlertDialogBuilder(context)
+            .setMessage(message)
+            .setPositiveButton(context.getString(R.string.ok_button), null)
+            .show()
+    }
+}

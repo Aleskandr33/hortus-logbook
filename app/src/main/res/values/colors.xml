@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme -->
+    <color name="primary">#bee2be</color>
+    <color name="primary_variant">#a5d4a5</color>
+    <color name="on_primary">#081f2a</color>
+    <color name="surface">#f6f6f6</color>
+    <color name="surface_variant">#ededed</color>
+    <color name="on_surface">#686767</color>
+    <color name="on_surface_variant">#686767</color>
+    <color name="text_control_secondary">#000000</color>
+    <color name="color_on_surface_variant">#686767</color>
+    <color name="secondary">#6298b8</color>
+    <color name="secondary_variant">#21272a</color>
+    <color name="on_secondary">#0e181d</color>
+    <color name="on_secondary_variant">#081f2a</color>
+    <color name="tertiary">#d4a6a5</color>
+
+
+    <!-- Dark theme -->
+    <color name="surface_dark">#121212</color>
+    <color name="surface_variant_dark">#21272a</color>
+    <color name="on_primary_dark">#dde9e2</color>
+    <color name="secondary_dark">#21272a</color>
+    <color name="on_secondary_dark">#dde9e2</color>
+    <color name="on_surface_dark">#dde9e2</color>
+    <color name="on_surface_variant_dark">#686767</color>
+    <color name="calendar_selected_day_dark">#8eb090</color>
+    <color name="calendar_current_day_dark">#dcc398</color>
+
+    <!-- Couleurs spécifiques pour le calendrier -->
+    <color name="calendar_selected_day">#8eb090</color>
+    <color name="calendar_current_day">#dcc398</color>
+
+    <!-- Couleurs pour les chips du calendrier / barre colorée des activités -->
+    <color name="sowing_chip_color">#5C9CE6</color>
+    <color name="planting_chip_color">#F4A742</color>
+    <color name="flowering_chip_color">#EC6FA2</color>
+    <color name="harvest_chip_color">#66BB6A</color>
+    <color name="pruning_chip_color">#D4A76A</color>
+    <color name="multiplication_chip_color">#B07CC8</color>
+    <color name="repotting_chip_color">#D4956A</color>
+    <color name="watering_chip_color">#52B8E8</color>
+    <color name="amendment_chip_color">#A89060</color>
+    <color name="treatment_chip_color">#E07068</color>
+    <color name="purchase_chip_color">#4DBFA8</color>
+    <color name="other_chip_color">#9E9E9E</color>
+
+    <!-- Couleurs texte des cartes d'activités (style Fresh Garden) -->
+    <color name="activity_card_title">#1B5E20</color>
+    <color name="activity_card_date">#66BB6A</color>
+    <color name="activity_card_description">#37474F</color>
+
+    <!-- Couleur fixe pour les icônes de la toolbar (indépendante du thème) -->
+    <color name="toolbar_icon_color">#1B1B1B</color>
+
+    <!-- Couleur d'arrière-plan des chips de filtre -->
+    <color name="chip_background_color_checked">@color/material_dynamic_secondary90</color>
+    <color name="chip_background_color_unchecked">@color/material_dynamic_secondary95</color>
+    
+    <!-- Garden Assistant priority colors -->
+    <color name="priority_high">#F44336</color>
+    <color name="priority_medium">#FF9800</color>
+    <color name="priority_low">#4CAF50</color>
+
+    <!-- Garden Assistant card colors -->
+    <color name="overdue_card_background">#15F44336</color>
+    <color name="overdue_strip_color">#E57373</color>
+    <color name="overdue_badge_background">#15E57373</color>
+    <color name="overdue_badge_text">#C62828</color>
+
+    <!-- Garden Assistant section colors -->
+    <color name="section_overdue">#C62828</color>
+    <color name="section_this_month">#EF6C00</color>
+    <color name="section_tips">#2E7D32</color>
+
+    <!-- Harvest category colors -->
+    <color name="harvest_vegetable_color">#4CAF50</color>
+    <color name="harvest_fruit_color">#FF9800</color>
+    <color name="harvest_herb_color">#9C27B0</color>
+    <color name="harvest_other_color">#607D8B</color>
+
+    <!-- Garden Assistant type colors (for strip and dashboard) -->
+    <color name="companion_planting_type_color">#66BB6A</color>
+    <color name="rotation_type_color">#FF7043</color>
+
+    <!-- Couleurs du plan de jardin -->
+    <color name="garden_plan_background">#F5F5F5</color>
+    <color name="plot_default_color">#A5D6A7</color>
+    <color name="annual_plant_color">#81C784</color>
+    <color name="perennial_plant_color">#66BB6A</color>
+    <color name="perennial_plant_stroke">#006400</color>
+    <color name="perennial_plant_fill">#009600</color>
+    
+    <!-- Couleurs des chemins -->
+    <color name="path_concrete">#C8C8C8</color>
+    <color name="path_wood_chips">#8B4513</color>
+    <color name="path_straw">#FFDF00</color>
+    <color name="path_stepping_stones">#A9A9A9</color>
+    <color name="path_gravel">#808080</color>
+    <color name="path_mulch">#654321</color>
+    <color name="path_default">#D2B48C</color>
+    
+    <!-- Couleurs pour les textures de chemins (GardenPlanViewExt) -->
+    <color name="path_texture_concrete">#C8C8C8</color>
+    <color name="path_texture_wood_chips">#8B4513</color>
+    <color name="path_texture_straw">#FFDF00</color>
+    <color name="path_texture_stepping_stones">#A9A9A9</color>
+    <color name="path_texture_gravel">#808080</color>
+    <color name="path_texture_mulch">#654321</color>
+    <color name="path_texture_default">#D2B48C</color>
+    
+    <!-- Couleurs pour les statistiques -->
+    <color name="seed_color">#81C784</color>
+    <color name="perennial_color">#66BB6A</color>
+    <color name="harvest_color">#a8c6a9</color>
+    
+    <!-- Couleurs saisonnières pour les tendances -->
+    <color name="spring_color">#8BC34A</color>
+    <color name="summer_color">#FFC107</color>
+    <color name="fall_color">#FF9800</color>
+    <color name="winter_color">#2196F3</color>
+</resources>

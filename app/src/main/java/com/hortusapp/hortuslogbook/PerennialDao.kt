@@ -1,0 +1,49 @@
+package com.hortusapp.hortuslogbook
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface PerennialDao {
+    @Query("""
+        SELECT * FROM perennials 
+        ORDER BY name ASC
+    """)
+    fun getAllPerennials(): Flow<List<Perennial>>
+
+    @Query("""
+        SELECT * FROM perennials 
+        WHERE type_key = :typeKey 
+        ORDER BY name ASC
+    """)
+    fun getPerennialsByType(typeKey: String): Flow<List<Perennial>>
+
+    @Query("""
+        SELECT * FROM perennials 
+        WHERE id = :perennialId
+    """)
+    fun getPerennialById(perennialId: Int): Flow<Perennial?>
+
+    @Insert
+    suspend fun insertPerennial(perennial: Perennial): Long
+
+    @Insert
+    suspend fun insertPerennials(perennials: List<Perennial>)
+
+    @Update
+    suspend fun updatePerennial(perennial: Perennial)
+
+    @Delete
+    suspend fun deletePerennial(perennial: Perennial)
+
+    @Query("""
+        SELECT DISTINCT type_key
+        FROM perennials
+        WHERE type_key IS NOT NULL
+    """)
+    fun getAllTypes(): Flow<List<String>>
+}

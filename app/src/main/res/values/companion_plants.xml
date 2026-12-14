@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Eggplant</string>
+    <string name="plant_broccoli">Broccoli</string>
+    <string name="plant_cauliflower">Cauliflower</string>
+    <string name="plant_beet">Beet</string>
+    <string name="plant_melon">Melon</string>
+    <string name="plant_mint">Mint</string>
+    <string name="plant_dill">Dill</string>
+    <string name="plant_marjoram">Marjoram</string>
+    <string name="plant_tarragon">Tarragon</string>
+    <string name="plant_parsley">Parsley</string>
+    <string name="plant_borage">Borage</string>
+    <string name="plant_chamomile">Chamomile</string>
+    <string name="plant_summer_savory">Summer Savory</string>
+    <string name="plant_watermelon">Watermelon</string>
+    <string name="plant_cantaloupe">Cantaloupe</string>
+    <string name="plant_brussels_sprouts">Brussels Sprouts</string>
+    <string name="plant_kohlrabi">Kohlrabi</string>
+    <string name="plant_apple_trees">Apple Trees</string>
+    <string name="plant_grapes">Grapes</string>
+    <string name="plant_raspberry">Raspberry</string>
+    <string name="plant_comfrey">Comfrey</string>
+    <string name="plant_aster">Aster</string>
+    <string name="plant_sweet_alyssum">Sweet Alyssum</string>
+    <string name="plant_geranium">Geranium</string>
+    <string name="plant_petunia">Petunia</string>
+    <string name="plant_hyssop">Hyssop</string>
+    <string name="plant_kale">Kale</string>
+    <string name="plant_caraway">Caraway</string>
+    <string name="plant_field_mustard">Field Mustard</string>
+    <string name="plant_bush_bean">Bush Bean</string>
+    <string name="plant_pole_bean">Pole Bean</string>
+    <string name="plant_berry_bushes">Berry Bushes</string>
+</resources>

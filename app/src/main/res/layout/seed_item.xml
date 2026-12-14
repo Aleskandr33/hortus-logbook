@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    app:cardElevation="2dp"
+    app:cardCornerRadius="8dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/seedPhotoImageView"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/photo_background"
+            android:contentDescription="@string/photo_content_description"
+            android:visibility="gone"
+            app:layout_goneMarginEnd="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/textGroup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/seedPhotoImageView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/seedNameTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/seedVarietyTextView"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/seedVarietyTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?android:attr/textColorSecondary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/seedNotesTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/seedNameTextView"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textGroup">
+
+            <ImageButton
+                android:id="@+id/historyButton"
+                style="@style/ActionIconButton"
+                app:srcCompat="@drawable/historique"
+                android:layout_marginEnd="8dp"
+                android:layout_gravity="end"
+                android:contentDescription="@string/view_history" />
+
+            <ImageButton
+                android:id="@+id/statisticsButton"
+                style="@style/ActionIconButton"
+                app:srcCompat="@drawable/statistiques"
+                android:layout_marginEnd="8dp"
+                android:layout_gravity="end"
+                android:contentDescription="@string/see_statistics"/>
+
+            <ImageButton
+                android:id="@+id/editButton"
+                style="@style/ActionIconButton"
+                app:srcCompat="@drawable/edition"
+                android:layout_marginEnd="8dp"
+                android:layout_gravity="end"
+                android:contentDescription="@string/edit_seed"/>
+
+            <ImageButton
+                android:id="@+id/deleteButton"
+                style="@style/ActionIconButton"
+                app:srcCompat="@drawable/poubelle"
+                android:layout_gravity="end"
+                android:contentDescription="@string/delete_seed"/>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

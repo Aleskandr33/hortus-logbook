@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Additional plant names for companion planting -->
+    <string name="plant_eggplant">Berenjena</string>
+    <string name="plant_broccoli">Brócoli</string>
+    <string name="plant_cauliflower">Coliflor</string>
+    <string name="plant_beet">Remolacha</string>
+    <string name="plant_melon">Melón</string>
+    <string name="plant_mint">Menta</string>
+    <string name="plant_dill">Eneldo</string>
+    <string name="plant_marjoram">Mejorana</string>
+    <string name="plant_tarragon">Estragón</string>
+    <string name="plant_parsley">Perejil</string>
+    <string name="plant_borage">Borraja</string>
+    <string name="plant_chamomile">Manzanilla</string>
+    <string name="plant_summer_savory">Ajedrea de Verano</string>
+    <string name="plant_watermelon">Sandía</string>
+    <string name="plant_cantaloupe">Melón Cantalupo</string>
+    <string name="plant_brussels_sprouts">Coles de Bruselas</string>
+    <string name="plant_kohlrabi">Colinabo</string>
+    <string name="plant_apple_trees">Manzanos</string>
+    <string name="plant_grapes">Uvas</string>
+    <string name="plant_raspberry">Frambuesa</string>
+    <string name="plant_comfrey">Consuelda</string>
+    <string name="plant_aster">Áster</string>
+    <string name="plant_sweet_alyssum">Aliso Dulce</string>
+    <string name="plant_geranium">Geranio</string>
+    <string name="plant_petunia">Petunia</string>
+    <string name="plant_hyssop">Hisopo</string>
+    <string name="plant_kale">Col Rizada</string>
+    <string name="plant_caraway">Alcaravea</string>
+    <string name="plant_field_mustard">Mostaza de Campo</string>
+    <string name="plant_bush_bean">Frijol de Mata</string>
+    <string name="plant_pole_bean">Frijol de Enrame</string>
+    <string name="plant_berry_bushes">Arbustos de Bayas</string>
+</resources>

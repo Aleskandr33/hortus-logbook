@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.App.Chip.Period" parent="Widget.Material3.Chip.Input">
+        <item name="android:textColor">@color/on_secondary_dark</item>
+        <item name="closeIconTint">@color/on_secondary_dark</item>
+    </style>
+</resources>

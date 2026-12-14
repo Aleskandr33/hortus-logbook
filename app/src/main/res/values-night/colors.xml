@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface_dark">#121212</color>
+    <color name="surface_variant_dark">#21272a</color>
+    <color name="on_primary_dark">#dde9e2</color>
+    <color name="secondary_dark">#21272a</color>
+    <color name="on_secondary_dark">#dde9e2</color>
+    <color name="on_surface_dark">#dde9e2</color>
+    <color name="on_surface_variant_dark">#686767</color>
+    <color name="calendar_selected_day_dark">#8eb090</color>
+    <color name="calendar_current_day_dark">#dcc398</color>
+
+    <!-- Couleurs texte des cartes d'activités (mode sombre) -->
+    <color name="activity_card_title">#A5D6A7</color>
+    <color name="activity_card_date">#81C784</color>
+    <color name="activity_card_description">#B0BEC5</color>
+
+</resources>

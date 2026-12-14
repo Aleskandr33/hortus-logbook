@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Valeurs alpha pour les couleurs -->
+    <integer name="perennial_plant_fill_alpha">128</integer>
+</resources>

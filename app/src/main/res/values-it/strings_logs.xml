@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garden Plan Logs -->
+    <string name="log_path_dialog_opening">Apertura del dialogo aggiungi percorso</string>
+    <string name="log_plan_selected">Piano selezionato: %1$d con %2$d parcelle</string>
+    <string name="log_path_dialog_closed">Dialogo percorso chiuso - aggiornamento forzato</string>
+    <string name="log_refreshing_placements">Aggiornamento delle posizioni</string>
+    <string name="log_db_pause">Pausa per dare tempo al database…</string>
+    <string name="log_data_retrieved">Dati recuperati: %1$d posizioni (%2$d perenni, %3$d annuali, %4$d percorsi)</string>
+    <string name="log_path_found">PERCORSO trovato: id=%1$d, nome=%2$s, texture=%3$s, posizione=(%4$.1f, %5$.1f), dimensioni=%6$dx%7$d</string>
+    <string name="log_no_path_found">NESSUN PERCORSO trovato nel database!</string>
+    <string name="log_map_created">Mappa creata con %1$d parcelle</string>
+    <string name="log_placements_updated">Posizioni aggiornate nella vista</string>
+    <string name="log_view_redrawn">Vista ridisegnata</string>
+    <string name="log_plan_reloaded">Piano ricaricato: %1$d</string>
+    <string name="log_refresh_error">Errore durante l\'aggiornamento: %1$s</string>
+    <string name="log_path_dialog_error">Errore durante la creazione del dialogo: %1$s</string>
+    <string name="log_path_dialog_unhandled_exception">Eccezione non gestita in showAddPathDialog: %1$s</string>
+    <string name="log_double_click_plot">Doppio clic su parcella rilevato, apertura dell\'editor</string>
+    <string name="log_double_click_placement">Doppio clic su posizione rilevato, apertura dell\'editor</string>
+    <string name="log_placement_dropped">Posizione rilasciata: id=%1$d, tipo=%2$s, nuova posizione=(%3$.1f, %4$.1f)</string>
+    <string name="log_placement_using_move_element">Utilizzo di moveElement per spostare %1$s</string>
+    <string name="log_placement_using_update">Utilizzo di updatePlantPlacement per la posizione</string>
+    <string name="log_path_update">Aggiornamento percorso: id=%1$d, nome=%2$s, nuova texture=%3$s</string>
+    <string name="log_mark_crop_error">Errore durante la marcatura e l\'eliminazione della coltura: %1$s</string>
+</resources>
