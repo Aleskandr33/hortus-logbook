@@ -579,6 +579,10 @@ class SettingsFragment : Fragment() {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html"))
             startActivity(intent)
         }
+        binding.sourceCodeTextView.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Aleskandr33/hortus-logbook"))
+            startActivity(intent)
+        }
     }
 
     private fun setupIconsCredits() {

@@ -617,6 +617,7 @@
     <string name="notes_menu_title">Notes</string>
     <string name="icons_credits">Icônes : Material Symbols de Google (Apache 2.0)</string>
     <string name="license_info">Logiciel libre sous licence GNU GPL v3</string>
+    <string name="source_code">Code source sur GitHub</string>
 
     <string name="add_new_item">Ajouter un nouvel élément</string>
     <string name="would_you_like_to_add_seed">Voulez-vous ajouter une nouvelle graine ?</string>

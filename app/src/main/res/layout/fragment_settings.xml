@@ -347,6 +347,15 @@
                     android:background="?attr/selectableItemBackground" />
 
                 <TextView
+                    android:id="@+id/sourceCodeTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/source_code"
+                    android:textColor="?attr/colorPrimary"
+                    android:background="?attr/selectableItemBackground" />
+
+                <TextView
                     android:id="@+id/iconsCreditsTextView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

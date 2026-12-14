@@ -517,6 +517,7 @@
     <string name="language_system">Sistema</string>
     <string name="icons_credits">Icone: Material Symbols di Google (Apache 2.0)</string>
     <string name="license_info">Software libero con licenza GNU GPL v3</string>
+    <string name="source_code">Codice sorgente su GitHub</string>
 
 
     <!-- Notifications -->
