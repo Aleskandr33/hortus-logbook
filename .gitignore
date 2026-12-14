@@ -29,3 +29,7 @@ keystore.properties
 
 # --- Claude Code (paramètres locaux) ---
 .claude/settings.local.json
+
+# Documents de travail personnels (non publiés)
+AMELIORATIONS.md
+design_proposals.html
