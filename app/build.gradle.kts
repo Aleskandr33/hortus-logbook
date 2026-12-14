@@ -10,12 +10,12 @@ plugins {
 
 android {
     namespace = "com.hortusapp.hortuslogbook"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.hortusapp.hortuslogbook"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 34
         versionName = "1.5.4"
 
@@ -89,7 +89,7 @@ android {
 
     // Les tests de migration Room lisent les schémas exportés depuis les assets de test
     sourceSets {
-        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
 
     buildFeatures {
