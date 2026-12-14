@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.firebase.crashlytics")
@@ -73,20 +72,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlin {
-        sourceSets {
-            all {
-                languageSettings.apply {
-                    optIn("kotlin.RequiresOptIn")
-                }
-            }
-        }
-    }
-
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
-    }
-
     // Les tests de migration Room lisent les schémas exportés depuis les assets de test
     sourceSets {
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
@@ -120,6 +105,10 @@ android {
             )
         }
     }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
