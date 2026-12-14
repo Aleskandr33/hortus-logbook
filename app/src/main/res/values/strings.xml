@@ -917,6 +917,7 @@
     <string name="pdf_total_quantity">Total quantity (kg)</string>
     <string name="delete_perennial_title">Delete perennial</string>
     <string name="delete_perennial_message">Are you sure you want to delete this perennial?</string>
+    <string name="delete_perennial_garden_plan_warning">It will also be removed from the garden plan.</string>
     <string name="permission_storage_required">Permission required for PDF export</string>
     <string name="permission_storage_title">Permission Required</string>
     <string name="permission_storage_message">Storage access is required to save the PDF.</string>

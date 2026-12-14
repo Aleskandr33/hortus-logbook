@@ -69,6 +69,10 @@ class PerennialViewModel @Inject constructor(
     suspend fun deletePerennial(perennial: Perennial) =
         repository.deletePerennial(perennial)
 
+    /** Nombre d'emplacements de cette vivace sur les plans du jardin. */
+    suspend fun countGardenPlanPlacements(perennial: Perennial): Int =
+        perennialDao.countPlacementsForPerennial(perennial.id)
+
     suspend fun getAllPerennialsForExport(): List<Perennial> =
         repository.getAllPerennials().first()
 

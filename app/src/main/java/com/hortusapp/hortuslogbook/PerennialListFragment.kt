@@ -157,16 +157,27 @@ class PerennialListFragment : Fragment(R.layout.fragment_perennial_list) {
     }
 
     private fun showDeleteDialog(perennial: Perennial) {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.delete_perennial_title))
-            .setMessage(getString(R.string.delete_perennial_message))
-            .setPositiveButton(getString(R.string.delete_button)) { _, _ ->
-                lifecycleScope.launch {
-                    viewModel.deletePerennial(perennial)
-                }
+        viewLifecycleOwner.lifecycleScope.launch {
+            // Prévenir que la vivace sera aussi retirée du plan du jardin, si elle y est placée
+            val isOnGardenPlan = viewModel.countGardenPlanPlacements(perennial) > 0
+            val message = if (isOnGardenPlan) {
+                getString(R.string.delete_perennial_message) + "\n\n" +
+                    getString(R.string.delete_perennial_garden_plan_warning)
+            } else {
+                getString(R.string.delete_perennial_message)
             }
-            .setNegativeButton(getString(R.string.cancel_button), null)
-            .show()
+
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.delete_perennial_title))
+                .setMessage(message)
+                .setPositiveButton(getString(R.string.delete_button)) { _, _ ->
+                    lifecycleScope.launch {
+                        viewModel.deletePerennial(perennial)
+                    }
+                }
+                .setNegativeButton(getString(R.string.cancel_button), null)
+                .show()
+        }
     }
 
     private fun showPerennialHistory(perennial: Perennial) {

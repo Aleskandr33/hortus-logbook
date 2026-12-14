@@ -714,6 +714,7 @@
     <string name="pdf_total_quantity">Quantità totale (kg)</string>
     <string name="delete_perennial_title">Elimina perenne</string>
     <string name="delete_perennial_message">Sei sicuro di voler eliminare questa pianta perenne?</string>
+    <string name="delete_perennial_garden_plan_warning">Verrà rimossa anche dal piano del giardino.</string>
     <string name="permission_storage_required">Permesso richiesto per l\'esportazione PDF</string>
     <string name="permission_storage_title">Permesso richiesto</string>
     <string name="permission_storage_message">L\'accesso all\'archiviazione è necessario per salvare il PDF.</string>

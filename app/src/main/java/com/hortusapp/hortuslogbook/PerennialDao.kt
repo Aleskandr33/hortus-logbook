@@ -41,6 +41,9 @@ interface PerennialDao {
     @Delete
     suspend fun deletePerennial(perennial: Perennial)
 
+    @Query("SELECT COUNT(*) FROM plant_placements WHERE perennial_id = :perennialId")
+    suspend fun countPlacementsForPerennial(perennialId: Int): Int
+
     @Query("DELETE FROM plant_placements WHERE perennial_id = :perennialId")
     suspend fun deletePlacementsForPerennial(perennialId: Int)
 

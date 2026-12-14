@@ -705,6 +705,7 @@
     <string name="pdf_total_quantity">Gesamtmenge (kg)</string>
     <string name="delete_perennial_title">Mehrjährige Pflanze löschen</string>
     <string name="delete_perennial_message">Sind Sie sicher, dass Sie diese mehrjährige Pflanze löschen möchten?</string>
+    <string name="delete_perennial_garden_plan_warning">Sie wird auch aus dem Gartenplan entfernt.</string>
     <string name="permission_storage_required">Berechtigung für PDF-Export erforderlich</string>
     <string name="permission_storage_title">Berechtigung erforderlich</string>
     <string name="permission_storage_message">Speicherzugriff ist erforderlich, um das PDF zu speichern.</string>
