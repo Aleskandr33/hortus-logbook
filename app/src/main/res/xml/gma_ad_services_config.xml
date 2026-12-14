@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-    <!-- Configuration pour Google Mobile Ads Services -->
-    <string name="gma_sdk_app_id">ca-app-pub-6632111848398238~3861760942</string>
-    <bool name="is_test_mode">false</bool>
-</configuration>

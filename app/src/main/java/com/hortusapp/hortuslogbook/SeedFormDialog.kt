@@ -344,7 +344,6 @@ class SeedFormDialog(
 
         onSeedCreated(Pair(seed, originalPhotoPath))
 
-        (context as? MainActivity)?.trackUserAction()
     }
 
     @SuppressLint("DiscouragedApi")

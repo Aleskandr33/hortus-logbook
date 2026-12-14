@@ -402,7 +402,6 @@ class PerennialFormDialog(
 
         onPerennialCreated(Pair(perennial, originalPhotoPath))
 
-        (context as? MainActivity)?.trackUserAction()
     }
 
     @SuppressLint("DiscouragedApi")

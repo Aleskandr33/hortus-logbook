@@ -18,7 +18,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.google.android.gms.ads.AdView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.Firebase
 import com.hortusapp.hortuslogbook.databinding.ActivityMainBinding
@@ -37,13 +36,10 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    @Inject lateinit var adManager: AdManager
     @Inject lateinit var settingsManager: SettingsManager
     @Inject lateinit var consentManager: ConsentManager
     @Inject lateinit var gardenAssistant: GardenAssistant
     private var firebaseAnalytics: FirebaseAnalytics? = null
-    private var adView: AdView? = null
-    private var actionCount = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,11 +74,9 @@ class MainActivity : AppCompatActivity() {
                 .replace(binding.fragmentContainer.id, HomeFragment())
                 .commit()
         }
-        initAds()
         setupMenu()
         setupSearch()
         setupBottomNavigation()
-        observePremiumStatus()
     }
 
     override fun onStart() {
@@ -103,42 +97,6 @@ class MainActivity : AppCompatActivity() {
                 val intent = Intent(this@MainActivity, OnboardingActivity::class.java)
                 startActivity(intent)
                 finish()
-            }
-        }
-    }
-
-    fun trackUserAction() {
-        actionCount++
-
-        // Montrer une interstitielle après 2+ actions
-        if (actionCount >= 2) {
-            adManager.showInterstitialIfEligible(this) {
-                // Code à exécuter après la fermeture de la pub
-                actionCount = 0
-            }
-        }
-    }
-
-    private fun initAds() {
-        if (adView != null) return
-
-        lifecycleScope.launch {
-            val isPremium = settingsManager.isPremiumUser().first()
-            if (!isPremium) {
-                adView = adManager.createBannerAd(binding.adContainer)
-            }
-        }
-    }
-
-    private fun observePremiumStatus() {
-        lifecycleScope.launch {
-            settingsManager.isPremiumUser().collect { isPremium ->
-                if (isPremium) {
-                    adManager.removeBannerAds()
-                    adView = null
-                } else if (adView == null) {
-                    adView = adManager.createBannerAd(binding.adContainer)
-                }
             }
         }
     }
@@ -367,11 +325,6 @@ class MainActivity : AppCompatActivity() {
 
     fun showPerennialList() {
         navigateTo(PerennialListFragment())
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        adManager.destroy()
     }
 
     override fun onSupportNavigateUp(): Boolean {

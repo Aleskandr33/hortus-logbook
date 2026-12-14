@@ -112,7 +112,6 @@ class NoteFormDialog(
         )
         onNoteCreated(Pair(note, originalPhotoPath))
 
-        (context as? MainActivity)?.trackUserAction()
     }
 
     override fun handlePictureResult(success: Boolean) {

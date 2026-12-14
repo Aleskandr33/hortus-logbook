@@ -729,7 +729,6 @@ class ActivityFormDialog(
                 saveAssociatedPlants(existingActivity.id)
             }
 
-            (context as? MainActivity)?.trackUserAction()
         } catch (e: IllegalArgumentException) {
             binding.typeInputLayout.error = e.message
         }

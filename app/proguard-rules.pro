@@ -34,10 +34,6 @@
 -keep class com.google.firebase.appcheck.** { *; }
 -dontwarn com.google.firebase.**
 
-# Règles pour AdMob (ciblées)
--keep class com.google.android.gms.ads.** { *; }
--dontwarn com.google.android.gms.ads.**
-
 # Règles pour iText
 -keep class com.itextpdf.text.pdf.** { *; }
 -keep class com.itextpdf.text.Document { *; }
@@ -63,20 +59,9 @@
 -keep class com.github.mikephil.charting.** { *; }
 -dontwarn com.github.mikephil.charting.**
 
-# Règles pour Billing
--keep class com.android.billingclient.api.** { *; }
--keep class com.android.vending.billing.** { *; }
-
 # Règles pour Coroutines
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
 -keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
 -keepclassmembers class kotlinx.coroutines.** {
     @kotlin.jvm.Volatile <fields>;
-}
-
-# Protéger les champs BuildConfig sensibles contre le reverse engineering
--keep class com.hortusapp.hortuslogbook.BuildConfig {
-    public static final java.lang.String PREMIUM_PRODUCT_ID;
-    public static final java.lang.String BANNER_AD_ID;
-    public static final java.lang.String INTERSTITIAL_AD_ID;
 }

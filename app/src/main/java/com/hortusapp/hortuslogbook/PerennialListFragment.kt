@@ -270,7 +270,6 @@ class PerennialListFragment : Fragment(R.layout.fragment_perennial_list) {
 
                 openPdf(file)
                 showMessage(getString(R.string.pdf_export_success))
-                (context as? MainActivity)?.trackUserAction()
             } catch (e: Exception) {
                 showMessage(getString(R.string.pdf_error_message, e.message))
             }

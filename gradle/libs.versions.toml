@@ -23,11 +23,9 @@ composeMaterial3 = "1.0.0-alpha37"
 # Firebase and Google Services
 firebaseBom = "33.13.0"
 firebaseVertexai = "16.4.0"
-playServicesAds = "22.5.0"
 places = "4.2.0"
 
 # Third-party libraries
-billing = "9.0.0"
 calendarCore = "2.6.1"
 calendarView = "2.6.1"
 glide = "4.16.0"
@@ -90,14 +88,10 @@ firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 firebase-vertexai = { group = "com.google.firebase", name = "firebase-vertexai", version.ref = "firebaseVertexai" }
 
 # Google Play Services
-play-services-ads = { module = "com.google.android.gms:play-services-ads", version = "25.5.0" }
 places = { group = "com.google.android.libraries.places", name = "places", version.ref = "places" }
 
 # Material
 material = { module = "com.google.android.material:material", version.ref = "material" }
-
-# Billing
-billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
 
 # Calendar
 core = { module = "com.kizitonwose.calendar:core", version.ref = "calendarCore" }

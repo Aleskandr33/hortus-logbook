@@ -26,13 +26,9 @@ class ConsentDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         _binding = DialogConsentBinding.inflate(layoutInflater)
 
-        // Initialiser les switchs avec les valeurs actuelles
+        // Initialiser le switch avec la valeur actuelle
         lifecycleScope.launch {
-            val analyticsConsent = consentManager.analyticsConsent.first()
-            val adsConsent = consentManager.adsConsent.first()
-            
-            binding.switchAnalytics.isChecked = analyticsConsent
-            binding.switchAds.isChecked = adsConsent
+            binding.switchAnalytics.isChecked = consentManager.analyticsConsent.first()
         }
 
         // Créer la boîte de dialogue
@@ -43,7 +39,6 @@ class ConsentDialogFragment : DialogFragment() {
                 // Sauvegarder les préférences
                 lifecycleScope.launch {
                     consentManager.updateAnalyticsConsent(binding.switchAnalytics.isChecked)
-                    consentManager.updateAdsConsent(binding.switchAds.isChecked)
                 }
                 dismiss()
             }
@@ -69,11 +64,11 @@ class ConsentDialogFragment : DialogFragment() {
 
         /**
          * Vérifier si la boîte de dialogue de consentement doit être affichée.
-         * @return true si aucun consentement n'a encore été donné
+         * @return true si l'utilisateur n'a encore jamais validé ses choix
          */
         fun shouldShowConsentDialog(consentManager: ConsentManager): Boolean {
             return kotlinx.coroutines.runBlocking {
-                !consentManager.analyticsConsent.first() && !consentManager.adsConsent.first()
+                !consentManager.hasAnswered.first()
             }
         }
 

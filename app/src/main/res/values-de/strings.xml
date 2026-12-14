@@ -965,18 +965,7 @@
     <string name="perennial_photo">Foto mehrjährige Pflanze</string>
     <string name="seed_photo">Samenfoto</string>
 
-    <!-- Premium Features -->
-    <string name="premium_button">Auf Premium upgraden</string>
-    <string name="premium_activated">Premium aktiviert</string>
-    <string name="premium_dialog_title">Auf Premium upgraden</string>
-    <string name="premium_dialog_message">Genießen Sie die App ohne Werbung!</string>
-    <string name="premium_purchase">Kaufen</string>
-    <string name="premium_success">Kauf erfolgreich! Keine Werbung mehr.</string>
-    <string name="premium_error">Fehler beim Aktivieren der Premium-Version. Bitte versuchen Sie es erneut.</string>
 
-    <!-- Premium Section -->
-    <string name="premium_section_title">Premium-Version</string>
-    <string name="premium_benefits">Genießen Sie Hortus Logbook ohne Werbung und unterstützen Sie die Entwicklung neuer Funktionen.</string>
 
     <string name="next">Weiter</string>
     <string name="skip">Überspringen</string>
@@ -1065,8 +1054,6 @@
     <string name="consent_privacy_description">Wir schätzen Ihre Privatsphäre. Bitte wählen Sie Ihre Präferenzen bezüglich der Datenerfassung aus.</string>
     <string name="consent_analytics">Analyse</string>
     <string name="consent_analytics_description">Erlauben Sie uns, anonyme Nutzungsdaten zu sammeln, um die App-Erfahrung zu verbessern.</string>
-    <string name="consent_ads">Personalisierte Werbung</string>
-    <string name="consent_ads_description">Erlauben Sie uns, personalisierte Werbung basierend auf Ihren Interessen anzuzeigen.</string>
     <string name="consent_dialog_title">Datenschutzeinstellungen</string>
     <string name="consent_continue">Fortfahren</string>
     <string name="consent_settings">Datenschutzeinstellungen</string>

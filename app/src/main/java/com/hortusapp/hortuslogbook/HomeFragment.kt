@@ -499,8 +499,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 // Rafraîchir le calendrier pour afficher le chip d'activité
                 notifyActiveCalendarChanged()
 
-                // Incrémenter le compteur pub (même comportement que le bouton "+")
-                (requireActivity() as? MainActivity)?.trackUserAction()
             }
         }
     }

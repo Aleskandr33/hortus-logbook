@@ -934,17 +934,8 @@
     <string name="seed_photo">Photo de la semence</string>
 
     <!-- Fonctionnalités Premium -->
-    <string name="premium_button">Passer à la version Premium</string>
-    <string name="premium_activated">Premium activé</string>
-    <string name="premium_dialog_title">Passer à la version Premium</string>
-    <string name="premium_dialog_message">Profitez de l\'application sans publicités !</string>
-    <string name="premium_purchase">Acheter</string>
-    <string name="premium_success">Achat réussi ! Plus de publicités.</string>
-    <string name="premium_error">Erreur lors de l\'activation de la version premium. Veuillez réessayer.</string>
 
     <!-- Section Premium -->
-    <string name="premium_section_title">Version Premium</string>
-    <string name="premium_benefits">Profitez de Hortus Logbook sans publicités et soutenez le développement de nouvelles fonctionnalités.</string>
 
     <string name="next">Suivant</string>
     <string name="skip">Passer</string>
@@ -1024,8 +1015,6 @@
     <string name="consent_privacy_description">Nous accordons de l\'importance à votre vie privée. Veuillez sélectionner vos préférences concernant la collecte de données.</string>
     <string name="consent_analytics">Analyses</string>
     <string name="consent_analytics_description">Nous permettre de collecter des données d\'utilisation anonymes pour améliorer l\'expérience de l\'application.</string>
-    <string name="consent_ads">Publicités personnalisées</string>
-    <string name="consent_ads_description">Nous permettre d\'afficher des publicités personnalisées basées sur vos centres d\'intérêt.</string>
     <string name="consent_dialog_title">Paramètres de confidentialité</string>
     <string name="consent_continue">Continuer</string>
     <string name="consent_settings">Paramètres de confidentialité</string>

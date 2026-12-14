@@ -211,7 +211,6 @@ class HarvestsFragment : Fragment(R.layout.fragment_harvests) {
                     year = viewModel.selectedYear.value
                 )
                 openPdf(file)
-                (context as? MainActivity)?.trackUserAction()
             } catch (e: Exception) {
                 showErrorDialog(e.message ?: getString(R.string.unknown_error))
             }

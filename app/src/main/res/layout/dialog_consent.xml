@@ -40,22 +40,6 @@
             android:text="@string/consent_analytics_description"
             android:textAppearance="?attr/textAppearanceCaption"
             android:layout_marginStart="48dp"
-            android:layout_marginBottom="16dp" />
-
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/switch_ads"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/consent_ads"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/ads_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/consent_ads_description"
-            android:textAppearance="?attr/textAppearanceCaption"
-            android:layout_marginStart="48dp"
             android:layout_marginBottom="24dp" />
 
     </LinearLayout>

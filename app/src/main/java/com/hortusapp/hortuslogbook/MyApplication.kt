@@ -7,8 +7,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.RequestConfiguration
 import com.google.firebase.FirebaseApp
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
@@ -38,16 +36,6 @@ class MyApplication : Application(), Configuration.Provider {
             consentManager.initDefaultConsentSettings()
         } catch (_: Exception) {
             // Ignoré si Firebase non disponible
-        }
-
-        try {
-            MobileAds.initialize(this)
-            MobileAds.setRequestConfiguration(
-                RequestConfiguration.Builder()
-                    .build()
-            )
-        } catch (_: Exception) {
-            // Ignoré si les ads ne sont pas configurées
         }
 
         // Observer le cycle de vie de l'application pour marquer les arrêts propres

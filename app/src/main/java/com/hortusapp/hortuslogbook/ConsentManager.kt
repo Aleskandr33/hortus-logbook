@@ -19,7 +19,8 @@ class ConsentManager(context: Context, settingsManager: SettingsManager) {
 
     companion object {
         private val ANALYTICS_CONSENT = booleanPreferencesKey("analytics_consent")
-        private val ADS_CONSENT = booleanPreferencesKey("ads_consent")
+        // Ancienne clé (époque de la publicité) : lue seulement pour savoir si l'utilisateur a déjà répondu
+        private val LEGACY_ADS_CONSENT = booleanPreferencesKey("ads_consent")
     }
 
     /**
@@ -30,10 +31,10 @@ class ConsentManager(context: Context, settingsManager: SettingsManager) {
     }
 
     /**
-     * Flux observable pour le consentement publicitaire.
+     * true si l'utilisateur a déjà validé la boîte de dialogue de consentement.
      */
-    val adsConsent: Flow<Boolean> = dataStore.data.map { preferences ->
-        preferences[ADS_CONSENT] ?: false
+    val hasAnswered: Flow<Boolean> = dataStore.data.map { preferences ->
+        ANALYTICS_CONSENT in preferences || LEGACY_ADS_CONSENT in preferences
     }
 
     /**
@@ -47,21 +48,11 @@ class ConsentManager(context: Context, settingsManager: SettingsManager) {
     }
 
     /**
-     * Met à jour le consentement publicitaire.
-     */
-    suspend fun updateAdsConsent(granted: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[ADS_CONSENT] = granted
-        }
-        applyConsentSettings()
-    }
-
-    /**
      * Applique les paramètres de consentement à Firebase Analytics.
+     * L'application n'affiche plus de publicité : les signaux publicitaires sont toujours refusés.
      */
     private suspend fun applyConsentSettings() {
         val hasAnalyticsConsent = analyticsConsent.first()
-        val hasAdsConsent = adsConsent.first()
 
         val analytics = FirebaseAnalytics.getInstance(applicationContext)
 
@@ -72,17 +63,11 @@ class ConsentManager(context: Context, settingsManager: SettingsManager) {
                 else FirebaseAnalytics.ConsentStatus.DENIED
         ))
 
-        // Configure les signaux de consentement pour la publicité
+        // Aucune publicité : signaux publicitaires toujours refusés
         analytics.setConsent(mapOf(
-            FirebaseAnalytics.ConsentType.AD_STORAGE to
-                if (hasAdsConsent) FirebaseAnalytics.ConsentStatus.GRANTED
-                else FirebaseAnalytics.ConsentStatus.DENIED,
-            FirebaseAnalytics.ConsentType.AD_USER_DATA to
-                if (hasAdsConsent) FirebaseAnalytics.ConsentStatus.GRANTED
-                else FirebaseAnalytics.ConsentStatus.DENIED,
-            FirebaseAnalytics.ConsentType.AD_PERSONALIZATION to
-                if (hasAdsConsent) FirebaseAnalytics.ConsentStatus.GRANTED
-                else FirebaseAnalytics.ConsentStatus.DENIED
+            FirebaseAnalytics.ConsentType.AD_STORAGE to FirebaseAnalytics.ConsentStatus.DENIED,
+            FirebaseAnalytics.ConsentType.AD_USER_DATA to FirebaseAnalytics.ConsentStatus.DENIED,
+            FirebaseAnalytics.ConsentType.AD_PERSONALIZATION to FirebaseAnalytics.ConsentStatus.DENIED
         ))
     }
 

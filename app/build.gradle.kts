@@ -26,9 +26,6 @@ android {
             debugSymbolLevel = "FULL"
         }
 
-        // IDs sensibles injectés via BuildConfig (non visibles dans le code source)
-        buildConfigField("String", "PREMIUM_PRODUCT_ID", "\"hortus_logbook_premium\"")
-
         // Clé API PlantNet — lue depuis local.properties, jamais committée
         val plantnetApiKey = rootProject.file("local.properties").let { f ->
             if (f.exists()) {
@@ -48,8 +45,6 @@ android {
             ndk {
                 debugSymbolLevel = "FULL"
             }
-            buildConfigField("String", "BANNER_AD_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
-            buildConfigField("String", "INTERSTITIAL_AD_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
         }
 
         create("staging") {
@@ -69,8 +64,6 @@ android {
             ndk {
                 debugSymbolLevel = "FULL"
             }
-            buildConfigField("String", "BANNER_AD_ID", "\"ca-app-pub-6632111848398238/8769885969\"")
-            buildConfigField("String", "INTERSTITIAL_AD_ID", "\"ca-app-pub-6632111848398238/6996304130\"")
         }
     }
 
@@ -78,7 +71,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
 
     kotlin {
         sourceSets {
@@ -159,7 +151,6 @@ dependencies {
     implementation(libs.firebase.appcheck.playintegrity)
     implementation(libs.firebase.vertexai)
     implementation(libs.places)
-    implementation(libs.play.services.ads)
 
     // Data storage & serialization
     implementation("androidx.datastore:datastore-preferences:1.0.0")
@@ -172,9 +163,6 @@ dependencies {
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
-
-    // Billing (les extensions KTX sont fusionnées dans l'artefact principal depuis la v8)
-    implementation(libs.billing)
 
     // WorkManager
     implementation(libs.androidx.work.runtime.ktx)

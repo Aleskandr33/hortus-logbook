@@ -37,10 +37,8 @@ class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
     @Inject lateinit var settingsManager: SettingsManager
-    @Inject lateinit var billingManager: BillingManager
     @Inject lateinit var consentManager: ConsentManager
     @Inject lateinit var backupManager: BackupManager
-    @Inject lateinit var adManager: AdManager
     @Inject lateinit var calendarSyncService: CalendarSyncService
     private val viewModel: GardenViewModel by activityViewModels()
 
@@ -55,40 +53,6 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.premiumButton.setOnClickListener {
-            showPremiumPurchaseDialog()
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
-            settingsManager.isPremiumUser().collect { isPremium ->
-                updatePremiumUI(isPremium)
-            }
-        }
-        viewLifecycleOwner.lifecycleScope.launch {
-            val sharedPrefs = requireContext().getSharedPreferences("app_state", Context.MODE_PRIVATE)
-            val initialPremiumCheck = sharedPrefs.getBoolean("initial_premium_check_done", false)
-
-            if (!initialPremiumCheck) {
-                // Marquer que la vérification initiale a été faite
-                sharedPrefs.edit().putBoolean("initial_premium_check_done", true).apply()
-
-                // Vérifier le statut premium une seule fois
-                viewLifecycleOwner.lifecycleScope.launch {
-                    val isPremium = billingManager.premiumPurchased.first()
-                    if (isPremium) {
-                        val adManager = adManager
-                        adManager.removeBannerAds()
-
-                        // Vérifier si l'utilisateur a déjà vu le message
-                        val hasSeenPremiumMessage = sharedPrefs.getBoolean("has_seen_premium_message", false)
-                        if (!hasSeenPremiumMessage) {
-                            Toast.makeText(context, getString(R.string.premium_success), Toast.LENGTH_LONG).show()
-                            sharedPrefs.edit().putBoolean("has_seen_premium_message", true).apply()
-                        }
-                    }
-                }
-            }
-        }
 
         setupThemeSelection()
         setupNotificationSettings()
@@ -586,27 +550,6 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun showPremiumPurchaseDialog() {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.premium_dialog_title))
-            .setMessage(getString(R.string.premium_dialog_message))
-            .setPositiveButton(getString(R.string.premium_purchase)) { _, _ ->
-                billingManager.launchPurchaseFlow(requireActivity())
-            }
-            .setNegativeButton(getString(R.string.cancel), null)
-            .show()
-    }
-
-    private fun updatePremiumUI(isPremium: Boolean) {
-        if (isPremium) {
-            binding.premiumButton.text = getString(R.string.premium_activated)
-            binding.premiumButton.isEnabled = false
-        } else {
-            binding.premiumButton.text = getString(R.string.premium_button)
-            binding.premiumButton.isEnabled = true
-        }
-    }
-
 
     private fun takePersistablePermissions(uri: Uri) {
         val contentResolver = requireContext().contentResolver
@@ -817,7 +760,6 @@ class SettingsFragment : Fragment() {
     
     override fun onDestroyView() {
         super.onDestroyView()
-        billingManager.destroy()
         _binding = null
     }
 }

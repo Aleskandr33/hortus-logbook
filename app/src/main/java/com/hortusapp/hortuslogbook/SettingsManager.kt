@@ -25,7 +25,6 @@ class SettingsManager private constructor(context: Context) {
         private val NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         private val DAYS_BEFORE_NOTIFICATION = intPreferencesKey("days_before_notification")
         private val THEME = stringPreferencesKey("theme")
-        private val PREMIUM_USER = booleanPreferencesKey(name = "premium_user")
         private val NAV_ITEM_1 = stringPreferencesKey("nav_item_1")
         private val NAV_ITEM_2 = stringPreferencesKey("nav_item_2")
         private val NAV_ITEM_3 = stringPreferencesKey("nav_item_3")
@@ -159,17 +158,6 @@ class SettingsManager private constructor(context: Context) {
     suspend fun setTheme(theme: String) {
         dataStore.edit { preferences ->
             preferences[THEME] = theme
-        }
-    }
-
-    fun isPremiumUser(): Flow<Boolean> = dataStore.data
-        .map { preferences ->
-            preferences[PREMIUM_USER] ?: false
-        }
-
-    suspend fun setPremiumUser(isPremium: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[PREMIUM_USER] = isPremium
         }
     }
 
