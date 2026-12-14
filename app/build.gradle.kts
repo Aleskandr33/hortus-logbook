@@ -87,6 +87,11 @@ android {
         arg("room.schemaLocation", "$projectDir/schemas")
     }
 
+    // Les tests de migration Room lisent les schémas exportés depuis les assets de test
+    sourceSets {
+        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    }
+
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -133,7 +138,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.runner)
 
     // Room Database
     implementation(libs.androidx.room.runtime)
@@ -185,6 +189,7 @@ dependencies {
     testImplementation(libs.test.core)
 
     // Android Test
+    androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.room.testing)

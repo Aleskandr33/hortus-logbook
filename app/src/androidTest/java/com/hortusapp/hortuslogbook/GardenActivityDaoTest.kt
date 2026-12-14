@@ -129,7 +129,7 @@ class GardenActivityDaoTest {
             categoryKey = "FLOWER", quantity = 10.0f
         ))
 
-        val totals = dao.getHarvestTotalsByCategory(0L, 10000L).first()
+        val totals = dao.getHarvestTotalsByCategory("HARVEST", 0L, 10000L).first()
         assertTrue("Should have at least 1 category", totals.isNotEmpty())
 
         val vegetableTotal = totals.find { it.categoryKey == "VEGETABLE" }

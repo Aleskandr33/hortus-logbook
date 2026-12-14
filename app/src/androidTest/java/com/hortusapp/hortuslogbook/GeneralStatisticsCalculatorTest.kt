@@ -105,10 +105,28 @@ class GeneralStatisticsCalculatorTest {
     fun withSeedsAndPerennials_countsBiodiversity() = runTest {
         val seedDao = database.seedDao()
         val perennialDao = database.perennialDao()
+        val activityDao = database.gardenActivityDao()
+        val associationDao = database.activityPlantAssociationDao()
 
-        seedDao.insertSeed(Seed(name = "Tomate", categoryKey = "VEGETABLE", periods = emptyList(), syncToCalendar = false))
-        seedDao.insertSeed(Seed(name = "Carotte", categoryKey = "VEGETABLE", periods = emptyList(), syncToCalendar = false))
-        perennialDao.insertPerennial(Perennial(name = "Pommier", typeKey = "TREE", periods = emptyList(), syncToCalendar = false))
+        val tomatoId = seedDao.insertSeed(Seed(name = "Tomate", categoryKey = "VEGETABLE", periods = emptyList(), syncToCalendar = false)).toInt()
+        val carrotId = seedDao.insertSeed(Seed(name = "Carotte", categoryKey = "VEGETABLE", periods = emptyList(), syncToCalendar = false)).toInt()
+        val appleId = perennialDao.insertPerennial(Perennial(name = "Pommier", typeKey = "TREE", periods = emptyList(), syncToCalendar = false)).toInt()
+
+        // Sans année sélectionnée, la biodiversité est le maximum d'espèces
+        // cultivées (liées à une activité) sur une même année.
+        // 2025 : 3 espèces
+        val planting2025 = activityDao.insertActivity(GardenActivity(
+            typeKey = "PLANTING", date = dateForYearMonth(2025, 4), description = "Plantations 2025"
+        ))
+        associationDao.insertActivitySeedAssociation(ActivitySeedAssociation(activityId = planting2025, seedId = tomatoId))
+        associationDao.insertActivitySeedAssociation(ActivitySeedAssociation(activityId = planting2025, seedId = carrotId))
+        associationDao.insertActivityPerennialAssociation(ActivityPerennialAssociation(activityId = planting2025, perennialId = appleId))
+
+        // 2024 : 1 seule espèce
+        val sowing2024 = activityDao.insertActivity(GardenActivity(
+            typeKey = "SOWING", date = dateForYearMonth(2024, 3), description = "Semis 2024"
+        ))
+        associationDao.insertActivitySeedAssociation(ActivitySeedAssociation(activityId = sowing2024, seedId = tomatoId))
 
         val stats = GeneralStatisticsCalculator.calculateGeneralStatistics(context, database)
         assertEquals(3, stats.gardenOverview.biodiversityCount)
