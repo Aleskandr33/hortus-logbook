@@ -503,7 +503,7 @@
     <string name="harvest_quantity_accessibility_description">%.2f</string>
     <string name="pdf_harvests_title">Harvests %d</string>
     <string name="language_system">System</string>
-    <string name="icons_credits">Icons created by Tanah Basah – Flaticon</string>
+    <string name="icons_credits">Icons: Material Symbols by Google (Apache 2.0)</string>
     <string name="license_info">Free software licensed under the GNU GPL v3</string>
 
 

@@ -515,7 +515,7 @@
     <string name="harvest_quantity_accessibility_description">%.2f</string>
     <string name="pdf_harvests_title">Raccolti %d</string>
     <string name="language_system">Sistema</string>
-    <string name="icons_credits">Icone create da Tanah Basah – Flaticon</string>
+    <string name="icons_credits">Icone: Material Symbols di Google (Apache 2.0)</string>
     <string name="license_info">Software libero con licenza GNU GPL v3</string>
 
 

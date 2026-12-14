@@ -500,7 +500,7 @@
     <string name="harvest_quantity_accessibility_description">%.2f</string>
     <string name="pdf_harvests_title">Colheitas %d</string>
     <string name="language_system">Sistema</string>
-    <string name="icons_credits">Ícones criados por Tanah Basah – Flaticon</string>
+    <string name="icons_credits">Ícones: Material Symbols do Google (Apache 2.0)</string>
     <string name="license_info">Software livre sob a licença GNU GPL v3</string>
 
     <!-- Notifications -->

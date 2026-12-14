@@ -615,7 +615,7 @@
     <string name="todo_menu_title">Planifié</string>
     <string name="harvests_menu_title">Récoltes</string>
     <string name="notes_menu_title">Notes</string>
-    <string name="icons_credits">Icônes créées par Tanah Basah – Flaticon</string>
+    <string name="icons_credits">Icônes : Material Symbols de Google (Apache 2.0)</string>
     <string name="license_info">Logiciel libre sous licence GNU GPL v3</string>
 
     <string name="add_new_item">Ajouter un nouvel élément</string>

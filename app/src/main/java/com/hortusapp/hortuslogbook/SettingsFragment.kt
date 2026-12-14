@@ -583,7 +583,7 @@ class SettingsFragment : Fragment() {
 
     private fun setupIconsCredits() {
         binding.iconsCreditsTextView.setOnClickListener {
-            val url = "https://www.flaticon.com/fr/auteurs/tanah-basah"
+            val url = "https://fonts.google.com/icons"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(intent)
         }

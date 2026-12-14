@@ -50,4 +50,4 @@ Copyright © 2025-2026 Aleskandr33
 
 Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la **GNU General Public License version 3**, telle que publiée par la Free Software Foundation. Il est distribué dans l'espoir qu'il sera utile, mais **sans aucune garantie**. Voir le fichier [LICENSE](LICENSE) pour le texte complet.
 
-Les icônes de l'application sont créées par [Tanah Basah – Flaticon](https://www.flaticon.com/fr/auteurs/tanah-basah) et restent soumises à leur propre licence.
+Les icônes de navigation proviennent de [Material Symbols](https://fonts.google.com/icons) (Google), distribuées sous [licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
