@@ -7,6 +7,7 @@ import com.hortusapp.hortuslogbook.constants.HarvestCategory
 import com.hortusapp.hortuslogbook.constants.PeriodType
 import com.hortusapp.hortuslogbook.DateUtils.toLocalDate
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -307,8 +308,13 @@ class GardenViewModel @Inject constructor(
         _selectedDate.value = date
     }
 
+    private var harvestsLoadJob: Job? = null
+
     fun loadHarvestsForYear(year: Int) {
-        viewModelScope.launch {
+        // Annuler un chargement en cours, pour qu'un résultat plus ancien
+        // (autre année) ne puisse pas écraser celui de l'année demandée
+        harvestsLoadJob?.cancel()
+        harvestsLoadJob = viewModelScope.launch {
             val startDate = LocalDate.of(year, 1, 1)
                 .atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
             val endDate = LocalDate.of(year, 12, 31)
@@ -346,16 +352,6 @@ class GardenViewModel @Inject constructor(
         }
 
         return harvests.sortedBy { it.name }
-    }
-
-    fun loadAllHarvests() {
-        viewModelScope.launch {
-            val categories: List<HarvestCategory> = HarvestCategory.entries
-            val harvests = categories.associateWith { category ->
-                repository.getHarvestsByNameInCategory(category).first()
-            }
-            _harvestsByCategory.value = harvests
-        }
     }
 
     suspend fun editActivity(activity: GardenActivity) {

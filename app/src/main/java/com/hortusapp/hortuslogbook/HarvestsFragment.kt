@@ -46,8 +46,8 @@ class HarvestsFragment : Fragment(R.layout.fragment_harvests) {
         setupCategoryFilter()
         setupYearSelector()
         setupPdfExport()
+        // Les récoltes de l'année sélectionnée sont chargées par l'observateur de selectedYear
         observeData()
-        viewModel.loadAllHarvests()
     }
 
     private fun setupRecyclerView() {
