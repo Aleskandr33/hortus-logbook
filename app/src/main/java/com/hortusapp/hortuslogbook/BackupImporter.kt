@@ -3,10 +3,9 @@ package com.hortusapp.hortuslogbook
 import android.content.Context
 import android.net.Uri
 import android.util.Log
+import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
@@ -85,75 +84,45 @@ class BackupImporter(
 
     private suspend fun restoreBackup(backupData: BackupManager.BackupData): ImportResult = withContext(Dispatchers.IO) {
         try {
-            coroutineScope {
-                database.runInTransaction {
-                    // Vider les tables existantes
-                    database.clearAllTables()
-
-                    // Restaurer toutes les données
-                    backupData.activities.forEach { activity ->
-                        launch {
-                            database.gardenActivityDao().insertActivity(activity)
-                        }
-                    }
-
-                    backupData.seeds.forEach { seed ->
-                        launch {
-                            database.seedDao().insertSeed(seed)
-                        }
-                    }
-
-                    backupData.perennials.forEach { perennial ->
-                        launch {
-                            database.perennialDao().insertPerennial(perennial)
-                        }
-                    }
-
-                    backupData.notes.forEach { note ->
-                        launch {
-                            database.noteDao().insertNote(note)
-                        }
-                    }
-
-                    // Restaurer les associations activités-plantes
-                    backupData.activitySeedAssociations.forEach { association ->
-                        launch {
-                            database.activityPlantAssociationDao().insertActivitySeedAssociation(association)
-                        }
-                    }
-
-                    backupData.activityPerennialAssociations.forEach { association ->
-                        launch {
-                            database.activityPlantAssociationDao().insertActivityPerennialAssociation(association)
-                        }
-                    }
-
-                    // Restaurer les plans de jardin
-                    backupData.gardenPlans.forEach { plan ->
-                        launch {
-                            database.gardenPlanDao().insertGardenPlan(plan)
-                        }
-                    }
-
-                    // Restaurer les parcelles
-                    backupData.gardenPlots.forEach { plot ->
-                        launch {
-                            database.gardenPlotDao().insertPlot(plot)
-                        }
-                    }
-
-                    // Restaurer les placements de plantes
-                    backupData.plantPlacements.forEach { placement ->
-                        launch {
-                            database.plantPlacementDao().insertPlacement(placement)
-                        }
-                    }
-                }
-            }
+            restoreBackupInTransaction(backupData)
             ImportResult.Success()
         } catch (e: Exception) {
-            e.printStackTrace()
+            // La transaction est annulée : les données existantes sont conservées
+            Log.e("BackupManager", "Erreur lors de la restauration de la sauvegarde", e)
             ImportResult.Error(e.localizedMessage ?: "Unknown error")
+        }
+    }
+
+    /**
+     * Remplace tout le contenu de la base par celui de la sauvegarde, en une seule
+     * transaction : si une insertion échoue, rien n'est effacé.
+     *
+     * L'ordre compte à cause des clés étrangères : les parents (plans, parcelles,
+     * plantes, activités) sont insérés avant ce qui en dépend (associations,
+     * emplacements), et supprimés après.
+     */
+    internal suspend fun restoreBackupInTransaction(backupData: BackupManager.BackupData) {
+        database.withTransaction {
+            val db = database.openHelper.writableDatabase
+            listOf(
+                "plant_placements", "garden_plots", "garden_plans",
+                "activity_seed_associations", "activity_perennial_associations",
+                "notes", "activities", "seeds", "perennials"
+            ).forEach { table -> db.execSQL("DELETE FROM $table") }
+
+            backupData.gardenPlans.forEach { database.gardenPlanDao().insertGardenPlan(it) }
+            backupData.gardenPlots.forEach { database.gardenPlotDao().insertPlot(it) }
+            backupData.seeds.forEach { database.seedDao().insertSeed(it) }
+            backupData.perennials.forEach { database.perennialDao().insertPerennial(it) }
+            backupData.activities.forEach { database.gardenActivityDao().insertActivity(it) }
+            backupData.notes.forEach { database.noteDao().insertNote(it) }
+            backupData.activitySeedAssociations.forEach {
+                database.activityPlantAssociationDao().insertActivitySeedAssociation(it)
+            }
+            backupData.activityPerennialAssociations.forEach {
+                database.activityPlantAssociationDao().insertActivityPerennialAssociation(it)
+            }
+            backupData.plantPlacements.forEach { database.plantPlacementDao().insertPlacement(it) }
         }
     }
 
