@@ -65,12 +65,6 @@ class SettingsFragment : Fragment() {
         setupBackupOptions()
         setupPrivacySettings()
         loadCurrentSettings()
-        val sharedPrefs = requireContext().getSharedPreferences("app_state", Context.MODE_PRIVATE)
-        val hasCheckedPermissions = sharedPrefs.getBoolean("has_checked_permissions", false)
-        if (!hasCheckedPermissions) {
-            sharedPrefs.edit().putBoolean("has_checked_permissions", true).apply()
-            checkAndRequestPermissions()
-        }
     }
 
 
@@ -179,12 +173,6 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private val permissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { _ ->
-
-    }
-
     private val calendarPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -237,68 +225,6 @@ class SettingsFragment : Fragment() {
             .show()
     }
 
-    private fun checkAndRequestPermissions() {
-        val sharedPrefs = requireContext().getSharedPreferences("permission_checks", Context.MODE_PRIVATE)
-        val alreadyChecked = sharedPrefs.getBoolean("storage_permissions_checked", false)
-
-        if (alreadyChecked && hasRequiredPermissions()) {
-            return
-        }
-        if (hasRequiredPermissions()) {
-            sharedPrefs.edit().putBoolean("storage_permissions_checked", true).apply()
-            return
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (shouldShowRequestPermissionRationale(Manifest.permission.READ_MEDIA_IMAGES)) {
-                showPermissionExplanationDialog(Manifest.permission.READ_MEDIA_IMAGES)
-            } else {
-                permissionLauncher.launch(arrayOf(Manifest.permission.READ_MEDIA_IMAGES))
-            }
-        } else {
-            if (shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                showPermissionExplanationDialog(Manifest.permission.READ_EXTERNAL_STORAGE)
-            } else {
-                permissionLauncher.launch(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE))
-            }
-        }
-    }
-
-    private fun hasRequiredPermissions(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.READ_MEDIA_IMAGES
-            ) == PackageManager.PERMISSION_GRANTED
-        } else {
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            ) == PackageManager.PERMISSION_GRANTED
-        }
-    }
-
-    private fun showPermissionExplanationDialog(permission: String) {
-        val sharedPrefs = requireContext().getSharedPreferences("app_state", Context.MODE_PRIVATE)
-        val hasShownDialog = sharedPrefs.getBoolean("has_shown_permission_dialog", false)
-
-        if (hasShownDialog) {
-            // Si le dialogue a déjà été montré, demander directement la permission
-            permissionLauncher.launch(arrayOf(permission))
-            return
-        }
-
-        // Marquer que le dialogue a été montré
-        sharedPrefs.edit().putBoolean("has_shown_permission_dialog", true).apply()
-
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.permission_required_title))
-            .setMessage(getString(R.string.permission_storage_message))
-            .setPositiveButton(getString(R.string.settings_button)) { _, _ ->
-                permissionLauncher.launch(arrayOf(permission))
-            }
-            .setNegativeButton(getString(R.string.cancel_button), null)
-            .show()
-    }
 
     private fun setupThemeSelection() {
         // Désactiver temporairement le listener

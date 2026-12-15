@@ -140,7 +140,7 @@ class GardenPlanRepository(
     suspend fun markPlacementCompleted(id: Int) = plantPlacementDao.markPlacementCompleted(id)
 
     // Méthodes utilitaires
-    suspend fun ensureDefaultPlanExists(): GardenPlan {
+    suspend fun ensureDefaultPlanExists(defaultName: String): GardenPlan {
         val defaultPlan = getDefaultGardenPlan().firstOrNull()
 
         if (defaultPlan != null) {
@@ -150,7 +150,7 @@ class GardenPlanRepository(
         // Aucun plan par défaut, en créer un nouveau
         val newPlanId = insertGardenPlan(
             GardenPlan(
-                name = "Mon Jardin", // TODO: Utiliser une resource string quand le contexte sera disponible
+                name = defaultName,
                 widthCm = 500,
                 heightCm = 500,
                 gridSizeCm = 20,

@@ -1,5 +1,6 @@
 package com.hortusapp.hortuslogbook
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hortusapp.hortuslogbook.constants.PlotShape
@@ -9,6 +10,7 @@ import com.hortusapp.hortuslogbook.garden.PlantPlacementElement
 import com.hortusapp.hortuslogbook.garden.toEntity
 import com.hortusapp.hortuslogbook.garden.toGardenElementsState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,6 +28,7 @@ import javax.inject.Inject
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class GardenPlanViewModel @Inject constructor(
+    @param:ApplicationContext private val appContext: Context,
     private val repository: GardenPlanRepository,
     private val activityPlantsRepository: ActivityPlantAssociationRepository,
     private val gardenActivityRepository: GardenRepository
@@ -128,7 +131,7 @@ class GardenPlanViewModel @Inject constructor(
             if (defaultPlan != null) {
                 _selectedPlanId.value = defaultPlan.id
             } else {
-                val newPlan = repository.ensureDefaultPlanExists()
+                val newPlan = repository.ensureDefaultPlanExists(appContext.getString(R.string.default_garden_name))
                 _selectedPlanId.value = newPlan.id
             }
         }

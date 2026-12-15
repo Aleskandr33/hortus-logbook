@@ -1124,11 +1124,6 @@ class GardenPlanFragment : Fragment() {
     
             // Add action buttons based on mode and state
             if (viewModel.editorMode.value == EditorMode.EDIT) {
-                actions.add(Pair(R.string.edit) {
-                    // Placement editing not yet implemented
-                    // To be implemented based on requirements
-                })
-    
                 if (!placement.completed) {
                     actions.add(Pair(R.string.mark_completed) {
                         lifecycleScope.launch {
