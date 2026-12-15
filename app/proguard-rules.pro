@@ -65,3 +65,10 @@
 -keepclassmembers class kotlinx.coroutines.** {
     @kotlin.jvm.Volatile <fields>;
 }
+
+# Logs de débogage retirés de la version publiée (les avertissements et erreurs restent)
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}

@@ -18,12 +18,9 @@ roomRuntime = "2.7.1"
 runner = "1.7.0"
 workRuntimeKtx = "2.10.1"
 activityKtx = "1.10.1"
-composeMaterial3 = "1.0.0-alpha37"
 
 # Firebase and Google Services
 firebaseBom = "33.13.0"
-firebaseVertexai = "16.4.0"
-places = "4.2.0"
 
 # Third-party libraries
 calendarCore = "2.6.1"
@@ -34,7 +31,6 @@ kotlinxCoroutinesAndroid = "1.8.0"
 kotlinxCoroutinesTest = "1.8.0"
 kotlinxSerializationJson = "1.7.3"
 mpandroidchart = "v3.1.0"
-transportApi = "3.1.0"
 hilt = "2.61"
 hiltWork = "1.2.0"
 mlkitTextRecognition = "16.0.1"
@@ -72,9 +68,6 @@ androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "
 # AndroidX - Work
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
 
-# AndroidX - Compose
-androidx-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "composeMaterial3" }
-
 # AndroidX - Testing
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
@@ -85,10 +78,8 @@ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "fir
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-appcheck-playintegrity = { module = "com.google.firebase:firebase-appcheck-playintegrity" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
-firebase-vertexai = { group = "com.google.firebase", name = "firebase-vertexai", version.ref = "firebaseVertexai" }
 
 # Google Play Services
-places = { group = "com.google.android.libraries.places", name = "places", version.ref = "places" }
 
 # Material
 material = { module = "com.google.android.material:material", version.ref = "material" }
@@ -108,7 +99,6 @@ itextpdf = { module = "com.itextpdf:itextpdf", version.ref = "itextpdf" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junitJupiter" }
 mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
-transport-api = { group = "com.google.android.datatransport", name = "transport-api", version.ref = "transportApi" }
 
 # ML Kit & Network
 mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "mlkitTextRecognition" }

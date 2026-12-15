@@ -131,7 +131,6 @@ dependencies {
     // Room Database
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    implementation(libs.transport.api)
     ksp(libs.androidx.room.compiler)
 
     // Firebase & Google Services
@@ -139,8 +138,6 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.appcheck.playintegrity)
-    implementation(libs.firebase.vertexai)
-    implementation(libs.places)
 
     // Data storage & serialization
     implementation(libs.androidx.datastore.preferences)
@@ -168,9 +165,6 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.work)
     ksp(libs.hilt.work.compiler)
-
-    // Material 3
-    implementation(libs.androidx.compose.material3)
 
     // Test dependencies
     testImplementation(libs.junit)
