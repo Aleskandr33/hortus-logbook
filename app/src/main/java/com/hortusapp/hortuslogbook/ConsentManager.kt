@@ -7,7 +7,6 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.runBlocking
 
 /**
  * Gestionnaire des consentements utilisateur pour la conformité RGPD.
@@ -75,11 +74,9 @@ class ConsentManager(context: Context, settingsManager: SettingsManager) {
      * Initialise les paramètres de consentement à l'appli Firebase Analytics.
      * À appeler lors de l'initialisation de l'application.
      */
-    fun initDefaultConsentSettings() {
+    suspend fun initDefaultConsentSettings() {
         try {
-            runBlocking {
-                applyConsentSettings()
-            }
+            applyConsentSettings()
         } catch (_: Exception) {
             // Firebase non disponible (build staging)
         }

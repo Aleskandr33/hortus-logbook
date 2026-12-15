@@ -84,8 +84,13 @@ class MainActivity : AppCompatActivity() {
         checkOnboardingStatus()
 
         // Vérifier si nous devons afficher la boîte de dialogue de consentement
-        if (ConsentDialogFragment.shouldShowConsentDialog(consentManager)) {
-            ConsentDialogFragment.newInstance().show(supportFragmentManager, ConsentDialogFragment.TAG)
+        lifecycleScope.launch {
+            if (ConsentDialogFragment.shouldShowConsentDialog(consentManager) &&
+                !supportFragmentManager.isStateSaved &&
+                supportFragmentManager.findFragmentByTag(ConsentDialogFragment.TAG) == null
+            ) {
+                ConsentDialogFragment.newInstance().show(supportFragmentManager, ConsentDialogFragment.TAG)
+            }
         }
     }
 

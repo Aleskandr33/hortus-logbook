@@ -37,17 +37,6 @@ class GardenRepository(
             activityTypes = listOf(ActivityType.PLANTING.storageKey, ActivityType.SOWING.storageKey),
             plotId = plotId
         )
-        
-    // Solution temporaire pour éviter les erreurs de compilation
-    // Retourne simplement une liste vide pour le moment
-    fun getActivitiesByTypeInDateRange(
-        @Suppress("UNUSED_PARAMETER") activityType: String,
-        @Suppress("UNUSED_PARAMETER") startDate: Long,
-        @Suppress("UNUSED_PARAMETER") endDate: Long
-    ): List<GardenActivity> {
-        // TODO: Implémenter cette fonction pour filtrer les activités par type et par plage de dates
-        return emptyList()
-    }
 
     // Méthodes liées aux récoltes
     fun getHarvestTotalsByCategory(startDate: Long, endDate: Long): Flow<List<HarvestTotal>> =
@@ -55,12 +44,6 @@ class GardenRepository(
             harvestType = ActivityType.HARVEST.storageKey,
             startDate = startDate,
             endDate = endDate
-        )
-
-    fun getHarvestsByNameInCategory(category: HarvestCategory): Flow<List<HarvestSummary>> =
-        gardenActivityDao.getHarvestsByNameInCategory(
-            harvestType = ActivityType.HARVEST.storageKey,
-            categoryKey = category.storageKey
         )
 
     fun getHarvestsByNameInCategoryAndYear(

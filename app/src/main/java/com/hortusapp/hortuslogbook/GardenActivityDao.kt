@@ -111,24 +111,6 @@ interface GardenActivityDao {
     ): Flow<List<HarvestSummary>>
 
     @Query("""
-        SELECT
-            description as name,
-            category as categoryKey,
-            GROUP_CONCAT(quantity || ',' || date, '|') as lastHarvests,
-            SUM(quantity) as total,
-            COUNT(*) as harvestCount
-        FROM activities
-        WHERE type = :harvestType
-        AND category = :categoryKey
-        GROUP BY description, category
-        ORDER BY description
-    """)
-    fun getHarvestsByNameInCategory(
-        harvestType: String,
-        categoryKey: String
-    ): Flow<List<HarvestSummary>>
-
-    @Query("""
         SELECT category as categoryKey, COUNT(*) as count 
         FROM activities 
         WHERE type = :harvestType 

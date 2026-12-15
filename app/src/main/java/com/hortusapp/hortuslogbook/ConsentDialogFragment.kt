@@ -66,11 +66,8 @@ class ConsentDialogFragment : DialogFragment() {
          * Vérifier si la boîte de dialogue de consentement doit être affichée.
          * @return true si l'utilisateur n'a encore jamais validé ses choix
          */
-        fun shouldShowConsentDialog(consentManager: ConsentManager): Boolean {
-            return kotlinx.coroutines.runBlocking {
-                !consentManager.hasAnswered.first()
-            }
-        }
+        suspend fun shouldShowConsentDialog(consentManager: ConsentManager): Boolean =
+            !consentManager.hasAnswered.first()
 
         fun newInstance(): ConsentDialogFragment {
             return ConsentDialogFragment()

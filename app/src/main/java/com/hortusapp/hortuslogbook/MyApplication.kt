@@ -6,9 +6,12 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.work.Configuration
 import com.google.firebase.FirebaseApp
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -32,10 +35,10 @@ class MyApplication : Application(), Configuration.Provider {
             // Firebase non configuré (build staging sans google-services.json)
         }
 
-        try {
+        // Le consentement est refusé par défaut (manifeste) ; le choix enregistré
+        // est appliqué en arrière-plan sans bloquer le démarrage
+        ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
             consentManager.initDefaultConsentSettings()
-        } catch (_: Exception) {
-            // Ignoré si Firebase non disponible
         }
 
         // Observer le cycle de vie de l'application pour marquer les arrêts propres
