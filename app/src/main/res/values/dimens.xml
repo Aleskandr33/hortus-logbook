@@ -4,6 +4,5 @@
     <dimen name="indicator_height">3dp</dimen>
     <dimen name="indicator_margin">4dp</dimen>
     <dimen name="manage_plan_button_text_size">12sp</dimen>
-    <dimen name="plant_ranking_item_height">72dp</dimen>
     <dimen name="card_corner_radius">12dp</dimen>
 </resources>

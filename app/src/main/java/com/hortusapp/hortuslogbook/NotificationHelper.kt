@@ -87,7 +87,7 @@ class NotificationHelper(private val context: Context) {
     }
 
     fun scheduleActivityNotification(activity: GardenActivity, daysBeforeNotification: Int) {
-        Log.d(TAG, context.getString(R.string.log_notification_scheduled, activity.id))
+        Log.d(TAG, "Scheduling notification for activity ID: ${activity.id}")
         try {
             val workRequest = NotificationWorker.createWorkRequest(
                 context,  // Ajout du context
@@ -108,18 +108,18 @@ class NotificationHelper(private val context: Context) {
             operation.state.observe(context as LifecycleOwner) { state ->
                 when (state) {
                     is Operation.State.SUCCESS -> {
-                        Log.d(TAG, context.getString(R.string.log_work_request_success))
+                        Log.d(TAG, "Work request successfully enqueued")
                     }
                     is Operation.State.FAILURE -> {
-                        Log.e(TAG, context.getString(R.string.log_work_request_failure))
+                        Log.e(TAG, "Failed to enqueue work request")
                     }
                     else -> {
-                        Log.d(TAG, context.getString(R.string.log_work_request_state, state))
+                        Log.d(TAG, "Work request state: $state")
                     }
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, context.getString(R.string.log_scheduling_error), e)
+            Log.e(TAG, "Exception while scheduling notification", e)
         }
     }
 
@@ -132,7 +132,7 @@ class NotificationHelper(private val context: Context) {
         } else {
             true
         }
-        Log.d("NotificationHelper", context.getString(R.string.log_notification_permission, hasPermission))
+        Log.d("NotificationHelper", "Has notification permission: $hasPermission")
         return hasPermission
     }
 }

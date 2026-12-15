@@ -10,90 +10,36 @@
     
     <!-- Garden Assistant Advice Strings -->
     <!-- Seasonal Advice -->
-    <string name="advice_spring_planting_title">Spring Planting</string>
-    <string name="advice_spring_planting_desc">It\'s a good time to start planting your summer vegetables and flowers.</string>
-    <string name="advice_soil_preparation_title">Soil Preparation</string>
-    <string name="advice_soil_preparation_desc">Prepare your soil with compost and organic matter before planting.</string>
-    <string name="advice_summer_watering_title">Summer Watering</string>
-    <string name="advice_summer_watering_desc">Remember to water deeply but less frequently to encourage deep root growth.</string>
-    <string name="advice_harvest_time_title">Harvest Time</string>
-    <string name="advice_harvest_time_desc">Check your garden daily for ripe produce - many vegetables taste best when harvested young.</string>
-    <string name="advice_fall_cleanup_title">Fall Cleanup</string>
-    <string name="advice_fall_cleanup_desc">Clean up fallen leaves and debris to prevent disease over winter.</string>
-    <string name="advice_cover_crops_title">Plant Cover Crops</string>
-    <string name="advice_cover_crops_desc">Consider planting cover crops in empty beds to improve soil health.</string>
-    <string name="advice_winter_planning_title">Winter Planning</string>
-    <string name="advice_winter_planning_desc">Plan your garden for next year and order seeds early for best selection.</string>
-    <string name="advice_indoor_seeds_title">Indoor Seed Starting</string>
-    <string name="advice_indoor_seeds_desc">Start seeds indoors for early spring transplanting.</string>
     
     <!-- Maintenance Advice -->
-    <string name="advice_watering_reminder_title">Regular Watering Reminder</string>
-    <string name="advice_watering_reminder_desc">No watering activities recorded recently. Remember to water your plants regularly in this warm season.</string>
-    <string name="advice_soil_improvement_title">Soil Improvement</string>
-    <string name="advice_soil_improvement_desc">Consider adding compost or other amendments to your soil to improve fertility.</string>
     
     <!-- Success Recognition -->
-    <string name="advice_successful_harvests_title">Successful Harvests!</string>
-    <string name="advice_successful_harvests_desc">You\'ve harvested %s kg of produce in the last month. Great job!</string>
-    <string name="advice_diverse_garden_title">Diverse Garden</string>
-    <string name="advice_diverse_garden_desc">You\'re growing %d different plants! Diversity helps with pest resistance and soil health.</string>
     
-    <string name="advice_variety_format"> (%s)</string>
-    <string name="division">division</string>
     <string name="legend_count_format">×%d</string>
     
     <!-- New assistant tab advice strings -->
-    <string name="advice_current_sowing_title">Current Sowing: %s</string>
-    <string name="advice_current_sowing_desc">It\'s time to sow %s</string>
-    <string name="advice_upcoming_sowing_title">Upcoming Sowing: %s</string>
-    <string name="advice_upcoming_sowing_desc">Prepare to sow %s in the coming days</string>
-    <string name="advice_planting_title">Planting: %s</string>
-    <string name="advice_planting_desc">It\'s time to plant %s</string>
-    <string name="advice_flowering_title">Flowering: %s</string>
-    <string name="advice_flowering_desc">%s is currently flowering</string>
-    <string name="advice_harvest_title">Harvest: %s</string>
-    <string name="advice_harvest_desc">%s is ready to be harvested</string>
-    <string name="advice_pruning_title">Pruning: %s</string>
-    <string name="advice_pruning_desc">It\'s time to prune %s</string>
-    <string name="advice_multiplication_title">Multiplication: %s</string>
-    <string name="advice_multiplication_desc">Favorable period to multiply %s</string>
     
     <!-- Grouped activity titles -->
-    <string name="advice_current_sowing_title_grouped">Current Sowings</string>
-    <string name="advice_current_sowing_desc_grouped">Plants to sow now</string>
-    <string name="advice_upcoming_sowing_title_grouped">Upcoming Sowings</string>
-    <string name="advice_upcoming_sowing_desc_grouped">Plants to prepare for sowing</string>
     <string name="advice_sowing_pending_title_grouped">Sowings to Do</string>
     <string name="advice_sowing_pending_desc_grouped">Seeds ready to be sown now</string>
     <string name="advice_sowing_completed_title_grouped">Recently Sown</string>
     <string name="advice_sowing_completed_desc_grouped">Seeds sown recently</string>
-    <string name="advice_planting_title_grouped">Planting</string>
-    <string name="advice_planting_desc_grouped">Plants ready to transplant</string>
     <string name="advice_planting_pending_title_grouped">Plantings to Do</string>
     <string name="advice_planting_pending_desc_grouped">Sown plants ready for transplanting</string>
     <string name="advice_planting_completed_title_grouped">Recently Planted</string>
     <string name="advice_planting_completed_desc_grouped">Plants transplanted recently</string>
-    <string name="advice_flowering_title_grouped">Flowering</string>
-    <string name="advice_flowering_desc_grouped">Plants currently in bloom</string>
     <string name="advice_flowering_pending_title_grouped">Flowerings to Observe</string>
     <string name="advice_flowering_pending_desc_grouped">Plants ready to bloom</string>
     <string name="advice_flowering_observed_title_grouped">Recently Observed</string>
     <string name="advice_flowering_observed_desc_grouped">Flowerings observed recently</string>
-    <string name="advice_harvest_title_grouped">Harvest</string>
-    <string name="advice_harvest_desc_grouped">Plants ready for harvest</string>
     <string name="advice_harvest_pending_title_grouped">Harvests to Do</string>
     <string name="advice_harvest_pending_desc_grouped">Recently sown/planted annuals and perennials ready for harvest</string>
     <string name="advice_harvest_recent_title_grouped">Recently Harvested</string>
     <string name="advice_harvest_recent_desc_grouped">Plants harvested recently</string>
-    <string name="advice_pruning_title_grouped">Pruning</string>
-    <string name="advice_pruning_desc_grouped">Plants to prune</string>
     <string name="advice_pruning_pending_title_grouped">Prunings to Do</string>
     <string name="advice_pruning_pending_desc_grouped">Perennials ready for pruning</string>
     <string name="advice_pruning_recent_title_grouped">Recently Pruned</string>
     <string name="advice_pruning_recent_desc_grouped">Perennials pruned recently</string>
-    <string name="advice_multiplication_title_grouped">Multiplication</string>
-    <string name="advice_multiplication_desc_grouped">Plants to multiply</string>
     <string name="advice_multiplication_pending_title_grouped">Multiplications to Do</string>
     <string name="advice_multiplication_pending_desc_grouped">Perennials ready for multiplication</string>
     <string name="advice_multiplication_recent_title_grouped">Recently Multiplied</string>
@@ -118,14 +64,11 @@
     <string name="plant_family_other">Other plants</string>
     
     <!-- Rotation advice grouped -->
-    <string name="advice_rotation_title_grouped">Crop Rotation Recommendations</string>
-    <string name="advice_rotation_desc_grouped">Suggested next crops for your plots</string>
     <string name="version_unknown">Unknown version</string>
     <string name="version">Version %1$s</string>
     <string name="about">About</string>
 
     <!-- Garden Plan -->
-    <string name="garden_plan_title">Garden Plan</string>
     <string name="garden_plan_menu_title">Garden Plan</string>
     <string name="plan_name">Plan name</string>
     <string name="width_cm">Width (cm)</string>
@@ -165,18 +108,11 @@
     <string name="plant">plant</string>
     <string name="add_annual_plant">Add annual plant</string>
     <string name="add_perennial_plant">Add perennial plant</string>
-    <string name="edit_plant">Edit plant</string>
-    <string name="annual">Annual</string>
-    <string name="perennial">Perennial</string>
     <string name="garden_legend">Legend</string>
     <string name="garden_legend_annual">Annual plants</string>
     <string name="garden_legend_perennial">Perennial plants</string>
     <string name="garden_legend_empty">No plants on the plan</string>
     <string name="no_perennial_plants">No perennial plants in the garden</string>
-    <string name="custom">Custom</string>
-    <string name="plant_name">Plant name</string>
-    <string name="planting_description">Planting description</string>
-    <string name="create_planting_activity">Create planting activity</string>
     <string name="mark_completed">Mark as completed</string>
     <string name="mark_crop_completed">Mark crop as completed</string>
     <string name="mark_crop_completed_dialog_title">Complete crop</string>
@@ -184,18 +120,9 @@
     <string name="crop_completed_successfully">Crop marked as completed</string>
     <string name="plant_details">Plant details</string>
     <string name="name_colon">Name: %1$s</string>
-    <string name="shape_colon">Shape: %1$s</string>
-    <string name="dimensions_colon">Dimensions: %1$d × %2$d cm</string>
     <string name="notes_colon">Notes:</string>
     <string name="planting_date_colon">Planted on: %1$s</string>
     <string name="dimensions_format">%1$d × %2$d cm</string>
-    <string name="unknown_plant">Unknown plant</string>
-    <string name="custom_plant">Custom plant</string>
-    <string name="error_dimensions">Please enter valid dimensions</string>
-    <string name="error_select_seed">Please select a seed</string>
-    <string name="error_select_perennial">Please select a perennial</string>
-    <string name="error_plant_name">Please enter a plant name</string>
-    <string name="selected_perennial">Selected plant: %s</string>
     <string name="delete_plan">Delete plan</string>
     <string name="delete_plan_confirmation">Are you sure you want to delete the plan\"%1$s\"?</string>
     <string name="copy_of_format">Copy of %1$s</string>
@@ -207,15 +134,12 @@
     <string name="edit_plan">Edit plan</string>
 
     <!-- General UI -->
-    <string name="menu_description">Menu</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
     <string name="confirm">Confirm</string>
     <string name="later">Later</string>
-    <string name="apply_button">Apply</string>
-    <string name="select_type_button">Select type</string>
 
 
     <!-- Navigation Menu -->
@@ -226,7 +150,6 @@
     <string name="todo_menu_title">Scheduled</string>
     <string name="harvests_menu_title">Harvests</string>
     <string name="note_menu_title">Notes</string>
-    <string name="more_menu_title">More</string>
     <string name="edit_nav_title">Edit</string>
     <string name="customize_nav_title">Customize Menu</string>
     <string name="customize_nav_instructions">Choose which shortcuts to display in the navigation bar:</string>
@@ -244,23 +167,15 @@
     <string name="empty_state_message">No activities recorded</string>
     <string name="empty_state_filtered_message">No activities for this date</string>
     <string name="all_activities">All activities</string>
-    <string name="filtered_date_format">Filtered: %1$s</string>
     <string name="edit_activity_description">Edit activity</string>
     <string name="delete_activity_description">Delete activity</string>
 
     <string name="error_select_type">Please select an activity type</string>
-    <string name="error_add_description">Please add a description</string>
     <string name="error_select_category">Please select a category</string>
     <string name="error_enter_quantity">Please enter a quantity</string>
     <string name="error_invalid_quantity">Quantity must be a valid number</string>
 
     <!-- Activity Types -->
-    <string name="sowing">Sowing</string>
-    <string name="planting">Planting</string>
-    <string name="flowering">Flowering</string>
-    <string name="harvest">Harvest</string>
-    <string name="pruning">Pruning</string>
-    <string name="multiplication">Multiplication</string>
     <string name="planting_period">Planting period</string>
 
     <!-- Categories -->
@@ -270,15 +185,11 @@
     <string name="category">Category</string>
     <string name="period_start">Period start</string>
     <string name="period_end">Period end</string>
-    <string name="harvest_category_vegetable">Vegetables</string>
-    <string name="harvest_category_fruit">Fruits</string>
-    <string name="harvest_category_herb">Herbs</string>
 
 
     <string name="delete_activity_title">Delete activity</string>
     <string name="delete_activity_confirm">Are you sure you want to delete this activity?</string>
     <string name="close">Close</string>
-    <string name="no_activities_for_filter">No activities for this filter on this date</string>
 
     <!-- Calendar Filters -->
     <string name="filter_sowing">Sowing</string>
@@ -289,10 +200,6 @@
     <string name="filter_multiplication">Multiplication</string>
 
     <!-- Seed Categories -->
-    <string name="seed_category_vegetable">Vegetable</string>
-    <string name="seed_category_flower">Flower</string>
-    <string name="seed_category_herb">Herb</string>
-    <string name="seed_category_green_manure">Green manure</string>
 
     <!-- Plant Types -->
     <string name="plant_type_bulb">Bulb</string>
@@ -319,13 +226,9 @@
     <string name="edit_seed">Edit seed</string>
     <string name="delete_seed">Delete seed</string>
     <string name="new_seed">New seed</string>
-    <string name="seed_photo_description">Seed</string>
 
     <!-- Garden Assistant -->
-    <string name="garden_assistant_title">Garden Assistant</string>
-    <string name="garden_assistant_welcome">Welcome to your personal garden assistant! Based on your garden\'s data, here are some tips and recommendations.</string>
     <string name="refresh_advice">Refresh</string>
-    <string name="no_advice_available">No advice available for this category</string>
     <string name="assistant_tab_all">All</string>
     <string name="assistant_tab_sowing">Sowing</string>
     <string name="assistant_tab_planting">Planting</string>
@@ -340,7 +243,6 @@
     <string name="assistant_title">Garden Assistant</string>
     <string name="assistant_section_overdue">Overdue</string>
     <string name="assistant_section_this_month">This month</string>
-    <string name="assistant_section_tips">Tips</string>
     <string name="assistant_no_advice">No advice for now — your garden is in good shape!</string>
     <string name="assistant_open">Open assistant</string>
     <string name="assistant_overdue_suffix">overdue</string>
@@ -351,15 +253,8 @@
     <string name="priority_high">High</string>
     <string name="priority_medium">Medium</string>
     <string name="priority_low">Low</string>
-    <string name="ic_refresh">Refresh icon</string>
     
     <!-- Companion Planting Advice -->
-    <string name="advice_companion_good_title">Good Companions</string>
-    <string name="advice_companion_good_desc">These plants complement each other well in your garden: %s</string>
-    <string name="advice_companion_bad_title">Combinations to Avoid</string>
-    <string name="advice_companion_bad_desc">These plants may hinder each other: %s. Try to keep them separated in your garden.</string>
-    <string name="advice_companion_suggestions_title">Companion Planting Suggestions</string>
-    <string name="advice_companion_suggestions_desc">Consider adding these combinations to your garden: %s</string>
     
     <!-- Grouped companion planting titles -->
     <string name="advice_companion_good_title_grouped">Good Companions</string>
@@ -411,30 +306,20 @@
 
     <!-- Plant ranking strings -->
     <string name="ranking_position_format">%1$d</string>
-    <string name="plants_count_format">%1$d plants</string>
-    <string name="activities_count_format">%1$d activities</string>
     <string name="cultivations_count_format">%1$d cultivations</string>
 
     <!-- Perennials -->
     <string name="empty_perennial_message">No perennials recorded</string>
     <string name="add_perennial_description">Add perennial</string>
-    <string name="edit_perennial">Edit perennial</string>
     <string name="delete_perennial">Delete perennial</string>
     <string name="new_perennial">New perennial</string>
-    <string name="perennial_type_vivace">Perennial</string>
-    <string name="perennial_type_fruit_tree">Fruit tree</string>
-    <string name="perennial_photo_description">Perennial</string>
 
     <!-- Periods -->
     <string name="flowering_period">Flowering period</string>
     <string name="harvest_period">Harvest period</string>
-    <string name="multiplication_period">Multiplication period</string>
     <string name="sowing_period">Sowing period</string>
-    <string name="from">From</string>
-    <string name="to">To</string>
     <string name="start_date">Start date</string>
     <string name="end_date">End date</string>
-    <string name="period">Period</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Edit period</string>
     <string name="others">Others</string>
@@ -449,24 +334,11 @@
     <!-- Harvests -->
     <string name="quantity_format">%.3f kg</string>
     <string name="show_quantity_format">0.00kg</string>
-    <string name="total_quantity_format">Total: %.2f kg</string>
-    <string name="harvests_section_vegetables">Vegetables</string>
-    <string name="harvests_section_fruits">Fruits</string>
-    <string name="harvests_section_herbs">Herbs</string>
-    <string name="harvest_quantity_format" formatted="false">%s : %.3f kg</string>
-    <string name="harvest_date_format" formatted="false">%s\n%.1f kg</string>
-    <string name="weight_format">%.2f</string>
     <string name="weight_format_with_unit">%.2f kg</string>
-    <string name="last_harvest_quantity">%.2f</string>
 
     <!-- Calendar -->
     <string name="previous_year">Previous year</string>
     <string name="next_year">Next year</string>
-    <string name="previous_month">Previous month</string>
-    <string name="next_month">Next month</string>
-    <string name="period_date_format">%1$s</string>
-    <string name="sync_with_calendar">Sync with calendar</string>
-    <string name="date_du">""</string>
 
     <!-- Notes -->
     <string name="new_note">New note</string>
@@ -479,60 +351,36 @@
     <string name="note_photo_description">Note</string>
 
     <!-- Settings -->
-    <string name="settings">Settings</string>
     <string name="theme_title">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
-    <string name="language_settings">Language</string>
-    <string name="french">French</string>
-    <string name="english">English</string>
-    <string name="german">German</string>
-    <string name="italian">Italian</string>
-    <string name="spanish">Spanish</string>
-    <string name="portuguese">Portuguese</string>
-    <string name="restart_required">Restart required</string>
-    <string name="language_change_message">Language has been changed. The app needs to be restarted to apply changes.</string>
-    <string name="restart_now">Restart now</string>
     <string name="settings_menu_title">Settings</string>
-    <string name="language_menu_title">Language</string>
     <string name="storage_permission_required">Storage permission required for PDF export</string>
     <string name="pdf_export_success">PDF exported successfully</string>
-    <string name="error_message_format">Error: %1$s</string>
-    <string name="year_format">%d</string>
-    <string name="harvest_quantity_accessibility_description">%.2f</string>
     <string name="pdf_harvests_title">Harvests %d</string>
-    <string name="language_system">System</string>
     <string name="icons_credits">Icons: Material Symbols by Google (Apache 2.0)</string>
     <string name="license_info">Free software licensed under the GNU GPL v3</string>
     <string name="source_code">Source code on GitHub</string>
 
 
     <!-- Notifications -->
-    <string name="notifications_title">Notifications</string>
     <string name="notifications_enable">Enable notifications</string>
-    <string name="notifications_disabled_title">Notifications disabled</string>
-    <string name="notifications_disabled_message">Notifications help you not miss important moments in your garden. You can enable them in the application settings.</string>
     <string name="notification_title">Activity to do</string>
     <string name="notification_days_format">Days in advance</string>
     <string name="notification_days_format_same_day">Notification on the same day</string>
 
     <!-- Images et descriptions -->
-    <string name="image_description">Activity icon</string>
     <string name="add_activity_description">Add activity</string>
     <string name="menu_button_description">Open menu</string>
 
     <!-- États vides et filtres -->
-    <string name="empty_state_text">No recorded activities</string>
-    <string name="filter_chip_text">All activities</string>
 
     <!-- General Statistics -->
     <string name="general_statistics_title">Garden Overview</string>
     <string name="garden_overview_tab">Overview</string>
     <string name="rankings_tab">Rankings</string>
-    <string name="plots_tab">Plots</string>
     <string name="trends_tab">Trends</string>
-    <string name="recommendations_tab">Tips</string>
 
     <!-- Garden Overview -->
     <string name="total_cultivated_area">Total cultivated area</string>
@@ -548,41 +396,16 @@
     <string name="top_productive_plants">Most productive plants</string>
     <string name="best_yield_per_area">Best yield per plant (plantings)</string>
     <string name="most_cultivated_plants">Most cultivated plants</string>
-    <string name="least_maintenance_plants">Low maintenance plants</string>
-    <string name="multi_plant_activities">Multi-plant activities</string>
-    <string name="common_associations">Common associations</string>
-    <string name="efficiency_ranking">Efficiency ranking</string>
 
     <!-- Plot Analysis -->
-    <string name="most_productive_plots">Most productive plots</string>
-    <string name="plot_occupancy_rate">Occupancy rate</string>
-    <string name="crop_rotation_diversity">Crop diversity</string>
-    <string name="optimal_density_zones">Optimal density zones</string>
-    <string name="plot_performance">Plot performance</string>
 
     <!-- Trends -->
-    <string name="production_evolution">Production evolution</string>
-    <string name="crop_diversification">Crop diversification</string>
-    <string name="seasonal_calendar">Seasonal calendar</string>
-    <string name="maintenance_heatmap">Maintenance calendar</string>
-    <string name="yearly_comparison">Yearly comparison</string>
 
     <!-- Activity Patterns -->
-    <string name="gardening_sessions">Gardening sessions</string>
-    <string name="activity_correlations">Activity patterns</string>
-    <string name="workload_per_plant">Workload per plant</string>
-    <string name="efficiency_ratio">Efficiency ratio</string>
-    <string name="activity_frequency">Activity frequency</string>
 
     <!-- Recommendations -->
-    <string name="suggested_varieties">Suggested varieties</string>
-    <string name="optimal_schedule">Optimal schedule</string>
-    <string name="association_tips">Association tips</string>
 
     <!-- Association Analysis -->
-    <string name="plant_associations">Plant associations</string>
-    <string name="association_efficiency">Association efficiency</string>
-    <string name="polyculture_benefits">Polyculture benefits</string>
 
     <!-- Formats -->
     <string name="area_format">%.1f m²</string>
@@ -600,23 +423,16 @@
     <!-- Year selector -->
     <string name="select_year">Select year</string>
     <string name="all_years">All years</string>
-    <string name="current_year">Current year</string>
-    <string name="year_format_stats">%d</string>
 
     <!-- Types d'activités perennial -->
     <string name="perennial_type">Type</string>
-    <string name="perennial_category">Category</string>
-    <string name="perennial_sowing_period">Sowing period</string>
     <string name="perennial_flowering_period">Flowering period</string>
     <string name="perennial_harvest_period">Harvest period</string>
     <string name="perennial_multiplication_period">Multiplication period</string>
-    <string name="perennial_multiplication_method">Multiplication method</string>
     <string name="perennial_notes">Notes</string>
     <string name="perennial_name">Name</string>
     <string name="perennial_variety">Variety</string>
     <string name="perennial_pruning_period">Pruning period</string>
-    <string name="perennial_sync_with_calendar">Sync with calendar</string>
-    <string name="perennial_category_fruit_tree">Fruit tree</string>
     <string name="perennial_cancel">Cancel</string>
     <string name="perennial_save">Save</string>
 
@@ -661,39 +477,22 @@
     <string name="perennial_plants_section">Perennial Plants</string>
 
     <string name="filter">Filter</string>
-    <string name="photo_description">Photo description</string>
-    <string name="add_pruning_period">Add pruning period</string>
-    <string name="add_multiplication_period">Add multiplication period</string>
-    <string name="pruning_periods_list">Pruning periods list</string>
-    <string name="multiplication_periods_list">Multiplication periods list</string>
-    <string name="empty_log_message">No activities match your criteria</string>
-    <string name="filter_description">Filter</string>
     <string name="settings_button">Settings</string>
     <string name="image_title">Title image</string>
-    <string name="logo">logo</string>
-    <string name="widget_description">Garden activities calendar</string>
     <string name="edit_button">Edit</string>
     <string name="delete_button">Delete</string>
-    <string name="activities_list_title">Activities list</string>
     <string name="export_pdf_description">Export to PDF</string>
     <string name="cancel_button">Cancel</string>
     <string name="export_pdf">PDF</string>
-    <string name="recolte">Harvest</string>
     <string name="error_enter_name">Please enter a name</string>
     <string name="unknown_error">Unknown error</string>
     <string name="error_title">Error</string>
     <string name="ok">OK</string>"
-    <string name="error_photo_creation">Error creating photo file</string>
-    <string name="validate_name">Name is required</string>
-    <string name="validate_type">Type is required</string>
-    <string name="permission_title">Permission Required</string>
-    <string name="permission_camera_message">Camera access is required to take photos of your garden.</string>
     <string name="permission_allow">Allow</string>
     <string name="permission_later">Later</string>
     <string name="apply">Apply</string>
     <string name="error_select_activity_type">Please select an activity type</string>
     <string name="error_select_multiplication_method">Please select a multiplication method</string>
-    <string name="filtered_activities_title">%1$s of %2$s</string>
     <string name="backup_existing_data">Existing data: Seeds=%1$d, Activities=%2$d, Perennials=%3$d, Notes=%4$d</string>
     <string name="backup_import_data">Data to import: Activities=%1$d, Seeds=%2$d, Perennials=%3$d, Notes=%4$d</string>
     <string name="backup_activities_inserted">Activities inserted: %1$d</string>
@@ -732,24 +531,13 @@
     <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
     
     <!-- Advanced Rotation Advice -->
-    <string name="rotation_next_year_title">Next year rotation: %1$s</string>
-    <string name="rotation_current_season_title">%2$s rotation: %1$s</string>
-    <string name="rotation_urgent_title">Urgent rotation: %1$s</string>
-    <string name="rotation_after_family_advice">After %1$s, favor: %2$s</string>
-    <string name="rotation_plant_now_advice">After %1$s, plant now: %2$s</string>
-    <string name="rotation_no_current_crops">No suitable crops for current season</string>
     <string name="rotation_monoculture_detected">Monoculture %1$s detected</string>
     <string name="rotation_bad_succession">Unfavorable succession %1$s → %2$s</string>
-    <string name="rotation_problems_detected">Rotation problems detected: %1$s</string>
     <string name="rotation_general_advice">Consider crop rotation to maintain soil health</string>
     <string name="rotation_succession_advice">After %1$s → %2$s</string>
     <string name="rotation_change_family">Change family (was %1$s)</string>
     
     <!-- Rotation explanations based on nutrition levels -->
-    <string name="rotation_reason_heavy_feeder">After these nutrient-hungry plants, favor crops that restore the soil</string>
-    <string name="rotation_reason_soil_improver">After these enriching plants, you can grow demanding vegetables</string>
-    <string name="rotation_reason_light_feeder">After these light crops, the soil is ready for more demanding plants</string>
-    <string name="rotation_reason_medium_feeder">Vary with different families to optimize soil use</string>
     
     <!-- Plant family benefits -->
     <string name="benefit_nitrogen_fixation">Nitrogen fixation</string>
@@ -809,7 +597,6 @@
     <string name="crop_chicory">Chicory</string>
     <string name="crop_green_manure">Green manure</string>
     <string name="crop_cover_plants">Cover plants</string>
-    <string name="db_category_vegetable">Vegetable</string>
     
     <!-- Formes de placement -->
     <string name="shape_circle">Circle</string>
@@ -832,7 +619,6 @@
     <string name="add_path">Add Path</string>
     <string name="path_width">Path Width (cm)</string>
     <string name="path_length">Path Length (cm)</string>
-    <string name="path_name">Path Name</string>
     <string name="default_path_name"></string>
     <string name="saving">Saving…</string>
     <string name="path_created_successfully">Path created successfully</string>
@@ -843,57 +629,16 @@
     <string name="edit_perennial_placement">Edit %1$s</string>
     <string name="delete_path">Delete Path</string>
     <string name="delete_confirmation_path">Are you sure you want to delete the path "%1$s"?</string>
-    <string name="select_path_texture">Select Texture</string>
-    <string name="path_color">Color:</string>
-    <string name="db_category_vegetable_en">Vegetable</string>
-    <string name="db_category_fruit">Fruit</string>
-    <string name="db_category_fruit_en">Fruits</string>
-    <string name="db_category_herb">Aromatique</string>
-    <string name="db_category_herb_en">Herb</string>
-    <string name="loading_harvests_for_year">Loading harvests for year: %1$d</string>
-    <string name="log_split_harvests">Split harvests: %1$s</string>
-    <string name="log_processing_parts">Processing parts: %1$s</string>
-    <string name="log_final_parsed_harvests">Final parsed harvests: %1$s</string>
-    <string name="log_empty_harvests">Empty lastHarvests for %1$s</string>
-    <string name="log_error_parsing">Error parsing: %1$s</string>
-    <string name="log_received_harvests">Received harvests: %1$s</string>
-    <string name="log_vegetables_count">Vegetables count: %1$d</string>
-    <string name="log_fruits_count">Fruits count: %1$d</string>
-    <string name="log_herbs_count">Herbs count: %1$d</string>
-    <string name="pdf_export_error">Export error</string>
-    <string name="error_prefix">Error: %1$s</string>
-    <string name="log_pdf_export_error">Export error</string>
     <string name="harvests_filename">harvests_%1$d_%2$d.pdf</string>
     <string name="filter_all_types">All</string>
     <string name="filter_selected_count">%1$d selected</string>
-    <string name="filter_single_type">%1$s</string>
     <string name="error_enter_title">Please enter a title</string>
     <string name="error_enter_content">Please enter content</string>
     <string name="delete_note_title">Delete note</string>
     <string name="delete_note_message">Are you sure you want to delete this note?</string>
     <string name="channel_name">Garden activities</string>
     <string name="channel_description">Notifications for garden activities to do</string>
-    <string name="error_notification_permission">Notification permission denied</string>
-    <string name="log_notification_scheduled">Scheduling notification for activity ID: %d</string>
-    <string name="log_work_request_success">Work request successfully enqueued</string>
-    <string name="log_work_request_failure">Failed to enqueue work request: %1$s</string>
-    <string name="log_work_request_state">Work request state: %1$s</string>
-    <string name="log_scheduling_error">Exception while scheduling notification</string>
-    <string name="log_notification_permission">Has notification permission: %1$b</string>
     <string name="notification_content_format">%1$s: %2$s</string>
-    <string name="log_activity_planned">Activity planned for: %1$s</string>
-    <string name="log_notification_planned">Notification planned for: %1$s</string>
-    <string name="log_current_time">Current time: %1$s</string>
-    <string name="log_delay_hours">Delay in hours: %1$d</string>
-    <string name="log_delay_too_long">Delay too long, creating chain of work requests</string>
-    <string name="log_creating_notification">Creating notification with delay: %1$d seconds</string>
-    <string name="log_starting_work">Starting doWork with activityId: %1$s</string>
-    <string name="log_activity_id_null">Activity ID is null</string>
-    <string name="log_processing_intermediate">Processing intermediate work</string>
-    <string name="log_scheduling_next">Scheduling next intermediate work, remaining delay: %1$d</string>
-    <string name="log_processing_final">Processing final notification for activity: %1$d</string>
-    <string name="log_activity_not_found">Activity not found with ID: %1$d</string>
-    <string name="log_error_processing">Error processing notification</string>
     <string name="pdf_annual_plants">Annual plants</string>
     <string name="pdf_vegetables">Vegetables</string>
     <string name="pdf_fruits">Fruits</string>
@@ -923,13 +668,6 @@
     <string name="permission_storage_message">Storage access is required to save the PDF.</string>
     <string name="perennial_calendar_filename">perennial_calendar_%1$d.pdf</string>
     <string name="pdf_error_message">Error: %1$s</string>
-    <string name="log_pdf_export_start">Starting exportPdf function</string>
-    <string name="log_perennial_count">Number of perennials: %1$d</string>
-    <string name="log_pdf_generating">Generating PDF…</string>
-    <string name="log_pdf_success">PDF generated successfully</string>
-    <string name="log_pdf_error">Complete stack trace:</string>
-    <string name="log_pdf_error_message">Message: %1$s</string>
-    <string name="log_pdf_error_path">Path: %1$s</string>
     <string name="error_photo_file_creation">Error creating photo file</string>
     <string name="camera_permission_title">Permission Required</string>
     <string name="camera_permission_message">Camera access is required to take photos</string>
@@ -939,18 +677,7 @@
     <string name="storage_permission_title">Permission Required</string>
     <string name="storage_permission_message">Storage access is required to save the PDF.</string>
     <string name="pdf_calendar_filename">calendar_%1$d.pdf</string>
-    <string name="log_export_path">Starting export - Path: %1$s</string>
-    <string name="log_file_exists">File exists: %1$b</string>
-    <string name="log_parent_exists">Parent folder exists: %1$b</string>
-    <string name="log_stack_trace">Complete stack trace:</string>
-    <string name="log_error_message">Message: %1$s</string>
-    <string name="log_error_cause">Cause: %1$s</string>
-    <string name="log_error_path">Path: %1$s</string>
-    <string name="permissions_granted">Permissions granted</string>
-    <string name="permissions_required">Permissions required for import/export</string>
     <string name="file_access_error">Error accessing file: %1$s</string>
-    <string name="permission_required_title">Permission Required</string>
-    <string name="permission_storage_message_import">Storage access is required for data import/export.</string>
     <string name="notification_disabled_title">Notifications Disabled</string>
     <string name="notification_description">Notifications help you not to miss…</string>
     <string name="backup_filename">hortus_backup_%1$d.json</string>
@@ -960,8 +687,6 @@
     <string name="notification_days_format_plural">%1$d days before</string>
     <string name="import_error">Import error</string>
     <string name="import_file_access_error">Error accessing file: %1$s</string>
-    <string name="empty_todo_message">No activities to do</string>
-    <string name="add_activity_button">Add activity button</string>
 
     <string name="add_new_item">Add new item</string>
     <string name="would_you_like_to_add_seed">Would you like to add a new seed?</string>
@@ -1000,10 +725,8 @@
     <string name="days_flowering_to_harvest">From flowering to harvest</string>
     <string name="days_format">%d days</string>
 
-    <string name="recent_harvests">Recent harvests</string>
     <string name="no_statistics_available">No statistics available</string>
     <string name="see_statistics">See statistics</string>
-    <string name="back_to_plant">Back to plant</string>
 
     <!-- Add to values-en/strings.xml -->
 
@@ -1024,11 +747,6 @@
     <string name="not_enough_years_data">Not enough yearly data</string>
 
     <!-- Période active -->
-    <string name="active_period">Active period</string>
-    <string name="active_period_format">%1$d days</string>
-    <string name="first_activity_date">First activity</string>
-    <string name="last_activity_date">Last activity</string>
-    <string name="active_period_title">Active period</string>
 
     <string name="harvest_quantity">%1$.3f kg</string>
     <string name="planting_quantity">%1$d plants</string>
@@ -1063,10 +781,6 @@
     <string name="yield_percentile_format">Top %d%%</string>
 
     <!-- New strings for lifecycle prediction -->
-    <string name="lifecycle_prediction">Lifecycle prediction</string>
-    <string name="productivity_peak_year">Peak productivity year</string>
-    <string name="remaining_life_years">Remaining productive lifetime</string>
-    <string name="remaining_years_format">%d years</string>
 
     <!-- Month names -->
     <string-array name="month_names">
@@ -1090,7 +804,6 @@
     <string name="delete_photo_confirm">Do you want to delete this photo?</string>
     <string name="delete_photo_yes">Delete</string>
     <string name="photo_content_description">Photo</string>
-    <string name="photo_placeholder_description">No photo</string>
     <string name="error_loading_photo">Error loading photo</string>
 
     <!-- Scan / OCR / PlantNet -->
@@ -1106,15 +819,8 @@
     <string name="ocr_no_text">No text detected on this image</string>
     <string name="ocr_analyzing">Analyzing image…</string>
     <string name="plantnet_result_title">Identified plant</string>
-    <string name="plantnet_confidence">Confidence: %1$d%%</string>
     <string name="plantnet_no_connection">No internet connection available</string>
     <string name="plantnet_no_result">No plant identified</string>
-    <string name="plantnet_select_organ">Select the photographed part</string>
-    <string name="organ_leaf">Leaf</string>
-    <string name="organ_flower">Flower</string>
-    <string name="organ_fruit">Fruit</string>
-    <string name="organ_bark">Bark</string>
-    <string name="organ_auto">Auto-detect</string>
     
     <!-- Plant Placement dialog -->
     <string name="error_enter_width">Please enter a width</string>
@@ -1134,11 +840,8 @@
     <string name="backup_error">Backup error</string>
     <string name="backup_error_with_message">Backup error: %1$s</string>
     <string name="restore_backup_title">Restore backup</string>
-    <string name="restore_backup_message">Warning: This action will replace all existing data. Do you want to continue?</string>
     <string name="restore_success">Restore successful</string>
     <string name="restore_error">Restore error</string>
-    <string name="restore_error_with_message">Restore error: %1$s</string>
-    <string name="restore">Restore</string>
     <string name="restore_backup_method_choice">How do you want to import the data?</string>
     <string name="merge">Merge</string>
     <string name="replace">Replace</string>
@@ -1149,39 +852,17 @@
     <string name="ok_button">OK</string>
 
     <!-- Last harvests constants -->
-    <string name="last_harvest_quantity_with_date" formatted="false">%.2f kg - %s</string>
-    <string name="last_harvest_accessibility_description" formatted="false">Harvest of %.2f kg on %s</string>
 
     <!-- Storage Keys -->
-    <string name="storage_key_sowing">SOWING</string>
-    <string name="storage_key_planting">PLANTING</string>
-    <string name="storage_key_watering">WATERING</string>
-    <string name="storage_key_harvest">HARVEST</string>
-    <string name="storage_key_amendment">AMENDMENT</string>
-    <string name="storage_key_treatment">TREATMENT</string>
-    <string name="storage_key_pruning">PRUNING</string>
-    <string name="storage_key_cutting">CUTTING</string>
-    <string name="storage_key_grafting">GRAFTING</string>
-    <string name="storage_key_other">OTHER</string>
 
     <!-- Period Types Headers -->
-    <string name="period_type_sowing">Sowing period</string>
-    <string name="period_type_planting">Planting period</string>
-    <string name="period_type_flowering">Flowering period</string>
-    <string name="period_type_harvest">Harvest period</string>
-    <string name="period_type_pruning">Pruning period</string>
-    <string name="period_type_multiplication">Multiplication period</string>
 
     <!-- Filter Headers -->
-    <string name="filter_type_header">Filter type</string>
-    <string name="category_type_header">Category type</string>
-    <string name="plant_type_header">Plant type</string>
 
     <!-- Error Messages -->
     <string name="error_invalid_activity_type">Invalid activity type</string>
     <string name="error_invalid_category">Invalid category</string>
     <string name="error_invalid_plant_type">Invalid plant type</string>
-    <string name="error_invalid_period_type">Invalid period type</string>
 
 
     <string name="take_photo">Take a photo</string>
@@ -1212,9 +893,6 @@
     <string name="onboarding_description_3">Create the plan for your garden!</string>
     <string name="onboarding_description_4">Add the activities you\'ve completed or those you\'re planning, with the "+" button!</string>
 
-    <string name="catalogs_title">Catalogs</string>
-    <string name="download_catalogs">View catalogs</string>
-    <string name="catalogs_description">Access plant catalogs to import into your application.</string>
 
     <string name="plants_selection">Plants concerned</string>
     <string name="select_seeds">Annuals</string>
@@ -1228,7 +906,6 @@
     <string name="error_loading_plants">Error loading plants: %1$s</string>
     <string name="error_saving_associations">Error saving associations: %1$s</string>
 
-    <string name="expand_activity">Show details</string>
     <string name="edit_activity">Edit activity</string>
 
     <string name="view_history">View history</string>
@@ -1236,13 +913,11 @@
     <string name="no_activities_found">No activities found</string>
     <string name="no_activities_for_plant">No activities have been recorded for this plant</string>
     <string name="long_maturation_plant_message">Not applicable for this type of plant</string>
-    <string name="long_maturation_plant_description">Trees and shrubs have growth cycles spanning several years</string>
 
     <string name="flowering_comparison">Flowering Comparison</string>
     <string name="flowering_day_of_year">Flowering Date</string>
     <string name="flowering_difference_format">%1$d days %2$s than previous year</string>
     <string name="earlier">earlier</string>
-    <string name="similar_period">around the same time</string>
     <string name="flowering_comparison_with_difference">%1$s (%2$s)</string>
     <string name="flowering_earlier">Flowering earlier than previous year</string>
     <string name="flowering_later">Flowering later than previous year</string>
@@ -1255,7 +930,6 @@
     <string name="garden_plan_help_pan">• Pan: Drag with one finger to move around the garden plan.</string>
     <string name="garden_plan_help_edit_mode">• Edit Mode: Toggle edit mode with the button at the top to make changes to your plan.</string>
     <string name="garden_plan_help_move_plots">• Move Plots: In edit mode, long-press on a plot then drag to move it.</string>
-    <string name="garden_plan_help_select_plots">• Select Plots: Tap on a plot to select it. You can add plants to selected plots.</string>
     <string name="garden_plan_help_double_click">• Double-click: In edit mode, double-clicking on a plot, path or perennial plant opens the editing dialog.</string>
 
     <!-- Default values for garden plan -->
@@ -1287,22 +961,9 @@
     <string name="density_analysis_title">Density Analysis</string>
     
     <!-- Garden Assistant - Rotation advice temporal info -->
-    <string name="this_year">(this year)</string>
-    <string name="years_ago_format">(%d year%s ago)</string>
-    <string name="year_suffix_singular"></string>
-    <string name="year_suffix_plural">s</string>
-    <string name="after_family_format">After %s%s</string>
 
     <!-- Plurals -->
-    <plurals name="days_before_notification">
-        <item quantity="one">%d day before</item>
-        <item quantity="other">%d days before</item>
-    </plurals>
 
-    <plurals name="harvest_count">
-        <item quantity="one">%d harvest</item>
-        <item quantity="other">%d harvests</item>
-    </plurals>
 
     <!-- Yield by plant type statistics -->
     <string name="yield_by_plant_type">Yield by Plant Type</string>
@@ -1350,7 +1011,6 @@
     </plurals>
     
     <!-- Recommendations Tab Strings -->
-    <string name="variety_suggestions">Variety Suggestions</string>
     <string name="space_optimization_tips">Space Optimization Tips</string>
     <string name="seasonal_recommendations">Seasonal Recommendations</string>
     <string name="plant_association_tips">Plant Association Tips</string>
@@ -1358,7 +1018,6 @@
     <string name="no_recommendations_data">No recommendations available for the selected period</string>
     
     <!-- Recommendation Details -->
-    <string name="expected_yield">Expected yield:</string>
     <string name="expected_impact">Expected impact:</string>
     <string name="effort_required">Effort required:</string>
     <string name="expected_improvement">Expected improvement:</string>
@@ -1392,7 +1051,6 @@
     <string name="high_yielding_variety_format">%s (high yielding variety)</string>
     <string name="based_on_high_productivity">Based on high productivity in your garden</string>
     <string name="consider_vertical_gardening">Consider vertical gardening for space optimization</string>
-    <string name="low_activity_month_suggestion">Low activity month - consider planning more activities</string>
     <string name="complementary_plant">complementary plant</string>
     <string name="improved_yield">Improved yield</string>
     <string name="pest_control">Pest control</string>
@@ -1427,7 +1085,6 @@
     <string name="go_to_today">Today</string>
 
     <!-- Activity panel -->
-    <string name="expand">Expand</string>
     <string name="panel_title">Planning</string>
     <string name="activity_created_confirmation">%s planned</string>
     <string name="date_outside_period">This date is outside the period</string>
@@ -1438,7 +1095,6 @@
     <string name="import_partial_success_title">Import completed with warnings</string>
     <string name="import_partial_success_message">The import was successful, but some items were skipped:\n\n%1$s</string>
     <string name="include_photos_backup">Include photos in backup</string>
-    <string name="backup_photos_compressing">Compressing photos…</string>
     <string name="backup_filename_zip">hortus_backup_%1$d.zip</string>
 
     <string name="positive_impact">Positive</string>
@@ -1450,7 +1106,6 @@
     <string name="budget_summary_title">Financial summary</string>
     <string name="price_per_kg_hint">Market price (€/kg)</string>
     <string name="price_per_kg_hint_format">Market price (%s/kg)</string>
-    <string name="price_per_kg_label">Market price</string>
     <string name="produced_value_label">Harvest value</string>
     <string name="produced_value_format">%1$,.2f %2$s</string>
     <string name="estimated_savings_label">Estimated savings</string>
@@ -1458,7 +1113,6 @@
     <string name="estimated_savings_negative">-%1$,.2f %2$s</string>
     <string name="purchase_count_label">Purchases</string>
     <string name="purchase_count_format">%d purchases</string>
-    <string name="produced_value_by_plant">Harvest value by plant</string>
     <string name="yearly_expenses_chart_title">Annual expenses</string>
     <string name="yearly_savings_chart_title">Savings Evolution by Year</string>
     <string name="year_comparison_badge">%1$s vs %2$d</string>
@@ -1470,7 +1124,6 @@
     <string name="harvest_value_by_plant_title">Top harvest value by plant</string>
     <string name="harvest_value_by_category_title">Harvest value by category</string>
     <string name="harvest_value_format">%1$,.2f %2$s (%3$,.1f kg)</string>
-    <string name="no_harvest_value_data">No market price defined on any plant card.</string>
 
     <!-- Calendar sync (9.8) -->
     <string name="calendar_sync_title">Calendar sync</string>
@@ -1487,7 +1140,6 @@
     <string name="calendar_sync_disabled_toast">Calendar events removed</string>
     <string name="calendar_permission_denied">Calendar permission required</string>
     <string name="calendar_sync_no_calendars">No calendars available on this device</string>
-    <string name="calendar_sync_select_first">Please select a calendar first</string>
 
     <!-- Harvest dashboard (9.11) -->
     <string name="harvest_dashboard_total">Total harvested</string>

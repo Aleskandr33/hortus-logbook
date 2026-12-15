@@ -8,25 +8,17 @@
     <color name="surface_variant">#ededed</color>
     <color name="on_surface">#686767</color>
     <color name="on_surface_variant">#686767</color>
-    <color name="text_control_secondary">#000000</color>
     <color name="color_on_surface_variant">#686767</color>
     <color name="secondary">#6298b8</color>
-    <color name="secondary_variant">#21272a</color>
-    <color name="on_secondary">#0e181d</color>
-    <color name="on_secondary_variant">#081f2a</color>
     <color name="tertiary">#d4a6a5</color>
 
 
     <!-- Dark theme -->
     <color name="surface_dark">#121212</color>
     <color name="surface_variant_dark">#21272a</color>
-    <color name="on_primary_dark">#dde9e2</color>
     <color name="secondary_dark">#21272a</color>
     <color name="on_secondary_dark">#dde9e2</color>
     <color name="on_surface_dark">#dde9e2</color>
-    <color name="on_surface_variant_dark">#686767</color>
-    <color name="calendar_selected_day_dark">#8eb090</color>
-    <color name="calendar_current_day_dark">#dcc398</color>
 
     <!-- Couleurs spécifiques pour le calendrier -->
     <color name="calendar_selected_day">#8eb090</color>
@@ -55,8 +47,6 @@
     <color name="toolbar_icon_color">#1B1B1B</color>
 
     <!-- Couleur d'arrière-plan des chips de filtre -->
-    <color name="chip_background_color_checked">@color/material_dynamic_secondary90</color>
-    <color name="chip_background_color_unchecked">@color/material_dynamic_secondary95</color>
     
     <!-- Garden Assistant priority colors -->
     <color name="priority_high">#F44336</color>
@@ -64,7 +54,6 @@
     <color name="priority_low">#4CAF50</color>
 
     <!-- Garden Assistant card colors -->
-    <color name="overdue_card_background">#15F44336</color>
     <color name="overdue_strip_color">#E57373</color>
     <color name="overdue_badge_background">#15E57373</color>
     <color name="overdue_badge_text">#C62828</color>
@@ -72,7 +61,6 @@
     <!-- Garden Assistant section colors -->
     <color name="section_overdue">#C62828</color>
     <color name="section_this_month">#EF6C00</color>
-    <color name="section_tips">#2E7D32</color>
 
     <!-- Harvest category colors -->
     <color name="harvest_vegetable_color">#4CAF50</color>

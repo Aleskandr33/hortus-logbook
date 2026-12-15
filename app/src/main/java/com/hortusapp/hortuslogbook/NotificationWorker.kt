@@ -33,7 +33,7 @@ class NotificationWorker @AssistedInject constructor(
             val activityCalendar = Calendar.getInstance().apply {
                 timeInMillis = activityDate
             }
-            Log.d(TAG, context.getString(R.string.log_activity_planned, activityCalendar.time))
+            Log.d(TAG, "Activity planned for: ${activityCalendar.time}")
 
             // Calculer la date de notification
             val notificationDay = Calendar.getInstance().apply {
@@ -48,17 +48,17 @@ class NotificationWorker @AssistedInject constructor(
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            Log.d(TAG, context.getString(R.string.log_notification_planned, notificationDay.time))
+            Log.d(TAG, "Notification planned for: ${notificationDay.time}")
 
             // Le reste du code reste inchangé...
             val currentTime = System.currentTimeMillis()
             val notificationTime = notificationDay.timeInMillis
             val delay = maxOf(notificationTime - currentTime, 0)
-            Log.d(TAG, context.getString(R.string.log_current_time, Calendar.getInstance().time))
-            Log.d(TAG, context.getString(R.string.log_delay_hours, delay / (1000 * 60 * 60)))
+            Log.d(TAG, "Current time: ${Calendar.getInstance().time}")
+            Log.d(TAG, "Delay in hours: ${delay / (1000 * 60 * 60)}")
 
             if (delay > MAX_DELAY) {
-                Log.d(TAG, context.getString(R.string.log_delay_too_long))
+                Log.d(TAG, "Delay too long, creating chain of work requests")
                 return OneTimeWorkRequestBuilder<NotificationWorker>()
                     .setInitialDelay(MAX_DELAY, TimeUnit.MILLISECONDS)
                     .setInputData(
@@ -69,7 +69,7 @@ class NotificationWorker @AssistedInject constructor(
                     )
                     .build()
             } else {
-                Log.d(TAG, context.getString(R.string.log_creating_notification, delay / 1000))
+                Log.d(TAG, "Creating notification with delay: ${delay / 1000} seconds")
                 return OneTimeWorkRequestBuilder<NotificationWorker>()
                     .setInitialDelay(delay, TimeUnit.MILLISECONDS)
                     .setInputData(
@@ -84,22 +84,22 @@ class NotificationWorker @AssistedInject constructor(
 
     override fun doWork(): Result {
         val activityId: String? = inputData.getString(KEY_ACTIVITY_ID)
-        Log.d(TAG, applicationContext.getString(R.string.log_starting_work, activityId))
+        Log.d(TAG, "Starting doWork with activityId: $activityId")
         val finalTime: Long = inputData.getLong("final_time", 0L)
 
         if (activityId == null) {
-            Log.e(TAG, applicationContext.getString(R.string.log_activity_id_null))
+            Log.e(TAG, "Activity ID is null")
             return Result.failure()
         }
 
         // Si c'est un work intermédiaire
         if (finalTime > 0) {
-            Log.d(TAG, applicationContext.getString(R.string.log_processing_intermediate))
+            Log.d(TAG, "Processing intermediate work")
             val currentTime: Long = System.currentTimeMillis()
             val remainingDelay: Long = finalTime - currentTime
 
             if (remainingDelay > MAX_DELAY) {
-                Log.d(TAG, applicationContext.getString(R.string.log_scheduling_next, remainingDelay))
+                Log.d(TAG, "Scheduling next intermediate work, remaining delay: $remainingDelay")
                 // Programme le prochain work intermédiaire
                 val nextWork = createWorkRequest(applicationContext, activityId, finalTime, 0)
                 WorkManager.getInstance(applicationContext)
@@ -111,7 +111,7 @@ class NotificationWorker @AssistedInject constructor(
         // C'est le work final, affiche la notification
         try {
             val id: Long = activityId.toLong()
-            Log.d(TAG, applicationContext.getString(R.string.log_processing_final, id))
+            Log.d(TAG, "Processing final notification for activity: $id")
 
             return runBlocking {
                 val activity = gardenActivityDao.getActivityById(id)
@@ -119,12 +119,12 @@ class NotificationWorker @AssistedInject constructor(
                     NotificationHelper(applicationContext).showActivityNotification(activity)
                     Result.success()
                 } else {
-                    Log.e(TAG, applicationContext.getString(R.string.log_activity_not_found, id))
+                    Log.e(TAG, "Activity not found with ID: $id")
                     Result.failure()
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, applicationContext.getString(R.string.log_error_processing), e)
+            Log.e(TAG, "Error processing notification", e)
             return Result.failure()
         }
     }

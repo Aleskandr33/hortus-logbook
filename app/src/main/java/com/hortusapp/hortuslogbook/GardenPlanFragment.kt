@@ -1014,7 +1014,7 @@ class GardenPlanFragment : Fragment() {
      */
     private fun showAddPathDialog() {
         try {
-            android.util.Log.d("GardenPlanFragment", getString(R.string.log_path_dialog_opening))
+            android.util.Log.d("GardenPlanFragment", "Opening path dialog")
             
             val selectedPlanId = viewModel.selectedPlanId.value
             if (selectedPlanId == null) {
@@ -1029,7 +1029,7 @@ class GardenPlanFragment : Fragment() {
                 return
             }
             
-            android.util.Log.d("GardenPlanFragment", getString(R.string.log_plan_selected, selectedPlanId, plots.size))
+            android.util.Log.d("GardenPlanFragment", "Selected plan: $selectedPlanId with ${plots.size} plots")
             
             // Position par défaut au centre du plan
             val xPosition = 0f
@@ -1044,7 +1044,7 @@ class GardenPlanFragment : Fragment() {
                     xPosition = xPosition,
                     yPosition = yPosition,
                     onDismissListener = { 
-                        android.util.Log.d("GardenPlanFragment", getString(R.string.log_path_dialog_closed))
+                        android.util.Log.d("GardenPlanFragment", "Path dialog closed - forced refresh")
                         
                         // Un seul appel à refreshPlacements est suffisant
                         // car la méthode a été optimisée pour gérer correctement le rafraîchissement
