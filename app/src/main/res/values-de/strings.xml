@@ -475,6 +475,13 @@
     <string name="channel_name">Gartenaktivitäten</string>
     <string name="channel_description">Benachrichtigungen für anstehende Gartenaktivitäten</string>
     <string name="notification_content_format">%1$s: %2$s</string>
+    <string name="notification_action_done">Erledigt</string>
+    <string name="shortcut_new_activity_short">Aktivität</string>
+    <string name="shortcut_new_activity_long">Aktivität hinzufügen</string>
+    <string name="shortcut_new_seed_short">Samen</string>
+    <string name="shortcut_new_seed_long">Samen hinzufügen</string>
+    <string name="shortcut_new_note_short">Notiz</string>
+    <string name="shortcut_new_note_long">Notiz hinzufügen</string>
     <string name="pdf_annual_plants">Einjährige Pflanzen</string>
     <string name="pdf_vegetables">Gemüse</string>
     <string name="pdf_fruits">Obst</string>

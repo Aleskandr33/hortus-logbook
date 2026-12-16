@@ -77,6 +77,16 @@ class NotificationHelper(private val context: Context) {
             setPriority(NotificationCompat.PRIORITY_DEFAULT)
             setContentIntent(pendingIntent)
             setAutoCancel(true)
+            // Action « Fait » : marquer l'activité terminée sans ouvrir l'application
+            if (!activity.isCompleted) {
+                val donePendingIntent = PendingIntent.getBroadcast(
+                    context,
+                    activity.id.toInt(),
+                    ActivityDoneReceiver.intent(context, activity.id),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+                )
+                addAction(R.drawable.ic_notification_done, context.getString(R.string.notification_action_done), donePendingIntent)
+            }
         }
 
         try {

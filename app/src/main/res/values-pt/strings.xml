@@ -640,6 +640,13 @@
     <string name="channel_name">Atividades do jardim</string>
     <string name="channel_description">Notificações para atividades do jardim a fazer</string>
     <string name="notification_content_format">%1$s: %2$s</string>
+    <string name="notification_action_done">Feito</string>
+    <string name="shortcut_new_activity_short">Atividade</string>
+    <string name="shortcut_new_activity_long">Adicionar atividade</string>
+    <string name="shortcut_new_seed_short">Semente</string>
+    <string name="shortcut_new_seed_long">Adicionar semente</string>
+    <string name="shortcut_new_note_short">Nota</string>
+    <string name="shortcut_new_note_long">Adicionar nota</string>
     <string name="pdf_annual_plants">Plantas anuais</string>
     <string name="pdf_vegetables">Vegetais</string>
     <string name="pdf_fruits">Frutas</string>

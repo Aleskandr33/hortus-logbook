@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raccourcis de l'icône (appui long) : voir QuickAction et MainActivity -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_activity"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_activity"
+        android:shortcutShortLabel="@string/shortcut_new_activity_short"
+        android:shortcutLongLabel="@string/shortcut_new_activity_long">
+        <intent
+            android:action="com.hortusapp.hortuslogbook.action.NEW_ACTIVITY"
+            android:targetPackage="com.hortusapp.hortuslogbook.staging"
+            android:targetClass="com.hortusapp.hortuslogbook.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_seed"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_seed"
+        android:shortcutShortLabel="@string/shortcut_new_seed_short"
+        android:shortcutLongLabel="@string/shortcut_new_seed_long">
+        <intent
+            android:action="com.hortusapp.hortuslogbook.action.NEW_SEED"
+            android:targetPackage="com.hortusapp.hortuslogbook.staging"
+            android:targetClass="com.hortusapp.hortuslogbook.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_note"
+        android:shortcutShortLabel="@string/shortcut_new_note_short"
+        android:shortcutLongLabel="@string/shortcut_new_note_long">
+        <intent
+            android:action="com.hortusapp.hortuslogbook.action.NEW_NOTE"
+            android:targetPackage="com.hortusapp.hortuslogbook.staging"
+            android:targetClass="com.hortusapp.hortuslogbook.MainActivity" />
+    </shortcut>
+</shortcuts>

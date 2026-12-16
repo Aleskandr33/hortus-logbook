@@ -24,7 +24,8 @@ class GardenViewModel @Inject constructor(
     private val perennialRepository: PerennialRepository,
     private val calendarSyncService: CalendarSyncService,
     private val settingsManager: SettingsManager,
-    private val activityPlantAssociationRepository: ActivityPlantAssociationRepository
+    private val activityPlantAssociationRepository: ActivityPlantAssociationRepository,
+    private val activityCompletion: ActivityCompletion
 ) : ViewModel() {
     private val allActivities: Flow<List<GardenActivity>> = repository.getAllActivities()
 
@@ -375,22 +376,11 @@ class GardenViewModel @Inject constructor(
     }
 
     suspend fun markActivityAsCompleted(activityId: Long) {
-        val activity = repository.getActivityById(activityId) ?: return
-        markActivityAsCompleted(activity)
+        activityCompletion.complete(activityId)
     }
 
     suspend fun markActivityAsCompleted(activity: GardenActivity) {
-        val completedActivity = activity.copy(
-            isCompleted = true,
-            completedDate = System.currentTimeMillis()
-        )
-        // Supprimer l'événement calendrier (activité terminée)
-        activity.calendarEventId?.let { eventId ->
-            calendarSyncService.deleteEvent(eventId)
-            repository.updateActivity(completedActivity.copy(calendarEventId = null))
-            return
-        }
-        repository.updateActivity(completedActivity)
+        activityCompletion.complete(activity)
     }
 
     /**

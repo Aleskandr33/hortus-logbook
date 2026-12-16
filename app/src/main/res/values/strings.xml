@@ -643,6 +643,13 @@
     <string name="channel_name">Garden activities</string>
     <string name="channel_description">Notifications for garden activities to do</string>
     <string name="notification_content_format">%1$s: %2$s</string>
+    <string name="notification_action_done">Done</string>
+    <string name="shortcut_new_activity_short">Activity</string>
+    <string name="shortcut_new_activity_long">Add activity</string>
+    <string name="shortcut_new_seed_short">Seed</string>
+    <string name="shortcut_new_seed_long">Add seed</string>
+    <string name="shortcut_new_note_short">Note</string>
+    <string name="shortcut_new_note_long">Add note</string>
     <string name="pdf_annual_plants">Annual plants</string>
     <string name="pdf_vegetables">Vegetables</string>
     <string name="pdf_fruits">Fruits</string>

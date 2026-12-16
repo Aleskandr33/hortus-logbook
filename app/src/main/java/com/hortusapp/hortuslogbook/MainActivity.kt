@@ -70,9 +70,16 @@ class MainActivity : AppCompatActivity() {
             WindowInsetsCompat.CONSUMED
         }
         if (savedInstanceState == null) {
+            val quickAction = QuickAction.fromIntent(intent)
             supportFragmentManager.beginTransaction()
-                .replace(binding.fragmentContainer.id, HomeFragment())
+                .replace(
+                    binding.fragmentContainer.id,
+                    HomeFragment().apply {
+                        if (quickAction != null && quickAction != QuickAction.NEW_NOTE) arguments = quickAction.toArguments()
+                    }
+                )
                 .commit()
+            if (quickAction == QuickAction.NEW_NOTE) openQuickAction(quickAction)
         }
         setupMenu()
         setupSearch()
@@ -197,6 +204,21 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.edit_nav_title)
         )
         editMenuItem.setIcon(NavItemType.ICONS[NavItemType.EDIT_NAV] ?: R.drawable.edition)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        QuickAction.fromIntent(intent)?.let { openQuickAction(it) }
+    }
+
+    /** Raccourci de l'icône : ouvre l'écran concerné, qui affiche ensuite le formulaire. */
+    private fun openQuickAction(action: QuickAction) {
+        val fragment = when (action) {
+            QuickAction.NEW_NOTE -> NoteListFragment()
+            QuickAction.NEW_ACTIVITY, QuickAction.NEW_SEED -> HomeFragment()
+        }
+        navigateTo(fragment.apply { arguments = action.toArguments() })
     }
 
     private fun navigateTo(fragment: Fragment) {

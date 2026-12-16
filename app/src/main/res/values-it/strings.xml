@@ -484,6 +484,13 @@
     <string name="channel_name">Attività del giardino</string>
     <string name="channel_description">Notifiche per attività da fare nel giardino</string>
     <string name="notification_content_format">%1$s: %2$s</string>
+    <string name="notification_action_done">Fatto</string>
+    <string name="shortcut_new_activity_short">Attività</string>
+    <string name="shortcut_new_activity_long">Aggiungi attività</string>
+    <string name="shortcut_new_seed_short">Seme</string>
+    <string name="shortcut_new_seed_long">Aggiungi seme</string>
+    <string name="shortcut_new_note_short">Nota</string>
+    <string name="shortcut_new_note_long">Aggiungi nota</string>
     <string name="pdf_annual_plants">Piante annuali</string>
     <string name="pdf_vegetables">Verdure</string>
     <string name="pdf_fruits">Frutta</string>

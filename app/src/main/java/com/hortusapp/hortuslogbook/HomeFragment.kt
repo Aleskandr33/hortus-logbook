@@ -106,6 +106,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         observePanelState()
         observeMonthPeriods()
         observeActivitiesByDate()
+        handleQuickAction()
+    }
+
+    /** Formulaire demandé par un raccourci de l'icône. */
+    private fun handleQuickAction() {
+        when (QuickAction.consume(this)) {
+            QuickAction.NEW_ACTIVITY -> view?.post { if (isAdded) showActivitySelectionDialog() }
+            QuickAction.NEW_SEED -> view?.post { if (isAdded) showAddSeedDialog() }
+            else -> Unit
+        }
     }
 
     // --- Listeners du calendrier ---

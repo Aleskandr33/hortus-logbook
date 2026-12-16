@@ -38,6 +38,11 @@ class NoteListFragment : Fragment() {
         setupRecyclerView()
         observeNotes()
         setupAddButton()
+
+        // Raccourci de l'icône « Nouvelle note »
+        if (QuickAction.consume(this) == QuickAction.NEW_NOTE) {
+            view.post { if (isAdded) showAddDialog() }
+        }
     }
 
     private fun setupRecyclerView() {

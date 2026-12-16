@@ -71,8 +71,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Raccourcis de l'icône (appui long) -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Action « Fait » des notifications d'activité -->
+        <receiver
+            android:name=".ActivityDoneReceiver"
+            android:exported="false" />
 
     </application>
 
