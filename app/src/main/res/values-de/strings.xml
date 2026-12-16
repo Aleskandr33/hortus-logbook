@@ -445,6 +445,36 @@
     <string name="seed_renewal_badge_empty">Aufgebraucht</string>
     <string name="seed_renewal_badge_low">Wenig Vorrat</string>
     <string name="seed_renewal_badge_too_old">Zu alt</string>
+    <string name="germination_seeds_sown">Gesäte Samen</string>
+    <string name="germination_emergence_date">Auflaufdatum</string>
+    <string name="germination_emerged_count">Aufgelaufene Pflanzen</string>
+    <string name="germination_clear_date">Löschen</string>
+    <string name="germination_error_too_many">Mehr Pflanzen als gesäte Samen</string>
+    <string name="germination_error_before_sowing">Vor dem Aussaatdatum</string>
+    <string name="germination_record_emergence">Auflaufen notieren</string>
+    <string name="germination_card_rate">%1$d / %2$d aufgelaufen (%3$s)</string>
+    <string name="germination_stats_title">Keimung</string>
+    <string name="germination_stats_year_format">%1$d: %2$s</string>
+    <plurals name="germination_card_emerged">
+        <item quantity="one">%d Pflanze aufgelaufen</item>
+        <item quantity="other">%d Pflanzen aufgelaufen</item>
+    </plurals>
+    <plurals name="germination_card_sown">
+        <item quantity="one">%d Samen gesät</item>
+        <item quantity="other">%d Samen gesät</item>
+    </plurals>
+    <plurals name="germination_card_delay">
+        <item quantity="one">aufgelaufen nach %d Tag</item>
+        <item quantity="other">aufgelaufen nach %d Tagen</item>
+    </plurals>
+    <plurals name="germination_stats_average_delay">
+        <item quantity="one">im Schnitt nach %d Tag aufgelaufen</item>
+        <item quantity="other">im Schnitt nach %d Tagen aufgelaufen</item>
+    </plurals>
+    <plurals name="germination_stats_sowings">
+        <item quantity="one">%d Aussaat</item>
+        <item quantity="other">%d Aussaaten</item>
+    </plurals>
     <plurals name="seed_viability_lifetime">
         <item quantity="one">Etwa %d Jahr haltbar</item>
         <item quantity="other">Etwa %d Jahre haltbar</item>

@@ -647,6 +647,41 @@
     <string name="seed_renewal_badge_empty">Épuisé</string>
     <string name="seed_renewal_badge_low">Stock bas</string>
     <string name="seed_renewal_badge_too_old">Trop vieilles</string>
+    <string name="germination_seeds_sown">Graines semées</string>
+    <string name="germination_emergence_date">Date de levée</string>
+    <string name="germination_emerged_count">Plants levés</string>
+    <string name="germination_clear_date">Effacer</string>
+    <string name="germination_error_too_many">Plus de plants que de graines semées</string>
+    <string name="germination_error_before_sowing">Avant la date du semis</string>
+    <string name="germination_record_emergence">Noter la levée</string>
+    <string name="germination_card_rate">%1$d / %2$d levés (%3$s)</string>
+    <string name="germination_stats_title">Germination</string>
+    <string name="germination_stats_year_format">%1$d : %2$s</string>
+    <plurals name="germination_card_emerged">
+        <item quantity="one">%d plant levé</item>
+        <item quantity="many">%d plants levés</item>
+        <item quantity="other">%d plants levés</item>
+    </plurals>
+    <plurals name="germination_card_sown">
+        <item quantity="one">%d graine semée</item>
+        <item quantity="many">%d graines semées</item>
+        <item quantity="other">%d graines semées</item>
+    </plurals>
+    <plurals name="germination_card_delay">
+        <item quantity="one">levée en %d jour</item>
+        <item quantity="many">levée en %d jours</item>
+        <item quantity="other">levée en %d jours</item>
+    </plurals>
+    <plurals name="germination_stats_average_delay">
+        <item quantity="one">levée en %d jour en moyenne</item>
+        <item quantity="many">levée en %d jours en moyenne</item>
+        <item quantity="other">levée en %d jours en moyenne</item>
+    </plurals>
+    <plurals name="germination_stats_sowings">
+        <item quantity="one">%d semis</item>
+        <item quantity="many">%d semis</item>
+        <item quantity="other">%d semis</item>
+    </plurals>
     <plurals name="seed_viability_lifetime">
         <item quantity="one">Se conserve environ %d an</item>
         <item quantity="many">Se conserve environ %d ans</item>

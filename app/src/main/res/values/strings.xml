@@ -489,6 +489,36 @@
     <string name="seed_renewal_badge_empty">Used up</string>
     <string name="seed_renewal_badge_low">Low stock</string>
     <string name="seed_renewal_badge_too_old">Too old</string>
+    <string name="germination_seeds_sown">Seeds sown</string>
+    <string name="germination_emergence_date">Emergence date</string>
+    <string name="germination_emerged_count">Seedlings up</string>
+    <string name="germination_clear_date">Clear</string>
+    <string name="germination_error_too_many">More seedlings than seeds sown</string>
+    <string name="germination_error_before_sowing">Before the sowing date</string>
+    <string name="germination_record_emergence">Record emergence</string>
+    <string name="germination_card_rate">%1$d / %2$d up (%3$s)</string>
+    <string name="germination_stats_title">Germination</string>
+    <string name="germination_stats_year_format">%1$d: %2$s</string>
+    <plurals name="germination_card_emerged">
+        <item quantity="one">%d seedling up</item>
+        <item quantity="other">%d seedlings up</item>
+    </plurals>
+    <plurals name="germination_card_sown">
+        <item quantity="one">%d seed sown</item>
+        <item quantity="other">%d seeds sown</item>
+    </plurals>
+    <plurals name="germination_card_delay">
+        <item quantity="one">up in %d day</item>
+        <item quantity="other">up in %d days</item>
+    </plurals>
+    <plurals name="germination_stats_average_delay">
+        <item quantity="one">up in %d day on average</item>
+        <item quantity="other">up in %d days on average</item>
+    </plurals>
+    <plurals name="germination_stats_sowings">
+        <item quantity="one">%d sowing</item>
+        <item quantity="other">%d sowings</item>
+    </plurals>
     <plurals name="seed_viability_lifetime">
         <item quantity="one">Keeps about %d year</item>
         <item quantity="other">Keeps about %d years</item>

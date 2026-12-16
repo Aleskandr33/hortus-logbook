@@ -36,6 +36,8 @@ class GardenActivityAdapter(
         private val quantityText: TextView = itemView.findViewById(R.id.quantityText)
         private val editButton: ImageButton = itemView.findViewById(R.id.editButton)
         private val deleteButton: ImageButton = itemView.findViewById(R.id.deleteButton)
+        private val germinationText: TextView = itemView.findViewById(R.id.germinationText)
+        private val recordEmergenceButton: View = itemView.findViewById(R.id.recordEmergenceButton)
         private val colorStrip: View = itemView.findViewById(R.id.activityColorStrip)
         private val activityDot: View = itemView.findViewById(R.id.activityDot)
         private val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
@@ -91,6 +93,13 @@ class GardenActivityAdapter(
                     text = context.getString(R.string.quantity_format, quantity)
                 }
             }
+
+            // Germination (semis) : résultat, ou bouton pour noter la levée
+            val germination = GerminationText.summary(context, activity)
+            germinationText.isVisible = germination != null
+            germinationText.text = germination
+            recordEmergenceButton.isVisible = Germination.awaitsEmergence(activity)
+            recordEmergenceButton.setOnClickListener { onEdit(activity) }
 
             editButton.setOnClickListener { onEdit(activity) }
             deleteButton.setOnClickListener { onDelete(activity) }

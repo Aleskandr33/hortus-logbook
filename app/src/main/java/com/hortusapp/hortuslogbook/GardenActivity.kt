@@ -53,7 +53,17 @@ data class GardenActivity(
     val purchaseCategoryKey: String? = null,
 
     @ColumnInfo(name = "calendar_event_id")
-    val calendarEventId: Long? = null
+    val calendarEventId: Long? = null,
+
+    // Suivi de la germination (semis) : graines semées, date de levée, plants levés
+    @ColumnInfo(name = "seeds_sown", defaultValue = "NULL")
+    val seedsSown: Int? = null,
+
+    @ColumnInfo(name = "emergence_date", defaultValue = "NULL")
+    val emergenceDate: Long? = null,
+
+    @ColumnInfo(name = "emerged_count", defaultValue = "NULL")
+    val emergedCount: Int? = null
 ) {
     // Propriétés dérivées
     val type: ActivityType

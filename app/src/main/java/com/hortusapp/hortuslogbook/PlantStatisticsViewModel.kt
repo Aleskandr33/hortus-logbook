@@ -66,7 +66,7 @@ class PlantStatisticsViewModel @Inject constructor(
                 productCategory = args.productCategory,
                 activities = activities,
                 database = database
-            )
+            ).copy(germinationByYear = Germination.summaryByYear(activities))
 
             _statistics.value = stats
         }

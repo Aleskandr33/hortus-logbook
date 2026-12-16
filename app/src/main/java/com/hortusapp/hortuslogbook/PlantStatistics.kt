@@ -12,6 +12,9 @@ import java.util.concurrent.TimeUnit
  * Classe qui contient les statistiques calculées pour une plante (annuelle ou vivace)
  */
 data class PlantStatistics(
+    // Suivi de la germination des semis, par année (la plus récente d'abord)
+    val germinationByYear: List<Germination.YearSummary> = emptyList(),
+
     // Informations de base
     val plantId: Int,
     val plantName: String,

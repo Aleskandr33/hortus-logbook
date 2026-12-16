@@ -243,6 +243,11 @@ class PlantStatisticsFragment : Fragment() {
         }
         binding.maintenanceLevelCard.isVisible = stats.maintenanceLevel != MaintenanceLevel.UNKNOWN
 
+        // Germination des semis, par année
+        binding.germinationCard.isVisible = stats.germinationByYear.isNotEmpty()
+        binding.germinationTextView.text = stats.germinationByYear
+            .joinToString("\n") { GerminationText.yearLine(requireContext(), it) }
+
         // Prévisions
         if (stats.estimatedNextSowingDate != null) {
             binding.nextSowingDateTextView.text = dateFormat.format(Date(stats.estimatedNextSowingDate))

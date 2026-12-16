@@ -92,6 +92,17 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
+            <!-- Germination d'un semis : levée, taux et délai -->
+            <TextView
+                android:id="@+id/germinationText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginStart="18dp"
+                android:textColor="@color/activity_card_date"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -111,6 +122,17 @@
                     style="@style/ActionIconButton"
                     android:contentDescription="@string/delete_activity_description"
                     app:srcCompat="@drawable/poubelle" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/recordEmergenceButton"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="0dp"
+                    android:paddingVertical="0dp"
+                    android:text="@string/germination_record_emergence"
+                    android:visibility="gone" />
 
             </LinearLayout>
         </LinearLayout>

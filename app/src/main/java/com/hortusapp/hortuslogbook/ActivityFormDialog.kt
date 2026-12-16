@@ -15,6 +15,11 @@ import com.hortusapp.hortuslogbook.constants.MultiplicationMethod
 import com.hortusapp.hortuslogbook.constants.PurchaseCategory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import android.app.DatePickerDialog
+import android.content.DialogInterface
+import java.text.DateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 import com.hortusapp.hortuslogbook.di.DialogEntryPoint
 import dagger.hilt.android.EntryPointAccessors
@@ -34,6 +39,9 @@ class ActivityFormDialog(
     // Listes des plantes sélectionnées
     private val selectedSeeds = mutableListOf<Seed>()
     private val selectedPerennials = mutableListOf<Perennial>()
+
+    // Date de levée du semis (suivi de la germination)
+    private var emergenceDate: Long? = existingActivity?.emergenceDate
 
     // Catégorie de récolte choisie à la main : n'est plus remplacée par celle des plantes
     private var harvestCategoryChosenByUser = existingActivity?.categoryKey != null
@@ -67,6 +75,7 @@ class ActivityFormDialog(
         setupPurchaseCategoryDropdown()
         setupButtons()
         setupPlantSelectionButtons()
+        setupGerminationFields()
 
         // Initialiser la visibilité de la sélection de parcelle et multiplication
         binding.plotSelectionLayout.isVisible = false
@@ -92,6 +101,10 @@ class ActivityFormDialog(
             activity.plantsCount?.let { count ->
                 binding.plantsCountInput.setText(String.format(Locale.getDefault(), "%d", count))
             }
+
+            // Germination (semis)
+            activity.seedsSown?.let { binding.seedsSownInput.setText(String.format(Locale.getDefault(), "%d", it)) }
+            activity.emergedCount?.let { binding.emergedCountInput.setText(String.format(Locale.getDefault(), "%d", it)) }
 
             val activityType = ActivityType.fromStorageKey(activity.typeKey)
             binding.typeDropdown.setText(activityType.toLocalizedString(context), false)
@@ -239,6 +252,9 @@ class ActivityFormDialog(
         // Nombre de plantes (plantation)
         binding.plantsCountLayout.isVisible = isPlanting
 
+        // Suivi de la germination (semis)
+        binding.germinationLayout.isVisible = type == ActivityType.SOWING
+
         // Méthode de multiplication
         binding.multiplicationMethodLayout.isVisible = isMultiplication
 
@@ -254,6 +270,43 @@ class ActivityFormDialog(
         // Masquer la sélection de plantes pour un achat
         binding.selectSeedsButton.isVisible = !isPurchase
         binding.selectPerennialsButton.isVisible = !isPurchase
+    }
+
+    /** Date de levée : sélecteur de date, avec un bouton pour l'effacer. */
+    private fun setupGerminationFields() {
+        showEmergenceDate()
+        binding.emergenceDateInput.setOnClickListener {
+            val calendar = Calendar.getInstance().apply {
+                timeInMillis = emergenceDate ?: System.currentTimeMillis()
+            }
+            val picker = DatePickerDialog(
+                context,
+                { _, year, month, day ->
+                    emergenceDate = Calendar.getInstance().apply {
+                        clear()
+                        set(year, month, day, 12, 0)
+                    }.timeInMillis
+                    showEmergenceDate()
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+            if (emergenceDate != null) {
+                picker.setButton(DialogInterface.BUTTON_NEUTRAL, context.getString(R.string.germination_clear_date)) { _, _ ->
+                    emergenceDate = null
+                    showEmergenceDate()
+                }
+            }
+            picker.show()
+        }
+    }
+
+    private fun showEmergenceDate() {
+        binding.emergenceDateInput.setText(
+            emergenceDate?.let { DateFormat.getDateInstance(DateFormat.SHORT).format(Date(it)) } ?: ""
+        )
+        binding.emergenceDateInputLayout.error = null
     }
 
     private fun setupPlantSelectionButtons() {
@@ -667,9 +720,28 @@ class ActivityFormDialog(
                 // La sélection d'une parcelle est maintenant optionnelle pour PLANTING
             }
             
-            // Validation pour les activités de semis - aucune validation spécifique requise
+            // Semis : parcelle optionnelle ; levée cohérente avec le semis
             if (activityType == ActivityType.SOWING) {
-                // La sélection d'une parcelle est optionnelle pour SOWING
+                val sown = binding.seedsSownInput.text?.toString()?.toIntOrNull()
+                val emerged = binding.emergedCountInput.text?.toString()?.toIntOrNull()
+                if (sown != null && emerged != null && emerged > sown) {
+                    binding.emergedCountInputLayout.error = context.getString(R.string.germination_error_too_many)
+                    isValid = false
+                } else {
+                    binding.emergedCountInputLayout.error = null
+                }
+
+                val sowingDate = selectedDate ?: existingActivity?.date ?: System.currentTimeMillis()
+                val emergence = emergenceDate
+                if (emergence != null && Germination.delayDays(
+                        GardenActivity(typeKey = activityType.storageKey, date = sowingDate, description = "", emergenceDate = emergence)
+                    ) == null
+                ) {
+                    binding.emergenceDateInputLayout.error = context.getString(R.string.germination_error_before_sowing)
+                    isValid = false
+                } else {
+                    binding.emergenceDateInputLayout.error = null
+                }
             }
 
             // Validation pour les activités de multiplication
@@ -727,6 +799,8 @@ class ActivityFormDialog(
                 ""
             }
 
+            val isSowing = activityType == ActivityType.SOWING
+
             // Récupérer le nombre de plantes pour les plantations
             val plantsCount = if (activityType == ActivityType.PLANTING) {
                 binding.plantsCountInput.text?.toString()?.toIntOrNull()
@@ -771,7 +845,10 @@ class ActivityFormDialog(
                 gardenPlotId = if (activityType == ActivityType.PLANTING || activityType == ActivityType.SOWING) selectedPlot?.id?.toLong() else null,
                 multiplicationMethodKey = multiplicationMethodKey,
                 cost = cost,
-                purchaseCategoryKey = purchaseCategoryKey
+                purchaseCategoryKey = purchaseCategoryKey,
+                seedsSown = if (isSowing) binding.seedsSownInput.text?.toString()?.toIntOrNull() else null,
+                emergenceDate = if (isSowing) emergenceDate else null,
+                emergedCount = if (isSowing) binding.emergedCountInput.text?.toString()?.toIntOrNull() else null
             )
 
             val shouldNotify = existingActivity == null && activity.date > System.currentTimeMillis()
