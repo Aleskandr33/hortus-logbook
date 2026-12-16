@@ -62,12 +62,7 @@ class HarvestsAdapter : ListAdapter<HarvestSummary, HarvestsAdapter.ViewHolder>(
 
     companion object {
         fun getCategoryColor(category: HarvestCategory): Int {
-            return when (category) {
-                HarvestCategory.VEGETABLE -> R.color.harvest_vegetable_color
-                HarvestCategory.FRUIT -> R.color.harvest_fruit_color
-                HarvestCategory.HERB -> R.color.harvest_herb_color
-                HarvestCategory.OTHER -> R.color.harvest_other_color
-            }
+            return category.colorRes
         }
     }
 }

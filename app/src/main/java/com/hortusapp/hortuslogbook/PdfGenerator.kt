@@ -255,13 +255,11 @@ class PdfGenerator(private val context: Context) {
             BaseColor(150, 150, 150)
         )
 
-        // Couleurs par catégorie
-        val categoryColors = mapOf(
-            HarvestCategory.VEGETABLE to BaseColor(76, 175, 80),   // #4CAF50
-            HarvestCategory.FRUIT to BaseColor(255, 152, 0),       // #FF9800
-            HarvestCategory.HERB to BaseColor(156, 39, 176),       // #9C27B0
-            HarvestCategory.OTHER to BaseColor(96, 125, 139)       // #607D8B
-        )
+        // Couleurs par catégorie (les mêmes que dans l'application)
+        val categoryColors = HarvestCategory.entries.associateWith { category ->
+            val color = androidx.core.content.ContextCompat.getColor(context, category.colorRes)
+            BaseColor(android.graphics.Color.red(color), android.graphics.Color.green(color), android.graphics.Color.blue(color))
+        }
 
         Document().apply {
             PdfWriter.getInstance(this, FileOutputStream(filePath))
@@ -299,12 +297,7 @@ class PdfGenerator(private val context: Context) {
             add(summary)
 
             // Catégories ordonnées
-            val categories = listOf(
-                HarvestCategory.VEGETABLE to context.getString(string.pdf_vegetables),
-                HarvestCategory.FRUIT to context.getString(string.pdf_fruits),
-                HarvestCategory.HERB to context.getString(string.pdf_herbs),
-                HarvestCategory.OTHER to context.getString(string.pdf_others)
-            )
+            val categories = HarvestCategory.entries.map { it to context.getString(it.pluralLabelRes) }
 
             for ((category, categoryName) in categories) {
                 val categoryHarvests = harvests

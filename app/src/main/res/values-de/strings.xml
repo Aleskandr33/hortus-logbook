@@ -260,9 +260,6 @@
     <string name="planting_period">Pflanzperiode</string>
 
     <!-- Categories -->
-    <string name="vegetables">Gemüse</string>
-    <string name="fruits">Obst</string>
-    <string name="herbs">Kräuter</string>
     <string name="category">Kategorie</string>
     <string name="period_start">Periodenbeginn</string>
     <string name="period_end">Periodenende</string>
@@ -326,7 +323,6 @@
     <string name="end_date">Enddatum</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Zeitraum bearbeiten</string>
-    <string name="others">Andere</string>
 
 
     <!-- Plant Details -->
@@ -427,6 +423,14 @@
     <string name="category_green_manure">Gründünger</string>
     <string name="category_other">Andere</string>
     <string name="category_fruit">Obst</string>
+    <string name="category_medicinal">Heilpflanze</string>
+    <string name="category_mushroom">Pilz</string>
+    <string name="pdf_medicinals">Heilpflanzen</string>
+    <string name="pdf_mushrooms">Pilze</string>
+    <string name="harvest_category_label">Was ich ernte</string>
+    <string name="harvest_category_none">Keine</string>
+    <string name="harvest_category_apply_title">Erntekategorie</string>
+    <string name="harvest_category_apply_message">%1$s bei künftigen Ernten immer als „%2$s“ einordnen?</string>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Einjährige Pflanzen</string>

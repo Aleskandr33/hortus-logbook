@@ -19,6 +19,9 @@ class SeedRepository(private val seedDao: SeedDao) {
     suspend fun insertSeed(seed: Seed): Long =
         seedDao.insertSeed(seed)
 
+    suspend fun setHarvestCategory(seedIds: List<Int>, harvestCategoryKey: String?) =
+        seedDao.setHarvestCategory(seedIds, harvestCategoryKey)
+
     suspend fun updateSeed(seed: Seed, oldPhotoPath: String? = null) {
         try {
             PhotoUtils.cleanupOldPhoto(oldPhotoPath, seed.photoPath)

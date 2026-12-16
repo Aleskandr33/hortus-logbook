@@ -207,9 +207,6 @@
     <string name="about">À propos</string>
     <string name="version">Version %1$s</string>
     <string name="settings_button">Paramètres</string>
-    <string name="vegetables">Légumes</string>
-    <string name="fruits">Fruits</string>
-    <string name="herbs">Aromatiques</string>
     <string name="note_photo_description">Note</string>
     <string name="edit_activity_description">Edition de l\'activité</string>
     <string name="delete_activity_description">Suppression de l\'activité</string>
@@ -390,7 +387,6 @@
     <string name="pdf_harvests_title">Récoltes %d</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Modifier la période</string>
-    <string name="others">Autres</string>
     <string name="edit_nav_title">Éditer</string>
     <string name="customize_nav_title">Personnaliser le menu</string>
     <string name="customize_nav_instructions">Choisissez les raccourcis que vous souhaitez afficher dans la barre de navigation :</string>
@@ -622,6 +618,14 @@
     <string name="category_green_manure">Engrais vert</string>
     <string name="category_other">Autre</string>
     <string name="category_fruit">Fruit</string>
+    <string name="category_medicinal">Médicinale</string>
+    <string name="category_mushroom">Champignon</string>
+    <string name="pdf_medicinals">Médicinales</string>
+    <string name="pdf_mushrooms">Champignons</string>
+    <string name="harvest_category_label">Ce que je récolte</string>
+    <string name="harvest_category_none">Aucune</string>
+    <string name="harvest_category_apply_title">Catégorie de récolte</string>
+    <string name="harvest_category_apply_message">Toujours classer %1$s en « %2$s » pour les prochaines récoltes ?</string>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Plantes annuelles</string>

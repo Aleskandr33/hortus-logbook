@@ -690,6 +690,46 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_24_25 = object : Migration(24, 25) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Catégorie de récolte portée par la plante (phase 10.11)
+            db.execSQL("ALTER TABLE seeds ADD COLUMN harvest_category_key TEXT DEFAULT NULL")
+            db.execSQL("ALTER TABLE perennials ADD COLUMN harvest_category_key TEXT DEFAULT NULL")
+
+            // 1. D'après l'historique : catégorie la plus fréquente des récoltes associées à la plante
+            db.execSQL("""
+                UPDATE seeds SET harvest_category_key = (
+                    SELECT a.category FROM activities a
+                    JOIN activity_seed_associations s ON s.activity_id = a.id
+                    WHERE s.seed_id = seeds.id AND a.type = 'HARVEST' AND a.category IS NOT NULL
+                    GROUP BY a.category ORDER BY COUNT(*) DESC, MAX(a.date) DESC LIMIT 1
+                )
+            """.trimIndent())
+            db.execSQL("""
+                UPDATE perennials SET harvest_category_key = (
+                    SELECT a.category FROM activities a
+                    JOIN activity_perennial_associations p ON p.activity_id = a.id
+                    WHERE p.perennial_id = perennials.id AND a.type = 'HARVEST' AND a.category IS NOT NULL
+                    GROUP BY a.category ORDER BY COUNT(*) DESC, MAX(a.date) DESC LIMIT 1
+                )
+            """.trimIndent())
+
+            // 2. Sinon, d'après la catégorie (annuelles) ou le type (vivaces)
+            db.execSQL("""
+                UPDATE seeds SET harvest_category_key = CASE category_key
+                    WHEN 'VEGETABLE' THEN 'VEGETABLE'
+                    WHEN 'HERB' THEN 'HERB'
+                    WHEN 'FLOWER' THEN 'FLOWER'
+                    ELSE NULL END
+                WHERE harvest_category_key IS NULL
+            """.trimIndent())
+            db.execSQL("""
+                UPDATE perennials SET harvest_category_key = 'MUSHROOM'
+                WHERE harvest_category_key IS NULL AND type_key = 'MUSHROOM'
+            """.trimIndent())
+        }
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -713,6 +753,7 @@ object DatabaseMigrations {
         MIGRATION_20_21,
         MIGRATION_21_22,
         MIGRATION_22_23,
-        MIGRATION_23_24
+        MIGRATION_23_24,
+        MIGRATION_24_25
     )
 }

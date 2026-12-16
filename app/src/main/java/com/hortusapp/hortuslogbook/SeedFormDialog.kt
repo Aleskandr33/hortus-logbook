@@ -19,6 +19,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.hortusapp.hortuslogbook.databinding.DialogAddSeedBinding
 import com.hortusapp.hortuslogbook.constants.PeriodType
+import com.hortusapp.hortuslogbook.constants.HarvestCategory
 import com.hortusapp.hortuslogbook.constants.ProductCategory
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
@@ -47,6 +48,7 @@ class SeedFormDialog(
 ) : PhotoPermissionHandler.DialogInterface {
     private lateinit var dialog: BottomSheetDialog
     private lateinit var binding: DialogAddSeedBinding
+    private lateinit var harvestCategoryField: HarvestCategoryField
     private var currentPhotoPath: String? = null
     private var originalPhotoPath: String? = null
     private lateinit var photoManager: PhotoManager
@@ -90,9 +92,18 @@ class SeedFormDialog(
         val adapter = ArrayAdapter(context, R.layout.list_item, categories)
         binding.categoryDropdown.setAdapter(adapter)
 
+        // « Ce que je récolte » : proposé selon la catégorie choisie
+        harvestCategoryField = HarvestCategoryField(context, binding.harvestCategoryDropdown)
+        binding.categoryDropdown.setOnItemClickListener { _, _, position, _ ->
+            harvestCategoryField.suggest(
+                HarvestCategory.suggestedForSeedCategory(ProductCategory.entries[position].storageKey)
+            )
+        }
+
         existingSeed?.let { seed ->
             val category = ProductCategory.fromStorageKey(seed.categoryKey)
             binding.categoryDropdown.setText(category.toLocalizedString(context), false)
+            harvestCategoryField.setInitialValue(seed.harvestCategoryKey)
         }
     }
 
@@ -339,7 +350,8 @@ class SeedFormDialog(
             syncToCalendar = true,
             photoPath = currentPhotoPath,
             notes = binding.notesInput.text.toString().takeIf { it.isNotEmpty() },
-            pricePerKg = pricePerKg
+            pricePerKg = pricePerKg,
+            harvestCategoryKey = harvestCategoryField.storageKey
         )
 
         onSeedCreated(Pair(seed, originalPhotoPath))

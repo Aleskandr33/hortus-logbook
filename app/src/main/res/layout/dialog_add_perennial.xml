@@ -37,6 +37,22 @@
                 android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Ce que je récolte (pré-remplit la catégorie des récoltes) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/harvestCategoryInputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:hint="@string/harvest_category_label">
+
+            <AutoCompleteTextView
+                android:id="@+id/harvestCategoryDropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Nom -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/nameInputLayout"

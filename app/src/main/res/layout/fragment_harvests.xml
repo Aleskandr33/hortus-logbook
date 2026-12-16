@@ -206,33 +206,7 @@
                     android:checked="true"
                     android:text="@string/harvest_filter_all" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipVegetables"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/vegetables" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipFruits"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/fruits" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHerbs"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/herbs" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipOthers"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/others" />
+                <!-- Puces des catégories ajoutées par le code (HarvestCategory) -->
 
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>

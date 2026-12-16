@@ -178,9 +178,6 @@
     <string name="planting_period">Período de plantio</string>
 
     <!-- Categories -->
-    <string name="vegetables">Vegetais</string>
-    <string name="fruits">Frutas</string>
-    <string name="herbs">Ervas</string>
     <string name="category">Categoria</string>
     <string name="period_start">Início do período</string>
     <string name="period_end">Fim do período</string>
@@ -320,7 +317,6 @@
     <string name="end_date">Data de fim</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Editar período</string>
-    <string name="others">Outros</string>
 
     <!-- Plant Details -->
     <string name="name">Nome</string>
@@ -467,6 +463,14 @@
     <string name="category_green_manure">Adubo verde</string>
     <string name="category_other">Outro</string>
     <string name="category_fruit">Fruta</string>
+    <string name="category_medicinal">Medicinal</string>
+    <string name="category_mushroom">Cogumelo</string>
+    <string name="pdf_medicinals">Medicinais</string>
+    <string name="pdf_mushrooms">Cogumelos</string>
+    <string name="harvest_category_label">O que colho</string>
+    <string name="harvest_category_none">Nenhuma</string>
+    <string name="harvest_category_apply_title">Categoria de colheita</string>
+    <string name="harvest_category_apply_message">Classificar sempre %1$s como «%2$s» nas próximas colheitas?</string>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Plantas anuais</string>

@@ -35,6 +35,9 @@ class ActivityFormDialog(
     private val selectedSeeds = mutableListOf<Seed>()
     private val selectedPerennials = mutableListOf<Perennial>()
 
+    // Catégorie de récolte choisie à la main : n'est plus remplacée par celle des plantes
+    private var harvestCategoryChosenByUser = existingActivity?.categoryKey != null
+
     // Accès aux dépendances via Hilt EntryPoint
     private val entryPoint by lazy {
         EntryPointAccessors.fromApplication(context.applicationContext, DialogEntryPoint::class.java)
@@ -160,6 +163,50 @@ class ActivityFormDialog(
 
         val adapter = ArrayAdapter(context, R.layout.list_item, categories)
         binding.categoryDropdown.setAdapter(adapter)
+        binding.categoryDropdown.setOnItemClickListener { _, _, _, _ ->
+            harvestCategoryChosenByUser = true
+            binding.categoryInputLayout.error = null
+        }
+    }
+
+    /** Catégorie de récolte des plantes sélectionnées (la première renseignée). */
+    private fun plantsHarvestCategory(): HarvestCategory? =
+        (selectedSeeds.map { it.harvestCategoryKey } + selectedPerennials.map { it.harvestCategoryKey })
+            .firstNotNullOfOrNull { HarvestCategory.fromStorageKeyOrNull(it) }
+
+    /** Remplit la catégorie de la récolte d'après les plantes, sauf choix manuel. */
+    private fun autoFillHarvestCategory() {
+        if (harvestCategoryChosenByUser || !binding.categoryLayout.isVisible) return
+        plantsHarvestCategory()?.let { category ->
+            binding.categoryDropdown.setText(category.toLocalizedString(context), false)
+            binding.categoryInputLayout.error = null
+        }
+    }
+
+    /**
+     * Après une récolte : propose d'enregistrer sa catégorie sur les plantes associées
+     * qui n'en ont pas encore, pour pré-remplir les récoltes suivantes.
+     */
+    private fun proposeHarvestCategoryForPlants(activity: GardenActivity) {
+        val category = HarvestCategory.fromStorageKeyOrNull(activity.categoryKey) ?: return
+        val seeds = selectedSeeds.filter { it.harvestCategoryKey == null }
+        val perennials = selectedPerennials.filter { it.harvestCategoryKey == null }
+        if (seeds.isEmpty() && perennials.isEmpty()) return
+
+        val names = (seeds.map { it.name } + perennials.map { it.name }).distinct().joinToString(", ")
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.harvest_category_apply_title)
+            .setMessage(context.getString(R.string.harvest_category_apply_message, names, category.toLocalizedString(context)))
+            .setPositiveButton(R.string.yes) { _, _ ->
+                lifecycleOwner.lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        if (seeds.isNotEmpty()) seedRepository.setHarvestCategory(seeds.map { it.id }, category.storageKey)
+                        if (perennials.isNotEmpty()) perennialRepository.setHarvestCategory(perennials.map { it.id }, category.storageKey)
+                    }
+                }
+            }
+            .setNegativeButton(R.string.no, null)
+            .show()
     }
 
     private fun setupMultiplicationMethodDropdown() {
@@ -186,6 +233,7 @@ class ActivityFormDialog(
 
         // Champs récolte
         binding.categoryLayout.isVisible = isHarvest
+        if (isHarvest) autoFillHarvestCategory()
         binding.quantityLayout.isVisible = isHarvest
 
         // Nombre de plantes (plantation)
@@ -224,6 +272,8 @@ class ActivityFormDialog(
     }
 
     private fun updateSelectedPlantsVisibility() {
+        autoFillHarvestCategory()
+
         // Mettre à jour l'affichage des plantes sélectionnées
         binding.selectedSeedsTextView.apply {
             isVisible = selectedSeeds.isNotEmpty()
@@ -452,8 +502,11 @@ class ActivityFormDialog(
 
         binding.saveButton.setOnClickListener {
             if (validateForm()) {
-                createActivity()
+                val activity = createActivity()
                 dialog.dismiss()
+                if (activity?.typeKey == ActivityType.HARVEST.storageKey) {
+                    proposeHarvestCategoryForPlants(activity)
+                }
             }
         }
         
@@ -636,7 +689,7 @@ class ActivityFormDialog(
         return isValid
     }
 
-    private fun createActivity() {
+    private fun createActivity(): GardenActivity? {
         try {
             val activityType = ActivityType.fromLocalizedString(
                 binding.typeDropdown.text.toString(),
@@ -728,9 +781,10 @@ class ActivityFormDialog(
             if (existingActivity != null) {
                 saveAssociatedPlants(existingActivity.id)
             }
-
+            return activity
         } catch (e: IllegalArgumentException) {
             binding.typeInputLayout.error = e.message
+            return null
         }
     }
 

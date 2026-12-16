@@ -38,6 +38,9 @@ interface PerennialDao {
     @Update
     suspend fun updatePerennial(perennial: Perennial)
 
+    @Query("UPDATE perennials SET harvest_category_key = :harvestCategoryKey WHERE id IN (:perennialIds)")
+    suspend fun setHarvestCategory(perennialIds: List<Int>, harvestCategoryKey: String?)
+
     @Delete
     suspend fun deletePerennial(perennial: Perennial)
 

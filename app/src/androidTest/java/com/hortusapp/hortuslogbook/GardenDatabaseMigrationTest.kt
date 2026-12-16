@@ -247,6 +247,54 @@ class GardenDatabaseMigrationTest {
     }
 
     /**
+     * 24 -> 25 : catégorie de récolte portée par la plante.
+     * Priorité à l'historique des récoltes, sinon déduction depuis la catégorie ou le type.
+     */
+    @Test
+    fun migrate24To25_fillsHarvestCategoryFromHistoryThenFromCategory() {
+        helper.createDatabase(testDbName, 24).apply {
+            // Annuelles
+            execSQL("INSERT INTO seeds (id, name, category_key) VALUES (1, 'Melon', 'VEGETABLE')")
+            execSQL("INSERT INTO seeds (id, name, category_key) VALUES (2, 'Basilic', 'HERB')")
+            execSQL("INSERT INTO seeds (id, name, category_key) VALUES (3, 'Phacélie', 'GREEN_MANURE')")
+            // Vivaces
+            execSQL("INSERT INTO perennials (id, name, type_key) VALUES (1, 'Pommier', 'TREE')")
+            execSQL("INSERT INTO perennials (id, name, type_key) VALUES (2, 'Pleurote', 'MUSHROOM')")
+            execSQL("INSERT INTO perennials (id, name, type_key) VALUES (3, 'Lavande', 'BUSH')")
+            // Récoltes : melon 2 x FRUIT et 1 x VEGETABLE, pommier 1 x FRUIT
+            execSQL("INSERT INTO activities (id, type, date, description, category, is_completed) VALUES (1, 'HARVEST', 1, 'Melon', 'FRUIT', 1)")
+            execSQL("INSERT INTO activities (id, type, date, description, category, is_completed) VALUES (2, 'HARVEST', 2, 'Melon', 'FRUIT', 1)")
+            execSQL("INSERT INTO activities (id, type, date, description, category, is_completed) VALUES (3, 'HARVEST', 3, 'Melon', 'VEGETABLE', 1)")
+            execSQL("INSERT INTO activities (id, type, date, description, category, is_completed) VALUES (4, 'HARVEST', 4, 'Pommes', 'FRUIT', 1)")
+            // Une activité qui n'est pas une récolte est ignorée
+            execSQL("INSERT INTO activities (id, type, date, description, category, is_completed) VALUES (5, 'SOWING', 5, 'Basilic', 'OTHER', 1)")
+            execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (1, 1)")
+            execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (2, 1)")
+            execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (3, 1)")
+            execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (5, 2)")
+            execSQL("INSERT INTO activity_perennial_associations (activity_id, perennial_id) VALUES (4, 1)")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(testDbName, 25, true, *migrations)
+
+        fun harvestCategory(table: String, id: Int): String? =
+            db.query("SELECT harvest_category_key FROM $table WHERE id = $id").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                if (cursor.isNull(0)) null else cursor.getString(0)
+            }
+
+        assertEquals("Melon : catégorie la plus fréquente de ses récoltes", "FRUIT", harvestCategory("seeds", 1))
+        assertEquals("Basilic : déduit de la catégorie", "HERB", harvestCategory("seeds", 2))
+        assertNull("Engrais vert : pas de récolte", harvestCategory("seeds", 3))
+        assertEquals("Pommier : d'après ses récoltes", "FRUIT", harvestCategory("perennials", 1))
+        assertEquals("Champignon : déduit du type", "MUSHROOM", harvestCategory("perennials", 2))
+        assertNull("Buisson sans récolte : à choisir par l'utilisateur", harvestCategory("perennials", 3))
+
+        db.close()
+    }
+
+    /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat
      * correspond exactement au schéma actuel de l'application.

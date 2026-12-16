@@ -74,14 +74,20 @@ class HarvestsFragment : Fragment(R.layout.fragment_harvests) {
     }
 
     private fun setupCategoryFilter() {
-        binding.categoryChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
-            selectedCategory = when {
-                checkedIds.contains(R.id.chipVegetables) -> HarvestCategory.VEGETABLE
-                checkedIds.contains(R.id.chipFruits) -> HarvestCategory.FRUIT
-                checkedIds.contains(R.id.chipHerbs) -> HarvestCategory.HERB
-                checkedIds.contains(R.id.chipOthers) -> HarvestCategory.OTHER
-                else -> null // "Tous"
-            }
+        // Une puce par catégorie de récolte, après « Tous »
+        HarvestCategory.entries.forEach { category ->
+            val chip = layoutInflater.inflate(
+                R.layout.item_harvest_filter_chip, binding.categoryChipGroup, false
+            ) as com.google.android.material.chip.Chip
+            chip.id = android.view.View.generateViewId()
+            chip.text = getString(category.pluralLabelRes)
+            chip.tag = category
+            binding.categoryChipGroup.addView(chip)
+        }
+
+        binding.categoryChipGroup.setOnCheckedStateChangeListener { group, checkedIds ->
+            selectedCategory = checkedIds.firstOrNull()
+                ?.let { group.findViewById<android.view.View>(it)?.tag as? HarvestCategory } // null = « Tous »
             updateFilteredList()
         }
     }
@@ -148,18 +154,11 @@ class HarvestsFragment : Fragment(R.layout.fragment_harvests) {
         val colors = mutableListOf<Int>()
         val ctx = requireContext()
 
-        val categoryData = listOf(
-            HarvestCategory.VEGETABLE to R.color.harvest_vegetable_color,
-            HarvestCategory.FRUIT to R.color.harvest_fruit_color,
-            HarvestCategory.HERB to R.color.harvest_herb_color,
-            HarvestCategory.OTHER to R.color.harvest_other_color
-        )
-
-        for ((category, colorRes) in categoryData) {
+        for (category in HarvestCategory.entries) {
             val total = harvests[category]?.sumOf { it.total.toDouble() }?.toFloat() ?: 0f
             if (total > 0f) {
                 entries.add(PieEntry(total, category.toLocalizedString(ctx)))
-                colors.add(ContextCompat.getColor(ctx, colorRes))
+                colors.add(ContextCompat.getColor(ctx, category.colorRes))
             }
         }
 

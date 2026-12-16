@@ -37,6 +37,9 @@ interface SeedDao {
     @Update
     suspend fun updateSeed(seed: Seed)
 
+    @Query("UPDATE seeds SET harvest_category_key = :harvestCategoryKey WHERE id IN (:seedIds)")
+    suspend fun setHarvestCategory(seedIds: List<Int>, harvestCategoryKey: String?)
+
     @Delete
     suspend fun deleteSeed(seed: Seed)
 

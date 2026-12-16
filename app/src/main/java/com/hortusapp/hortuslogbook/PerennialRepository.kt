@@ -11,6 +11,9 @@ class PerennialRepository(private val perennialDao: PerennialDao) {
     suspend fun insertPerennial(perennial: Perennial): Long =
         perennialDao.insertPerennial(perennial)
 
+    suspend fun setHarvestCategory(perennialIds: List<Int>, harvestCategoryKey: String?) =
+        perennialDao.setHarvestCategory(perennialIds, harvestCategoryKey)
+
     suspend fun updatePerennial(perennial: Perennial, oldPhotoPath: String? = null) {
         try {
             PhotoUtils.cleanupOldPhoto(oldPhotoPath, perennial.photoPath)

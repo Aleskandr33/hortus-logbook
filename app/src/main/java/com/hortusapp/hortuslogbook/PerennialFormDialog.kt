@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.hortusapp.hortuslogbook.databinding.DialogAddPerennialBinding
+import com.hortusapp.hortuslogbook.constants.HarvestCategory
 import com.hortusapp.hortuslogbook.constants.MultiplicationMethod
 import com.hortusapp.hortuslogbook.constants.PeriodType
 import com.hortusapp.hortuslogbook.constants.PlantType
@@ -46,6 +47,7 @@ class PerennialFormDialog(
 ) : PhotoPermissionHandler.DialogInterface {
     private lateinit var dialog: BottomSheetDialog
     private lateinit var binding: DialogAddPerennialBinding
+    private lateinit var harvestCategoryField: HarvestCategoryField
     private var currentPhotoPath: String? = null
     private var originalPhotoPath: String? = null
     private lateinit var photoManager: PhotoManager
@@ -90,9 +92,18 @@ class PerennialFormDialog(
         val adapter = ArrayAdapter(context, R.layout.list_item, types)
         binding.typeDropdown.setAdapter(adapter)
 
+        // « Ce que je récolte » : proposé selon le type choisi
+        harvestCategoryField = HarvestCategoryField(context, binding.harvestCategoryDropdown)
+        binding.typeDropdown.setOnItemClickListener { _, _, position, _ ->
+            harvestCategoryField.suggest(
+                HarvestCategory.suggestedForPlantType(PlantType.entries[position].storageKey)
+            )
+        }
+
         existingPerennial?.let { perennial ->
             val plantType = PlantType.fromStorageKey(perennial.typeKey)
             binding.typeDropdown.setText(plantType.toLocalizedString(context), false)
+            harvestCategoryField.setInitialValue(perennial.harvestCategoryKey)
         }
     }
 
@@ -397,7 +408,8 @@ class PerennialFormDialog(
             syncToCalendar = true,
             photoPath = currentPhotoPath,
             notes = binding.notesInput.text.toString().takeIf { it.isNotEmpty() },
-            pricePerKg = pricePerKg
+            pricePerKg = pricePerKg,
+            harvestCategoryKey = harvestCategoryField.storageKey
         )
 
         onPerennialCreated(Pair(perennial, originalPhotoPath))

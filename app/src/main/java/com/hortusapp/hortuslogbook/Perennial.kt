@@ -37,7 +37,11 @@ data class Perennial(
     val notes: String? = null,
 
     @ColumnInfo(name = "price_per_kg", defaultValue = "NULL")
-    val pricePerKg: Float? = null
+    val pricePerKg: Float? = null,
+
+    // Ce que l'on récolte sur cette plante (HarvestCategory), pour pré-remplir les récoltes
+    @ColumnInfo(name = "harvest_category_key", defaultValue = "NULL")
+    val harvestCategoryKey: String? = null
 ) {
     // Propriété dérivée
     val type: PlantType

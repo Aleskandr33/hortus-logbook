@@ -269,9 +269,6 @@
     <string name="planting_period">Periodo di piantagione</string>
 
     <!-- Categories -->
-    <string name="vegetables">Verdure</string>
-    <string name="fruits">Frutta</string>
-    <string name="herbs">Erbe</string>
     <string name="category">Categoria</string>
     <string name="period_start">Inizio periodo</string>
     <string name="period_end">Fine periodo</string>
@@ -335,7 +332,6 @@
     <string name="end_date">Data di fine</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Modifica periodo</string>
-    <string name="others">Altri</string>
 
 
     <!-- Plant Details -->
@@ -436,6 +432,14 @@
     <string name="category_green_manure">Sovescio</string>
     <string name="category_other">Altro</string>
     <string name="category_fruit">Frutta</string>
+    <string name="category_medicinal">Medicinale</string>
+    <string name="category_mushroom">Fungo</string>
+    <string name="pdf_medicinals">Medicinali</string>
+    <string name="pdf_mushrooms">Funghi</string>
+    <string name="harvest_category_label">Cosa raccolgo</string>
+    <string name="harvest_category_none">Nessuna</string>
+    <string name="harvest_category_apply_title">Categoria di raccolta</string>
+    <string name="harvest_category_apply_message">Classificare sempre %1$s come «%2$s» per i prossimi raccolti?</string>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Piante annuali</string>

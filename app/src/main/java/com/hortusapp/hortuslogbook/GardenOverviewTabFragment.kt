@@ -351,13 +351,10 @@ class GardenOverviewTabFragment : Fragment() {
     }
     
     private fun getColorForCategory(categoryKey: String): Int {
-        return when (categoryKey) {
-            "VEGETABLE" -> 0xFF4CAF50.toInt() // Vert pour légumes
-            "FRUIT" -> 0xFFFF9800.toInt()    // Orange pour fruits
-            "HERB" -> 0xFF8BC34A.toInt()      // Vert clair pour aromatiques
-            "OTHER" -> 0xFF9C27B0.toInt()     // Violet pour autres
-            else -> 0xFF757575.toInt()        // Gris par défaut
-        }
+        // Mêmes couleurs que la page Récoltes et l'export PDF
+        return com.hortusapp.hortuslogbook.constants.HarvestCategory.fromStorageKeyOrNull(categoryKey)
+            ?.let { androidx.core.content.ContextCompat.getColor(requireContext(), it.colorRes) }
+            ?: 0xFF757575.toInt() // Gris par défaut
     }
 
     private fun updatePlantTypeDistribution(distribution: Map<String, Int>) {

@@ -179,9 +179,6 @@
     <string name="planting_period">Planting period</string>
 
     <!-- Categories -->
-    <string name="vegetables">Vegetables</string>
-    <string name="fruits">Fruits</string>
-    <string name="herbs">Herbs</string>
     <string name="category">Category</string>
     <string name="period_start">Period start</string>
     <string name="period_end">Period end</string>
@@ -322,7 +319,6 @@
     <string name="end_date">End date</string>
     <string name="period_date_range_format">%1$s - %2$s</string>
     <string name="edit_period">Edit period</string>
-    <string name="others">Others</string>
 
 
     <!-- Plant Details -->
@@ -471,6 +467,14 @@
     <string name="category_green_manure">Green manure</string>
     <string name="category_other">Other</string>
     <string name="category_fruit">Fruit</string>
+    <string name="category_medicinal">Medicinal</string>
+    <string name="category_mushroom">Mushroom</string>
+    <string name="pdf_medicinals">Medicinal plants</string>
+    <string name="pdf_mushrooms">Mushrooms</string>
+    <string name="harvest_category_label">What I harvest</string>
+    <string name="harvest_category_none">None</string>
+    <string name="harvest_category_apply_title">Harvest category</string>
+    <string name="harvest_category_apply_message">Always classify %1$s as “%2$s” for future harvests?</string>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Annual Plants</string>
