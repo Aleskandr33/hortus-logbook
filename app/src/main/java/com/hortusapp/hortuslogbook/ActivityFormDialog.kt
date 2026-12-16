@@ -21,6 +21,7 @@ import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import androidx.core.widget.doAfterTextChanged
 import com.hortusapp.hortuslogbook.di.DialogEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
@@ -57,6 +58,7 @@ class ActivityFormDialog(
     private val activityPlantRepository by lazy { entryPoint.activityPlantAssociationRepository() }
     private val gardenPlanRepository by lazy { entryPoint.gardenPlanRepository() }
     private val settingsManager by lazy { entryPoint.settingsManager() }
+    private val activityDao by lazy { entryPoint.gardenDatabase().gardenActivityDao() }
     
     // Pour la sélection de parcelle
     private val availablePlots = mutableListOf<GardenPlot>()
@@ -76,6 +78,7 @@ class ActivityFormDialog(
         setupButtons()
         setupPlantSelectionButtons()
         setupGerminationFields()
+        setupRepeatFields()
 
         // Initialiser la visibilité de la sélection de parcelle et multiplication
         binding.plotSelectionLayout.isVisible = false
@@ -255,6 +258,9 @@ class ActivityFormDialog(
         // Suivi de la germination (semis)
         binding.germinationLayout.isVisible = type == ActivityType.SOWING
 
+        // Semis échelonnés : seulement à la création d'un semis
+        binding.repeatLayout.isVisible = type == ActivityType.SOWING && existingActivity == null
+
         // Méthode de multiplication
         binding.multiplicationMethodLayout.isVisible = isMultiplication
 
@@ -307,6 +313,44 @@ class ActivityFormDialog(
             emergenceDate?.let { DateFormat.getDateInstance(DateFormat.SHORT).format(Date(it)) } ?: ""
         )
         binding.emergenceDateInputLayout.error = null
+    }
+
+    /** Semis échelonnés : case « Répéter », intervalle en semaines et nombre de semis. */
+    private fun setupRepeatFields() {
+        binding.repeatCheckBox.setOnCheckedChangeListener { _, checked ->
+            binding.repeatFieldsLayout.isVisible = checked
+            updateRepeatSummary()
+        }
+        binding.repeatIntervalInput.doAfterTextChanged { updateRepeatSummary() }
+        binding.repeatCountInput.doAfterTextChanged { updateRepeatSummary() }
+    }
+
+    private fun isRepeatRequested(): Boolean =
+        binding.repeatLayout.isVisible && binding.repeatCheckBox.isChecked
+
+    private fun repeatInterval(): Int? = binding.repeatIntervalInput.text?.toString()?.toIntOrNull()
+        ?.takeIf { it in ActivitySeries.INTERVAL_WEEKS_RANGE }
+
+    private fun repeatCount(): Int? = binding.repeatCountInput.text?.toString()?.toIntOrNull()
+        ?.takeIf { it in ActivitySeries.COUNT_RANGE }
+
+    /** « 4 semis, le dernier le 26/04/2027 » sous les champs de répétition. */
+    private fun updateRepeatSummary() {
+        val interval = repeatInterval()
+        val count = repeatCount()
+        binding.repeatIntervalInputLayout.error = null
+        binding.repeatCountInputLayout.error = null
+        if (!binding.repeatCheckBox.isChecked || interval == null || count == null) {
+            binding.repeatSummaryText.isVisible = false
+            return
+        }
+        val first = GardenActivity(typeKey = ActivityType.SOWING.storageKey, date = selectedDate ?: System.currentTimeMillis(), description = "")
+        val last = ActivitySeries.occurrences(first, interval, count, seriesId = "").last()
+        binding.repeatSummaryText.text = context.resources.getQuantityString(
+            R.plurals.series_summary, count, count,
+            DateFormat.getDateInstance(DateFormat.SHORT).format(Date(last.date))
+        )
+        binding.repeatSummaryText.isVisible = true
     }
 
     private fun setupPlantSelectionButtons() {
@@ -744,6 +788,22 @@ class ActivityFormDialog(
                 }
             }
 
+            // Semis échelonnés : intervalle et nombre de semis dans les bornes
+            if (activityType == ActivityType.SOWING && isRepeatRequested()) {
+                if (repeatInterval() == null) {
+                    binding.repeatIntervalInputLayout.error = context.getString(
+                        R.string.series_error_range, ActivitySeries.INTERVAL_WEEKS_RANGE.first, ActivitySeries.INTERVAL_WEEKS_RANGE.last
+                    )
+                    isValid = false
+                }
+                if (repeatCount() == null) {
+                    binding.repeatCountInputLayout.error = context.getString(
+                        R.string.series_error_range, ActivitySeries.COUNT_RANGE.first, ActivitySeries.COUNT_RANGE.last
+                    )
+                    isValid = false
+                }
+            }
+
             // Validation pour les activités de multiplication
             if (activityType == ActivityType.MULTIPLICATION) {
                 if (binding.multiplicationMethodDropdown.text.isNullOrEmpty()) {
@@ -832,10 +892,16 @@ class ActivityFormDialog(
                 } else null
             } else null
 
-            val activity = GardenActivity(
-                id = existingActivity?.id ?: 0,
+            // Partir de l'activité modifiée pour garder ce que le formulaire n'affiche pas
+            // (activité faite, événement d'agenda, série)
+            val base = existingActivity ?: GardenActivity(
                 typeKey = activityType.storageKey,
                 date = selectedDate ?: System.currentTimeMillis(),
+                description = ""
+            )
+            val activity = base.copy(
+                typeKey = activityType.storageKey,
+                date = selectedDate ?: base.date,
                 description = originalDescription + plantsDescription,
                 categoryKey = categoryKey,
                 quantity = if (binding.quantityLayout.isVisible) {
@@ -851,7 +917,20 @@ class ActivityFormDialog(
                 emergedCount = if (isSowing) binding.emergedCountInput.text?.toString()?.toIntOrNull() else null
             )
 
+            // Création d'une série de semis échelonnés
+            if (existingActivity == null && isRepeatRequested()) {
+                val occurrences = ActivitySeries.occurrences(activity, repeatInterval()!!, repeatCount()!!)
+                val now = System.currentTimeMillis()
+                occurrences.forEach { onActivityCreated(it, it.date > now) }
+                return occurrences.first()
+            }
+
             val shouldNotify = existingActivity == null && activity.date > System.currentTimeMillis()
+
+            if (existingActivity?.seriesId != null) {
+                saveInSeries(existingActivity, activity)
+                return activity
+            }
 
             onActivityCreated(activity, shouldNotify)
 
@@ -862,6 +941,40 @@ class ActivityFormDialog(
         } catch (e: IllegalArgumentException) {
             binding.typeInputLayout.error = e.message
             return null
+        }
+    }
+
+    /**
+     * Modification d'une activité d'une série : s'il reste des semis à venir dans la série,
+     * demander si la modification vaut aussi pour eux.
+     */
+    private fun saveInSeries(original: GardenActivity, edited: GardenActivity) {
+        val seriesId = original.seriesId ?: return
+        lifecycleOwner.lifecycleScope.launch {
+            val followers = withContext(Dispatchers.IO) {
+                ActivitySeries.following(activityDao.getActivitiesInSeries(seriesId), original)
+            }
+            val saveThisOne = {
+                onActivityCreated(edited, false)
+                saveAssociatedPlants(original.id)
+            }
+            if (followers.isEmpty()) {
+                saveThisOne()
+                return@launch
+            }
+            MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.series_edit_title)
+                .setMessage(context.resources.getQuantityString(R.plurals.series_edit_message, followers.size, followers.size))
+                .setPositiveButton(R.string.series_scope_following) { _, _ ->
+                    saveThisOne()
+                    followers.forEach { follower ->
+                        onActivityCreated(ActivitySeries.applyEdit(follower, edited), false)
+                        saveAssociatedPlants(follower.id)
+                    }
+                }
+                .setNegativeButton(R.string.series_scope_this_one) { _, _ -> saveThisOne() }
+                .setCancelable(false)
+                .show()
         }
     }
 

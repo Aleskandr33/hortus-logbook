@@ -747,6 +747,15 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_27_28 = object : Migration(27, 28) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Semis échelonnés (phase 10.3)
+            db.execSQL("ALTER TABLE activities ADD COLUMN series_id TEXT DEFAULT NULL")
+            db.execSQL("ALTER TABLE activities ADD COLUMN series_index INTEGER DEFAULT NULL")
+            db.execSQL("ALTER TABLE activities ADD COLUMN series_size INTEGER DEFAULT NULL")
+        }
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -773,6 +782,7 @@ object DatabaseMigrations {
         MIGRATION_23_24,
         MIGRATION_24_25,
         MIGRATION_25_26,
-        MIGRATION_26_27
+        MIGRATION_26_27,
+        MIGRATION_27_28
     )
 }

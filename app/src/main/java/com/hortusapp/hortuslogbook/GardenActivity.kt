@@ -63,7 +63,17 @@ data class GardenActivity(
     val emergenceDate: Long? = null,
 
     @ColumnInfo(name = "emerged_count", defaultValue = "NULL")
-    val emergedCount: Int? = null
+    val emergedCount: Int? = null,
+
+    // Semis échelonnés : identifiant commun de la série, rang (à partir de 1) et taille
+    @ColumnInfo(name = "series_id", defaultValue = "NULL")
+    val seriesId: String? = null,
+
+    @ColumnInfo(name = "series_index", defaultValue = "NULL")
+    val seriesIndex: Int? = null,
+
+    @ColumnInfo(name = "series_size", defaultValue = "NULL")
+    val seriesSize: Int? = null
 ) {
     // Propriétés dérivées
     val type: ActivityType

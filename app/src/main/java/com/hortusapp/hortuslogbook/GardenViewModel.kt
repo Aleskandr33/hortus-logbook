@@ -375,6 +375,12 @@ class GardenViewModel @Inject constructor(
         repository.deleteActivity(activity)
     }
 
+    /** Semis à venir de la même série, après [activity] (vide hors série). */
+    suspend fun followingInSeries(activity: GardenActivity): List<GardenActivity> {
+        val seriesId = activity.seriesId ?: return emptyList()
+        return ActivitySeries.following(repository.getActivitiesInSeries(seriesId), activity)
+    }
+
     suspend fun markActivityAsCompleted(activityId: Long) {
         activityCompletion.complete(activityId)
     }

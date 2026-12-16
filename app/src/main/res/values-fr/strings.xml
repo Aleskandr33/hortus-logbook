@@ -657,6 +657,29 @@
     <string name="germination_card_rate">%1$d / %2$d levés (%3$s)</string>
     <string name="germination_stats_title">Germination</string>
     <string name="germination_stats_year_format">%1$d : %2$s</string>
+    <string name="series_repeat">Répéter ce semis</string>
+    <string name="series_interval_weeks">Toutes les (semaines)</string>
+    <string name="series_count">Nombre de semis</string>
+    <string name="series_error_range">Entre %1$d et %2$d</string>
+    <string name="series_card_label">Série %1$d/%2$d</string>
+    <string name="series_edit_title">Série de semis</string>
+    <string name="series_scope_following">Celle-ci et les suivantes</string>
+    <string name="series_scope_this_one">Celle-ci seulement</string>
+    <plurals name="series_summary">
+        <item quantity="one">%1$d semis, le dernier le %2$s</item>
+        <item quantity="many">%1$d semis, le dernier le %2$s</item>
+        <item quantity="other">%1$d semis, le dernier le %2$s</item>
+    </plurals>
+    <plurals name="series_edit_message">
+        <item quantity="one">Appliquer aussi la description, les plantes, la parcelle et les graines semées au %d semis suivant de la série ? Les dates ne changent pas.</item>
+        <item quantity="many">Appliquer aussi la description, les plantes, la parcelle et les graines semées aux %d semis suivants de la série ? Les dates ne changent pas.</item>
+        <item quantity="other">Appliquer aussi la description, les plantes, la parcelle et les graines semées aux %d semis suivants de la série ? Les dates ne changent pas.</item>
+    </plurals>
+    <plurals name="series_delete_message">
+        <item quantity="one">Ce semis fait partie d\'une série. Supprimer aussi le %d semis suivant pas encore fait ?</item>
+        <item quantity="many">Ce semis fait partie d\'une série. Supprimer aussi les %d semis suivants pas encore faits ?</item>
+        <item quantity="other">Ce semis fait partie d\'une série. Supprimer aussi les %d semis suivants pas encore faits ?</item>
+    </plurals>
     <plurals name="germination_card_emerged">
         <item quantity="one">%d plant levé</item>
         <item quantity="many">%d plants levés</item>

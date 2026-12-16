@@ -464,6 +464,29 @@
     <string name="germination_card_rate">%1$d / %2$d spuntate (%3$s)</string>
     <string name="germination_stats_title">Germinazione</string>
     <string name="germination_stats_year_format">%1$d: %2$s</string>
+    <string name="series_repeat">Ripeti questa semina</string>
+    <string name="series_interval_weeks">Ogni (settimane)</string>
+    <string name="series_count">Numero di semine</string>
+    <string name="series_error_range">Tra %1$d e %2$d</string>
+    <string name="series_card_label">Serie %1$d/%2$d</string>
+    <string name="series_edit_title">Serie di semine</string>
+    <string name="series_scope_following">Questa e le successive</string>
+    <string name="series_scope_this_one">Solo questa</string>
+    <plurals name="series_summary">
+        <item quantity="one">%1$d semina, l\'ultima il %2$s</item>
+        <item quantity="many">%1$d semine, l\'ultima il %2$s</item>
+        <item quantity="other">%1$d semine, l\'ultima il %2$s</item>
+    </plurals>
+    <plurals name="series_edit_message">
+        <item quantity="one">Applicare anche descrizione, piante, aiuola e semi seminati alla %d semina successiva della serie? Le date non cambiano.</item>
+        <item quantity="many">Applicare anche descrizione, piante, aiuola e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
+        <item quantity="other">Applicare anche descrizione, piante, aiuola e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
+    </plurals>
+    <plurals name="series_delete_message">
+        <item quantity="one">Questa semina fa parte di una serie. Eliminare anche la %d semina successiva non ancora fatta?</item>
+        <item quantity="many">Questa semina fa parte di una serie. Eliminare anche le %d semine successive non ancora fatte?</item>
+        <item quantity="other">Questa semina fa parte di una serie. Eliminare anche le %d semine successive non ancora fatte?</item>
+    </plurals>
     <plurals name="germination_card_emerged">
         <item quantity="one">%d piantina spuntata</item>
         <item quantity="many">%d piantine spuntate</item>

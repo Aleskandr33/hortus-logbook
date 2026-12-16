@@ -94,10 +94,14 @@ class GardenActivityAdapter(
                 }
             }
 
-            // Germination (semis) : résultat, ou bouton pour noter la levée
-            val germination = GerminationText.summary(context, activity)
-            germinationText.isVisible = germination != null
-            germinationText.text = germination
+            // Série de semis (« Série 2/5 ») et germination : résultat, ou bouton pour noter la levée
+            val seriesLabel = if (activity.seriesIndex != null && activity.seriesSize != null) {
+                context.getString(R.string.series_card_label, activity.seriesIndex, activity.seriesSize)
+            } else null
+            val semisInfo = listOfNotNull(seriesLabel, GerminationText.summary(context, activity))
+                .takeIf { it.isNotEmpty() }?.joinToString(" · ")
+            germinationText.isVisible = semisInfo != null
+            germinationText.text = semisInfo
             recordEmergenceButton.isVisible = Germination.awaitsEmergence(activity)
             recordEmergenceButton.setOnClickListener { onEdit(activity) }
 

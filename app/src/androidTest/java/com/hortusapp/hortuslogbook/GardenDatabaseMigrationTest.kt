@@ -327,6 +327,23 @@ class GardenDatabaseMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate27To28_addsEmptySeriesColumns() {
+        helper.createDatabase(testDbName, 27).apply {
+            execSQL("INSERT INTO activities (id, type, date, description, is_completed) VALUES (1, 'SOWING', 1, 'Radis', 0)")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(testDbName, 28, true, *migrations)
+        db.query("SELECT series_id, series_index, series_size FROM activities WHERE id = 1").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertTrue(cursor.isNull(0))
+            assertTrue(cursor.isNull(1))
+            assertTrue(cursor.isNull(2))
+        }
+        db.close()
+    }
+
     /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat

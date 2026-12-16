@@ -455,6 +455,26 @@
     <string name="germination_card_rate">%1$d / %2$d aufgelaufen (%3$s)</string>
     <string name="germination_stats_title">Keimung</string>
     <string name="germination_stats_year_format">%1$d: %2$s</string>
+    <string name="series_repeat">Diese Aussaat wiederholen</string>
+    <string name="series_interval_weeks">Alle (Wochen)</string>
+    <string name="series_count">Anzahl der Aussaaten</string>
+    <string name="series_error_range">Zwischen %1$d und %2$d</string>
+    <string name="series_card_label">Serie %1$d/%2$d</string>
+    <string name="series_edit_title">Aussaatserie</string>
+    <string name="series_scope_following">Diese und die folgenden</string>
+    <string name="series_scope_this_one">Nur diese</string>
+    <plurals name="series_summary">
+        <item quantity="one">%1$d Aussaat, die letzte am %2$s</item>
+        <item quantity="other">%1$d Aussaaten, die letzte am %2$s</item>
+    </plurals>
+    <plurals name="series_edit_message">
+        <item quantity="one">Beschreibung, Pflanzen, Beet und gesäte Samen auch auf die %d folgende Aussaat der Serie übertragen? Die Daten bleiben gleich.</item>
+        <item quantity="other">Beschreibung, Pflanzen, Beet und gesäte Samen auch auf die %d folgenden Aussaaten der Serie übertragen? Die Daten bleiben gleich.</item>
+    </plurals>
+    <plurals name="series_delete_message">
+        <item quantity="one">Diese Aussaat gehört zu einer Serie. Auch die %d folgende, noch nicht erledigte Aussaat löschen?</item>
+        <item quantity="other">Diese Aussaat gehört zu einer Serie. Auch die %d folgenden, noch nicht erledigten Aussaaten löschen?</item>
+    </plurals>
     <plurals name="germination_card_emerged">
         <item quantity="one">%d Pflanze aufgelaufen</item>
         <item quantity="other">%d Pflanzen aufgelaufen</item>

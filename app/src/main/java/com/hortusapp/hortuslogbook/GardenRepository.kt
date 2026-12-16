@@ -28,6 +28,9 @@ class GardenRepository(
         
     suspend fun getActivityById(activityId: Long): GardenActivity? =
         gardenActivityDao.getActivityById(activityId)
+
+    suspend fun getActivitiesInSeries(seriesId: String): List<GardenActivity> =
+        gardenActivityDao.getActivitiesInSeries(seriesId)
         
     suspend fun markActivityAsCompleted(activityId: Long, completedDate: Long = System.currentTimeMillis()) =
         gardenActivityDao.markActivityAsCompleted(activityId, completedDate)

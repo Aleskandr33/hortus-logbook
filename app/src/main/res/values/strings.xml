@@ -499,6 +499,26 @@
     <string name="germination_card_rate">%1$d / %2$d up (%3$s)</string>
     <string name="germination_stats_title">Germination</string>
     <string name="germination_stats_year_format">%1$d: %2$s</string>
+    <string name="series_repeat">Repeat this sowing</string>
+    <string name="series_interval_weeks">Every (weeks)</string>
+    <string name="series_count">Number of sowings</string>
+    <string name="series_error_range">Between %1$d and %2$d</string>
+    <string name="series_card_label">Series %1$d/%2$d</string>
+    <string name="series_edit_title">Sowing series</string>
+    <string name="series_scope_following">This one and the next</string>
+    <string name="series_scope_this_one">This one only</string>
+    <plurals name="series_summary">
+        <item quantity="one">%1$d sowing, the last on %2$s</item>
+        <item quantity="other">%1$d sowings, the last on %2$s</item>
+    </plurals>
+    <plurals name="series_edit_message">
+        <item quantity="one">Also apply the description, plants, plot and seeds sown to the %d next sowing of the series? Dates do not change.</item>
+        <item quantity="other">Also apply the description, plants, plot and seeds sown to the %d next sowings of the series? Dates do not change.</item>
+    </plurals>
+    <plurals name="series_delete_message">
+        <item quantity="one">This sowing is part of a series. Also delete the %d next sowing not yet done?</item>
+        <item quantity="other">This sowing is part of a series. Also delete the %d next sowings not yet done?</item>
+    </plurals>
     <plurals name="germination_card_emerged">
         <item quantity="one">%d seedling up</item>
         <item quantity="other">%d seedlings up</item>

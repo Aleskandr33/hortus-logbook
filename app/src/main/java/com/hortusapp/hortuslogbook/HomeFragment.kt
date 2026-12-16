@@ -626,16 +626,31 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     private fun confirmDeleteActivity(activity: GardenActivity) {
-        AlertDialog.Builder(requireContext())
-            .setTitle(getString(R.string.delete_activity_title))
-            .setMessage(getString(R.string.delete_activity_confirm))
-            .setPositiveButton(getString(R.string.delete_button)) { _, _ ->
-                lifecycleScope.launch {
-                    viewModel.deleteActivity(activity)
-                }
+        viewLifecycleOwner.lifecycleScope.launch {
+            // Activité d'une série avec des semis à venir : proposer de les supprimer aussi
+            val followers = viewModel.followingInSeries(activity)
+            val builder = AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.delete_activity_title))
+                .setNegativeButton(getString(R.string.cancel), null)
+            if (followers.isEmpty()) {
+                builder.setMessage(getString(R.string.delete_activity_confirm))
+                    .setPositiveButton(getString(R.string.delete_button)) { _, _ ->
+                        lifecycleScope.launch { viewModel.deleteActivity(activity) }
+                    }
+            } else {
+                builder.setMessage(resources.getQuantityString(R.plurals.series_delete_message, followers.size, followers.size))
+                    .setPositiveButton(getString(R.string.series_scope_following)) { _, _ ->
+                        lifecycleScope.launch {
+                            viewModel.deleteActivity(activity)
+                            followers.forEach { viewModel.deleteActivity(it) }
+                        }
+                    }
+                    .setNeutralButton(getString(R.string.series_scope_this_one)) { _, _ ->
+                        lifecycleScope.launch { viewModel.deleteActivity(activity) }
+                    }
             }
-            .setNegativeButton(getString(R.string.cancel), null)
-            .show()
+            builder.show()
+        }
     }
 
     private fun showActivitySelectionDialog() {

@@ -132,6 +132,9 @@ interface GardenActivityDao {
     """)
     fun getFutureActivities(cutoffDate: Long): Flow<List<GardenActivity>>
 
+    @Query("SELECT * FROM activities WHERE series_id = :seriesId ORDER BY date ASC")
+    suspend fun getActivitiesInSeries(seriesId: String): List<GardenActivity>
+
     @Query("SELECT * FROM activities WHERE id = :activityId LIMIT 1")
     suspend fun getActivityById(activityId: Long): GardenActivity?
 
