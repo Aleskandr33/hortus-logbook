@@ -11,4 +11,7 @@
     <color name="activity_card_date">#81C784</color>
     <color name="activity_card_description">#B0BEC5</color>
 
+    <!-- Badge « à renouveler » des graines -->
+    <color name="seed_renewal_badge_bg">#5A3A12</color>
+    <color name="seed_renewal_badge_text">#FFDCB8</color>
 </resources>

@@ -294,6 +294,22 @@ class GardenDatabaseMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate25To26_addsSeedYearAndStockLevelEmpty() {
+        helper.createDatabase(testDbName, 25).apply {
+            execSQL("INSERT INTO seeds (id, name, category_key) VALUES (1, 'Panais', 'VEGETABLE')")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(testDbName, 26, true, *migrations)
+        db.query("SELECT seed_year, stock_level_key FROM seeds WHERE id = 1").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertTrue("Année non renseignée", cursor.isNull(0))
+            assertTrue("Stock non renseigné", cursor.isNull(1))
+        }
+        db.close()
+    }
+
     /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat

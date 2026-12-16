@@ -70,6 +70,9 @@
     <color name="harvest_medicinal_color">#009688</color>
     <color name="harvest_flower_color">#E91E63</color>
     <color name="harvest_mushroom_color">#8D6E63</color>
+    <!-- Badge « à renouveler » des graines -->
+    <color name="seed_renewal_badge_bg">#FFE0B2</color>
+    <color name="seed_renewal_badge_text">#7A4100</color>
 
     <!-- Garden Assistant type colors (for strip and dashboard) -->
     <color name="companion_planting_type_color">#66BB6A</color>

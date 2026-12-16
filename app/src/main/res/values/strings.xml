@@ -475,6 +475,28 @@
     <string name="harvest_category_none">None</string>
     <string name="harvest_category_apply_title">Harvest category</string>
     <string name="harvest_category_apply_message">Always classify %1$s as “%2$s” for future harvests?</string>
+    <string name="seed_year_hint">Year of seeds</string>
+    <string name="seed_stock_label">Stock</string>
+    <string name="seed_stock_unknown">Not specified</string>
+    <string name="seed_stock_full">Full</string>
+    <string name="seed_stock_partial">Started</string>
+    <string name="seed_stock_low">Almost empty</string>
+    <string name="seed_stock_empty">Used up</string>
+    <string name="error_seed_year">Enter a valid year</string>
+    <string name="seed_renewal_title">Seeds to renew</string>
+    <string name="seed_renewal_empty">No seeds to renew: stock and age are fine.</string>
+    <string name="seed_renewal_share">Share</string>
+    <string name="seed_renewal_badge_empty">Used up</string>
+    <string name="seed_renewal_badge_low">Low stock</string>
+    <string name="seed_renewal_badge_too_old">Too old</string>
+    <plurals name="seed_viability_lifetime">
+        <item quantity="one">Keeps about %d year</item>
+        <item quantity="other">Keeps about %d years</item>
+    </plurals>
+    <plurals name="seed_viability_too_old">
+        <item quantity="one">Over %d year old: germination uncertain</item>
+        <item quantity="other">Over %d years old: germination uncertain</item>
+    </plurals>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Annual Plants</string>

@@ -19,6 +19,8 @@ class SeedAdapter(
     private val onSeedClick: (Seed) -> Unit
 ) : ListAdapter<Seed, SeedAdapter.ViewHolder>(SeedDiffCallback()) {
 
+    private val currentYear = java.time.Year.now().value
+
     inner class ViewHolder(private val binding: SeedItemBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
@@ -31,6 +33,11 @@ class SeedAdapter(
                 // Variété
                 seedVarietyTextView.text = seed.variety
                 seedVarietyTextView.isVisible = !seed.variety.isNullOrEmpty()
+
+                // Badge « à renouveler »
+                val reason = SeedViability.renewalReason(seed, currentYear)
+                seedRenewalBadge.isVisible = reason != null
+                reason?.let { seedRenewalBadge.text = SeedRenewal.label(itemView.context, it) }
 
                 // Notes
                 seedNotesTextView.text = seed.notes

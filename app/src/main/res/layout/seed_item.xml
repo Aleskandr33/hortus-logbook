@@ -53,6 +53,21 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"/>
 
+            <!-- Badge « à renouveler » (stock épuisé ou bas, graines trop vieilles) -->
+            <TextView
+                android:id="@+id/seedRenewalBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/seed_renewal_badge_background"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/seed_renewal_badge_text"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/seedNameTextView"/>
+
             <TextView
                 android:id="@+id/seedNotesTextView"
                 android:layout_width="0dp"
@@ -60,7 +75,7 @@
                 android:layout_marginTop="8dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/seedNameTextView"/>
+                app:layout_constraintTop_toBottomOf="@id/seedRenewalBadge"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout

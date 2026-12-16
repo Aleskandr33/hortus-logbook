@@ -66,7 +66,18 @@ class SeedListFragment : Fragment(R.layout.fragment_seed_list) {
         setupAddButton()
         observeSeeds()
         setupFilterButton()
+        setupRenewalButton()
         setupPdfExport()
+    }
+
+    /** Liste des graines à renouveler (toutes les graines, sans tenir compte du filtre). */
+    private fun setupRenewalButton() {
+        binding.renewalButton.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val seeds = viewModel.getAllSeedsForExport()
+                SeedRenewal.showDialog(requireContext(), seeds)
+            }
+        }
     }
 
     override fun onResume() {

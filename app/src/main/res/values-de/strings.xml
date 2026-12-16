@@ -431,6 +431,28 @@
     <string name="harvest_category_none">Keine</string>
     <string name="harvest_category_apply_title">Erntekategorie</string>
     <string name="harvest_category_apply_message">%1$s bei künftigen Ernten immer als „%2$s“ einordnen?</string>
+    <string name="seed_year_hint">Jahr des Saatguts</string>
+    <string name="seed_stock_label">Vorrat</string>
+    <string name="seed_stock_unknown">Nicht angegeben</string>
+    <string name="seed_stock_full">Voll</string>
+    <string name="seed_stock_partial">Angebrochen</string>
+    <string name="seed_stock_low">Fast leer</string>
+    <string name="seed_stock_empty">Aufgebraucht</string>
+    <string name="error_seed_year">Geben Sie ein gültiges Jahr ein</string>
+    <string name="seed_renewal_title">Saatgut nachkaufen</string>
+    <string name="seed_renewal_empty">Kein Saatgut nachzukaufen: Vorrat und Alter sind in Ordnung.</string>
+    <string name="seed_renewal_share">Teilen</string>
+    <string name="seed_renewal_badge_empty">Aufgebraucht</string>
+    <string name="seed_renewal_badge_low">Wenig Vorrat</string>
+    <string name="seed_renewal_badge_too_old">Zu alt</string>
+    <plurals name="seed_viability_lifetime">
+        <item quantity="one">Etwa %d Jahr haltbar</item>
+        <item quantity="other">Etwa %d Jahre haltbar</item>
+    </plurals>
+    <plurals name="seed_viability_too_old">
+        <item quantity="one">Älter als %d Jahr: Keimung unsicher</item>
+        <item quantity="other">Älter als %d Jahre: Keimung unsicher</item>
+    </plurals>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Einjährige Pflanzen</string>

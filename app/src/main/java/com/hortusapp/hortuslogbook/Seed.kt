@@ -38,7 +38,15 @@ data class Seed(
 
     // Ce que l'on récolte sur cette plante (HarvestCategory), pour pré-remplir les récoltes
     @ColumnInfo(name = "harvest_category_key", defaultValue = "NULL")
-    val harvestCategoryKey: String? = null
+    val harvestCategoryKey: String? = null,
+
+    // Année des graines (achat ou récolte), pour estimer leur faculté germinative
+    @ColumnInfo(name = "seed_year", defaultValue = "NULL")
+    val seedYear: Int? = null,
+
+    // Niveau de stock (SeedStockLevel), null = non renseigné
+    @ColumnInfo(name = "stock_level_key", defaultValue = "NULL")
+    val stockLevelKey: String? = null
 ) {
     val category: ProductCategory
         get() = ProductCategory.fromStorageKey(categoryKey)

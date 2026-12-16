@@ -38,6 +38,15 @@
                     android:layout_margin="8dp"/>
 
                 <ImageButton
+                    android:id="@+id/renewalButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/seed_renewal_title"
+                    android:src="@drawable/ic_seed_renewal"/>
+
+                <ImageButton
                     android:id="@+id/filterButton"
                     android:layout_width="48dp"
                     android:layout_height="48dp"

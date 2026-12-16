@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit
         GardenPlot::class,
         PlantPlacement::class
                ],
-    version = 25,
+    version = 26,
     exportSchema = true
 )
 @TypeConverters(Converters::class)

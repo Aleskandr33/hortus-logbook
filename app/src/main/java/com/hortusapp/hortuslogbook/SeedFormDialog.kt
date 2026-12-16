@@ -14,6 +14,7 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -21,6 +22,7 @@ import com.hortusapp.hortuslogbook.databinding.DialogAddSeedBinding
 import com.hortusapp.hortuslogbook.constants.PeriodType
 import com.hortusapp.hortuslogbook.constants.HarvestCategory
 import com.hortusapp.hortuslogbook.constants.ProductCategory
+import com.hortusapp.hortuslogbook.constants.SeedStockLevel
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -63,6 +65,7 @@ class SeedFormDialog(
         dialog.setContentView(binding.root)
 
         setupCategoryDropdown()
+        setupStockFields()
         setupPhotoManager()
         setupPhotoButton()
         setupScanButton()
@@ -104,6 +107,41 @@ class SeedFormDialog(
             val category = ProductCategory.fromStorageKey(seed.categoryKey)
             binding.categoryDropdown.setText(category.toLocalizedString(context), false)
             harvestCategoryField.setInitialValue(seed.harvestCategoryKey)
+        }
+    }
+
+    /** Année des graines et niveau de stock, avec la durée de germination indicative. */
+    private fun setupStockFields() {
+        val levels: List<SeedStockLevel?> = listOf(null) + SeedStockLevel.entries
+        val labels = levels.map { it?.toLocalizedString(context) ?: context.getString(R.string.seed_stock_unknown) }
+        binding.stockLevelDropdown.setAdapter(ArrayAdapter(context, R.layout.list_item, labels))
+        val current = SeedStockLevel.fromStorageKeyOrNull(existingSeed?.stockLevelKey)
+        binding.stockLevelDropdown.setText(labels[levels.indexOf(current)], false)
+
+        existingSeed?.seedYear?.let { binding.seedYearInput.setText(it.toString()) }
+
+        binding.seedYearInput.doAfterTextChanged { updateViabilityHelper() }
+        binding.nameInput.doAfterTextChanged { updateViabilityHelper() }
+        updateViabilityHelper()
+    }
+
+    private fun selectedStockLevelKey(): String? {
+        val text = binding.stockLevelDropdown.text.toString()
+        return SeedStockLevel.entries.firstOrNull { it.toLocalizedString(context) == text }?.storageKey
+    }
+
+    private fun enteredSeedYear(): Int? = binding.seedYearInput.text?.toString()?.trim()?.toIntOrNull()
+
+    /** Sous le champ année : durée de conservation de l'espèce, ou avertissement si trop vieilles. */
+    private fun updateViabilityHelper() {
+        val lifetime = SeedViability.lifetimeYears(binding.nameInput.text?.toString().orEmpty())
+        val year = enteredSeedYear()
+        val currentYear = java.time.Year.now().value
+        binding.seedYearInputLayout.helperText = when {
+            lifetime == null -> null
+            year != null && currentYear - year > lifetime ->
+                context.resources.getQuantityString(R.plurals.seed_viability_too_old, lifetime, lifetime)
+            else -> context.resources.getQuantityString(R.plurals.seed_viability_lifetime, lifetime, lifetime)
         }
     }
 
@@ -326,6 +364,15 @@ class SeedFormDialog(
             binding.categoryInputLayout.error = null
         }
 
+        val yearText = binding.seedYearInput.text?.toString()?.trim().orEmpty()
+        val year = yearText.toIntOrNull()
+        if (yearText.isNotEmpty() && (year == null || year < 1950 || year > java.time.Year.now().value + 1)) {
+            binding.seedYearInputLayout.error = context.getString(R.string.error_seed_year)
+            isValid = false
+        } else {
+            binding.seedYearInputLayout.error = null
+        }
+
         return isValid
     }
 
@@ -351,7 +398,9 @@ class SeedFormDialog(
             photoPath = currentPhotoPath,
             notes = binding.notesInput.text.toString().takeIf { it.isNotEmpty() },
             pricePerKg = pricePerKg,
-            harvestCategoryKey = harvestCategoryField.storageKey
+            harvestCategoryKey = harvestCategoryField.storageKey,
+            seedYear = enteredSeedYear(),
+            stockLevelKey = selectedStockLevelKey()
         )
 
         onSeedCreated(Pair(seed, originalPhotoPath))

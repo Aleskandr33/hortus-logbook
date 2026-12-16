@@ -440,6 +440,30 @@
     <string name="harvest_category_none">Nessuna</string>
     <string name="harvest_category_apply_title">Categoria di raccolta</string>
     <string name="harvest_category_apply_message">Classificare sempre %1$s come «%2$s» per i prossimi raccolti?</string>
+    <string name="seed_year_hint">Anno dei semi</string>
+    <string name="seed_stock_label">Scorta</string>
+    <string name="seed_stock_unknown">Non specificato</string>
+    <string name="seed_stock_full">Piena</string>
+    <string name="seed_stock_partial">Iniziata</string>
+    <string name="seed_stock_low">Quasi vuota</string>
+    <string name="seed_stock_empty">Esaurita</string>
+    <string name="error_seed_year">Inserisci un anno valido</string>
+    <string name="seed_renewal_title">Semi da rinnovare</string>
+    <string name="seed_renewal_empty">Nessun seme da rinnovare: scorta ed età vanno bene.</string>
+    <string name="seed_renewal_share">Condividi</string>
+    <string name="seed_renewal_badge_empty">Esaurita</string>
+    <string name="seed_renewal_badge_low">Scorta bassa</string>
+    <string name="seed_renewal_badge_too_old">Troppo vecchi</string>
+    <plurals name="seed_viability_lifetime">
+        <item quantity="one">Si conserva circa %d anno</item>
+        <item quantity="many">Si conserva circa %d anni</item>
+        <item quantity="other">Si conserva circa %d anni</item>
+    </plurals>
+    <plurals name="seed_viability_too_old">
+        <item quantity="one">Più di %d anno: germinazione incerta</item>
+        <item quantity="many">Più di %d anni: germinazione incerta</item>
+        <item quantity="other">Più di %d anni: germinazione incerta</item>
+    </plurals>
     
     <!-- Plant type sections -->
     <string name="annual_plants_section">Piante annuali</string>
