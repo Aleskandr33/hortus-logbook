@@ -24,7 +24,8 @@ class GardenAssistant(
     private val gardenActivityDao: GardenActivityDao,
     private val activityPlantAssociationDao: ActivityPlantAssociationDao,
     private val gardenPlotDao: GardenPlotDao,
-    private val plantProblemDao: PlantProblemDao
+    private val plantProblemDao: PlantProblemDao,
+    private val settingsManager: SettingsManager
 ) {
     // Initialize companion planting service
     private val companionPlantingService = CompanionPlantingService(context)
@@ -78,8 +79,44 @@ class GardenAssistant(
         advice.addAll(getCompanionPlantingAdvice())
         advice.addAll(getRotationAdvice())
         advice.addAll(getProblemAdvice(today))
+        advice.addAll(getFrostAdvice(today))
 
         return advice.sortedByDescending { it.priority }
+    }
+
+    /**
+     * Dates moyennes de gel (phase 10.10) : retenir les plantes frileuses avant la dernière
+     * gelée, récolter ou protéger celles encore en place avant la première.
+     */
+    private suspend fun getFrostAdvice(today: LocalDate): List<AdviceItem> {
+        val frost = settingsManager.frostSettings.first()?.dates ?: return emptyList()
+        val seeds = seedRepository.getAllSeeds().first()
+        fun plantInfos(list: List<Seed>) = list.map { PlantInfo(it.name, it.variety) }.sortedBy { it.getDisplayName() }
+
+        val advice = mutableListOf<AdviceItem>()
+        val holdBack = FrostAdvice.plantsToHoldBack(seeds, frost, today)
+        if (holdBack.isNotEmpty()) {
+            advice += AdviceItem(
+                title = context.getString(R.string.advice_frost_spring_title, FrostText.format(frost.lastSpringFrost!!)),
+                description = context.getString(R.string.advice_frost_spring_desc),
+                priority = AdvicePriority.HIGH,
+                type = AdviceType.PLANTING,
+                plants = plantInfos(holdBack),
+                isGroupedPlantActivity = true
+            )
+        }
+        val protect = FrostAdvice.plantsToProtect(seeds, frost, today)
+        if (protect.isNotEmpty()) {
+            advice += AdviceItem(
+                title = context.getString(R.string.advice_frost_autumn_title, FrostText.format(frost.firstAutumnFrost!!)),
+                description = context.getString(R.string.advice_frost_autumn_desc),
+                priority = AdvicePriority.HIGH,
+                type = AdviceType.HARVEST,
+                plants = plantInfos(protect),
+                isGroupedPlantActivity = true
+            )
+        }
+        return advice
     }
 
     /**

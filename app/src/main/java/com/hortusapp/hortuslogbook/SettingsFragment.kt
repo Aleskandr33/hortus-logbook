@@ -40,6 +40,7 @@ class SettingsFragment : Fragment() {
     @Inject lateinit var consentManager: ConsentManager
     @Inject lateinit var backupManager: BackupManager
     @Inject lateinit var calendarSyncService: CalendarSyncService
+    @Inject lateinit var openMeteoClient: OpenMeteoClient
     private val viewModel: GardenViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -58,6 +59,7 @@ class SettingsFragment : Fragment() {
         setupNotificationSettings()
         setupCalendarSync()
         setupCurrencySelection()
+        setupFrostDates()
         setupVersionInfo()
         setupIconsCredits()
         setupLicenseInfo()
@@ -431,6 +433,114 @@ class SettingsFragment : Fragment() {
             }
         }
         dialog.show(parentFragmentManager, "SelectiveBackupDialog")
+    }
+
+    /** Dates moyennes de gel (phase 10.10) : calcul via Open-Meteo ou saisie manuelle. */
+    private fun setupFrostDates() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            settingsManager.frostSettings.collect { settings ->
+                val b = _binding ?: return@collect
+                b.frostSummaryText.text = FrostText.summary(requireContext(), settings)
+                b.frostClearButton.visibility = if (settings != null) View.VISIBLE else View.GONE
+            }
+        }
+        binding.frostSearchButton.setOnClickListener { askFrostPlace() }
+        binding.frostManualButton.setOnClickListener { enterFrostDatesManually() }
+        binding.frostClearButton.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch { settingsManager.setFrostSettings(null) }
+        }
+    }
+
+    private fun setFrostBusy(busy: Boolean) {
+        val b = _binding ?: return
+        b.frostProgress.visibility = if (busy) View.VISIBLE else View.GONE
+        b.frostSearchButton.isEnabled = !busy
+        b.frostManualButton.isEnabled = !busy
+    }
+
+    private fun askFrostPlace() {
+        val input = com.google.android.material.textfield.TextInputEditText(requireContext()).apply {
+            hint = getString(R.string.frost_search_hint)
+            setSingleLine()
+        }
+        val container = android.widget.FrameLayout(requireContext()).apply {
+            val padding = (20 * resources.displayMetrics.density).toInt()
+            setPadding(padding, padding / 2, padding, 0)
+            addView(input)
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.frost_search_button)
+            .setMessage(R.string.frost_search_privacy)
+            .setView(container)
+            .setPositiveButton(R.string.frost_search_action) { _, _ ->
+                val query = input.text?.toString()?.trim().orEmpty()
+                if (query.length >= 2) searchFrostPlace(query)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun searchFrostPlace(query: String) {
+        setFrostBusy(true)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val places = runCatching { openMeteoClient.searchPlaces(query) }
+            setFrostBusy(false)
+            places.onFailure { showFrostError() }.onSuccess { list ->
+                if (list.isEmpty()) {
+                    Toast.makeText(requireContext(), R.string.frost_no_place, Toast.LENGTH_LONG).show()
+                    return@onSuccess
+                }
+                val labels = list.map { place ->
+                    if (place.detail.isBlank()) place.name else "${place.name} (${place.detail})"
+                }
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.frost_choose_place)
+                    .setItems(labels.toTypedArray()) { _, which -> computeFrostDates(list[which]) }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        }
+    }
+
+    private fun computeFrostDates(place: OpenMeteoClient.Place) {
+        setFrostBusy(true)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = runCatching { openMeteoClient.frostDates(place.latitude, place.longitude) }
+            setFrostBusy(false)
+            result.onFailure { showFrostError() }.onSuccess { dates ->
+                settingsManager.setFrostSettings(SettingsManager.FrostSettings(dates, place.name))
+            }
+        }
+    }
+
+    private fun showFrostError() {
+        if (!isAdded) return
+        Toast.makeText(requireContext(), R.string.frost_network_error, Toast.LENGTH_LONG).show()
+    }
+
+    /** Saisie à la main : dernière gelée de printemps, puis première gelée d'automne (jour et mois). */
+    private fun enterFrostDatesManually() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val current = settingsManager.frostSettings.first()?.dates
+            pickMonthDay(R.string.frost_last_spring_label, current?.lastSpringFrost ?: java.time.MonthDay.of(4, 15)) { spring ->
+                pickMonthDay(R.string.frost_first_autumn_label, current?.firstAutumnFrost ?: java.time.MonthDay.of(10, 25)) { autumn ->
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        settingsManager.setFrostSettings(SettingsManager.FrostSettings(FrostDates(spring, autumn), null))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun pickMonthDay(titleRes: Int, initial: java.time.MonthDay, onPicked: (java.time.MonthDay) -> Unit) {
+        // Année non bissextile : la date ne sert que pour le jour et le mois
+        val year = 2001
+        android.app.DatePickerDialog(requireContext(), { _, _, month, day ->
+            onPicked(java.time.MonthDay.of(month + 1, day))
+        }, year, initial.monthValue - 1, initial.dayOfMonth.coerceAtMost(28.takeIf { initial.monthValue == 2 } ?: 31)).apply {
+            setTitle(titleRes)
+            show()
+        }
     }
 
     private fun setupCurrencySelection() {

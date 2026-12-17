@@ -35,6 +35,12 @@ class SettingsManager private constructor(context: Context) {
         private val CALENDAR_ID = longPreferencesKey("calendar_id")
         private val CALENDAR_REMINDER_MINUTES = intPreferencesKey("calendar_reminder_minutes")
         private val CALENDAR_VIEW_MODE = stringPreferencesKey("calendar_view_mode")
+        // Dates moyennes de gel (phase 10.10)
+        private val FROST_LAST_SPRING = stringPreferencesKey("frost_last_spring")
+        private val FROST_FIRST_AUTUMN = stringPreferencesKey("frost_first_autumn")
+        private val FROST_PLACE = stringPreferencesKey("frost_place")
+        private val FROST_SEASONS_WITH_FROST = intPreferencesKey("frost_seasons_with_frost")
+        private val FROST_SEASONS = intPreferencesKey("frost_seasons")
 
         // Instance unique du DataStore créée avec le ApplicationContext
         @Volatile
@@ -186,6 +192,45 @@ class SettingsManager private constructor(context: Context) {
             preferences[INCLUDE_PHOTOS] = include
         }
     }
+
+    /**
+     * Dates moyennes de gel. [place] : commune utilisée pour le calcul (Open-Meteo),
+     * ou null pour des dates saisies à la main. Null si rien n'est réglé.
+     */
+    data class FrostSettings(val dates: FrostDates, val place: String?)
+
+    val frostSettings: Flow<FrostSettings?> = dataStore.data
+        .map { preferences ->
+            val spring = preferences[FROST_LAST_SPRING]?.let { parseMonthDay(it) }
+            val autumn = preferences[FROST_FIRST_AUTUMN]?.let { parseMonthDay(it) }
+            val place = preferences[FROST_PLACE]
+            if (spring == null && autumn == null && place == null) null
+            else FrostSettings(
+                FrostDates(
+                    lastSpringFrost = spring,
+                    firstAutumnFrost = autumn,
+                    seasonsWithFrost = preferences[FROST_SEASONS_WITH_FROST] ?: 0,
+                    seasons = preferences[FROST_SEASONS] ?: 0
+                ),
+                place
+            )
+        }
+
+    suspend fun setFrostSettings(settings: FrostSettings?) {
+        dataStore.edit { preferences ->
+            listOf(FROST_LAST_SPRING, FROST_FIRST_AUTUMN, FROST_PLACE).forEach { preferences.remove(it) }
+            listOf(FROST_SEASONS_WITH_FROST, FROST_SEASONS).forEach { preferences.remove(it) }
+            if (settings == null) return@edit
+            settings.dates.lastSpringFrost?.let { preferences[FROST_LAST_SPRING] = it.toString() }
+            settings.dates.firstAutumnFrost?.let { preferences[FROST_FIRST_AUTUMN] = it.toString() }
+            settings.place?.let { preferences[FROST_PLACE] = it }
+            preferences[FROST_SEASONS_WITH_FROST] = settings.dates.seasonsWithFrost
+            preferences[FROST_SEASONS] = settings.dates.seasons
+        }
+    }
+
+    private fun parseMonthDay(text: String): java.time.MonthDay? =
+        runCatching { java.time.MonthDay.parse(text) }.getOrNull()
 
     // Devise (symbole) — par défaut "€"
     val currency: Flow<String> = dataStore.data

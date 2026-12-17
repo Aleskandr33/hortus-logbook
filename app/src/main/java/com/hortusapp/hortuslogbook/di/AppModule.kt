@@ -123,9 +123,10 @@ object AppModule {
         gardenActivityDao: GardenActivityDao,
         activityPlantAssociationDao: ActivityPlantAssociationDao,
         gardenPlotDao: GardenPlotDao,
-        plantProblemDao: PlantProblemDao
+        plantProblemDao: PlantProblemDao,
+        settingsManager: SettingsManager
     ): GardenAssistant =
-        GardenAssistant(context, gardenRepository, seedRepository, perennialRepository, gardenActivityDao, activityPlantAssociationDao, gardenPlotDao, plantProblemDao)
+        GardenAssistant(context, gardenRepository, seedRepository, perennialRepository, gardenActivityDao, activityPlantAssociationDao, gardenPlotDao, plantProblemDao, settingsManager)
 
     @Provides
     @Singleton

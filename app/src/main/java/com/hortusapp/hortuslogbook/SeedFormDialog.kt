@@ -58,6 +58,7 @@ class SeedFormDialog(
     private val periods = mutableListOf<SeedPeriod>()
     private var dateFormatter = DateTimeFormatter.ofPattern("dd MMMM", Locale.getDefault())
     private var isScanMode = false  // true quand on attend une photo pour l'OCR
+    private var frostDates: FrostDates? = null
 
 
     fun show() {
@@ -123,8 +124,12 @@ class SeedFormDialog(
         existingSeed?.seedYear?.let { binding.seedYearInput.setText(it.toString()) }
 
         binding.seedYearInput.doAfterTextChanged { updateViabilityHelper() }
-        binding.nameInput.doAfterTextChanged { updateViabilityHelper() }
+        binding.nameInput.doAfterTextChanged {
+            updateViabilityHelper()
+            updateFrostWarning()
+        }
         updateViabilityHelper()
+        loadFrostDates()
     }
 
     /** Grainothèque : origine, provenance libre et disponibilité à l'échange. */
@@ -315,7 +320,32 @@ class SeedFormDialog(
         }
     }
 
+    private fun loadFrostDates() {
+        lifecycleOwner.lifecycleScope.launch {
+            val manager = settingsManager ?: dagger.hilt.android.EntryPointAccessors.fromApplication(
+                context.applicationContext, com.hortusapp.hortuslogbook.di.DialogEntryPoint::class.java
+            ).settingsManager()
+            frostDates = manager.frostSettings.first()?.dates
+            updateFrostWarning()
+        }
+    }
+
+    /** Plante frileuse dont la plantation commence avant la dernière gelée moyenne (phase 10.10). */
+    private fun updateFrostWarning() {
+        if (!::binding.isInitialized) return
+        val frost = frostDates
+        val show = frost?.lastSpringFrost != null &&
+            FrostSensitivePlants.isFrostSensitive(binding.nameInput.text?.toString().orEmpty()) &&
+            FrostAdvice.plantingStartsBeforeLastFrost(periods, frost)
+        binding.frostWarningText.visibility = if (show) android.view.View.VISIBLE else android.view.View.GONE
+        if (show) {
+            binding.frostWarningText.text =
+                context.getString(R.string.frost_seed_warning, FrostText.format(frost!!.lastSpringFrost!!))
+        }
+    }
+
     private fun updatePeriodChips() {
+        updateFrostWarning()
         binding.apply {
             sowingPeriodsChipGroup.removeAllViews()
             plantingPeriodsChipGroup.removeAllViews()

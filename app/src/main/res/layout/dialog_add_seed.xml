@@ -259,6 +259,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"/>
+
+            <!-- Plante frileuse plantée avant la dernière gelée moyenne (phase 10.10) -->
+            <TextView
+                android:id="@+id/frostWarningText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorError"
+                android:visibility="gone"/>
         </LinearLayout>
 
         <!-- Section Périodes de floraison -->
