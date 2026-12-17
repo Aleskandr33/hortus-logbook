@@ -507,6 +507,33 @@
     <string name="series_edit_title">Sowing series</string>
     <string name="series_scope_following">This one and the next</string>
     <string name="series_scope_this_one">This one only</string>
+    <string name="season_review_title">Season review</string>
+    <string name="season_review_headline">My garden in %1$d</string>
+    <string name="season_review_share">Share the review</string>
+    <string name="season_review_share_error">Could not share the review</string>
+    <string name="season_review_empty">Nothing recorded this year yet.</string>
+    <string name="season_review_vs_previous">%1$s vs %2$d</string>
+    <string name="season_review_section_harvests">Harvests</string>
+    <string name="season_review_best_month">Best month</string>
+    <string name="season_review_section_top">Top harvests</string>
+    <string name="season_review_section_savings">Savings</string>
+    <string name="season_review_produced_value">Value of harvests</string>
+    <string name="season_review_purchases">Purchases</string>
+    <string name="season_review_savings">Savings</string>
+    <string name="season_review_section_garden">In the garden</string>
+    <string name="season_review_sowings">Sowings</string>
+    <string name="season_review_plantings">Plantings</string>
+    <string name="season_review_completed">Activities done</string>
+    <string name="season_review_germination">Germination rate</string>
+    <string name="season_review_section_new_plants">New plants</string>
+    <plurals name="season_review_harvest_count">
+        <item quantity="one">harvested in %d harvest</item>
+        <item quantity="other">harvested in %d harvests</item>
+    </plurals>
+    <plurals name="season_review_new_plants">
+        <item quantity="one">%d plant grown for the first time:</item>
+        <item quantity="other">%d plants grown for the first time:</item>
+    </plurals>
     <plurals name="series_summary">
         <item quantity="one">%1$d sowing, the last on %2$s</item>
         <item quantity="other">%1$d sowings, the last on %2$s</item>

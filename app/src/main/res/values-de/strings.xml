@@ -463,6 +463,33 @@
     <string name="series_edit_title">Aussaatserie</string>
     <string name="series_scope_following">Diese und die folgenden</string>
     <string name="series_scope_this_one">Nur diese</string>
+    <string name="season_review_title">Saisonbilanz</string>
+    <string name="season_review_headline">Mein Garten %1$d</string>
+    <string name="season_review_share">Bilanz teilen</string>
+    <string name="season_review_share_error">Die Bilanz konnte nicht geteilt werden</string>
+    <string name="season_review_empty">In diesem Jahr wurde noch nichts erfasst.</string>
+    <string name="season_review_vs_previous">%1$s gegenüber %2$d</string>
+    <string name="season_review_section_harvests">Ernten</string>
+    <string name="season_review_best_month">Bester Monat</string>
+    <string name="season_review_section_top">Beste Ernten</string>
+    <string name="season_review_section_savings">Ersparnis</string>
+    <string name="season_review_produced_value">Wert der Ernten</string>
+    <string name="season_review_purchases">Einkäufe</string>
+    <string name="season_review_savings">Ersparnis</string>
+    <string name="season_review_section_garden">Im Garten</string>
+    <string name="season_review_sowings">Aussaaten</string>
+    <string name="season_review_plantings">Pflanzungen</string>
+    <string name="season_review_completed">Erledigte Aktivitäten</string>
+    <string name="season_review_germination">Keimrate</string>
+    <string name="season_review_section_new_plants">Neue Pflanzen</string>
+    <plurals name="season_review_harvest_count">
+        <item quantity="one">geerntet in %d Ernte</item>
+        <item quantity="other">geerntet in %d Ernten</item>
+    </plurals>
+    <plurals name="season_review_new_plants">
+        <item quantity="one">%d Pflanze zum ersten Mal angebaut:</item>
+        <item quantity="other">%d Pflanzen zum ersten Mal angebaut:</item>
+    </plurals>
     <plurals name="series_summary">
         <item quantity="one">%1$d Aussaat, die letzte am %2$s</item>
         <item quantity="other">%1$d Aussaaten, die letzte am %2$s</item>

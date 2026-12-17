@@ -37,6 +37,15 @@
                     android:textColor="?attr/colorOnSurface" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/seasonReviewButton"
+                    style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/season_review_title"
+                    android:tooltipText="@string/season_review_title"
+                    app:icon="@drawable/ic_season_review" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/refreshButton"
                     style="@style/Widget.Material3.Button.IconButton"
                     android:layout_width="wrap_content"

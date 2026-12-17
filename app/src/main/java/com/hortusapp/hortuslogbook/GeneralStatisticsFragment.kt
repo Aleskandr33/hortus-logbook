@@ -202,6 +202,13 @@ class GeneralStatisticsFragment : Fragment() {
         binding.refreshButton.setOnClickListener {
             viewModel.refreshStatistics()
         }
+        // Bilan de saison (phase 10.8)
+        binding.seasonReviewButton.setOnClickListener {
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, SeasonReviewFragment.newInstance())
+                .addToBackStack(null)
+                .commit()
+        }
     }
 
     private fun updateLoadingState(isLoading: Boolean) {

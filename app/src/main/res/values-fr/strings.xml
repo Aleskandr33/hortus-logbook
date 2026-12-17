@@ -665,6 +665,35 @@
     <string name="series_edit_title">Série de semis</string>
     <string name="series_scope_following">Celle-ci et les suivantes</string>
     <string name="series_scope_this_one">Celle-ci seulement</string>
+    <string name="season_review_title">Bilan de saison</string>
+    <string name="season_review_headline">Mon jardin en %1$d</string>
+    <string name="season_review_share">Partager le bilan</string>
+    <string name="season_review_share_error">Impossible de partager le bilan</string>
+    <string name="season_review_empty">Rien n\'a encore été noté cette année.</string>
+    <string name="season_review_vs_previous">%1$s par rapport à %2$d</string>
+    <string name="season_review_section_harvests">Récoltes</string>
+    <string name="season_review_best_month">Meilleur mois</string>
+    <string name="season_review_section_top">Meilleures récoltes</string>
+    <string name="season_review_section_savings">Économies</string>
+    <string name="season_review_produced_value">Valeur des récoltes</string>
+    <string name="season_review_purchases">Achats</string>
+    <string name="season_review_savings">Économies</string>
+    <string name="season_review_section_garden">Au jardin</string>
+    <string name="season_review_sowings">Semis</string>
+    <string name="season_review_plantings">Plantations</string>
+    <string name="season_review_completed">Activités faites</string>
+    <string name="season_review_germination">Taux de germination</string>
+    <string name="season_review_section_new_plants">Nouvelles plantes</string>
+    <plurals name="season_review_harvest_count">
+        <item quantity="one">récoltés en %d récolte</item>
+        <item quantity="many">récoltés en %d récoltes</item>
+        <item quantity="other">récoltés en %d récoltes</item>
+    </plurals>
+    <plurals name="season_review_new_plants">
+        <item quantity="one">%d plante cultivée pour la première fois :</item>
+        <item quantity="many">%d plantes cultivées pour la première fois :</item>
+        <item quantity="other">%d plantes cultivées pour la première fois :</item>
+    </plurals>
     <plurals name="series_summary">
         <item quantity="one">%1$d semis, le dernier le %2$s</item>
         <item quantity="many">%1$d semis, le dernier le %2$s</item>
