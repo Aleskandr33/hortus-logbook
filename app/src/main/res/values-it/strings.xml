@@ -454,6 +454,17 @@
     <string name="seed_renewal_badge_empty">Esaurita</string>
     <string name="seed_renewal_badge_low">Scorta bassa</string>
     <string name="seed_renewal_badge_too_old">Troppo vecchi</string>
+    <string name="seed_origin_label">Origine</string>
+    <string name="seed_origin_unknown">Non specificata</string>
+    <string name="seed_origin_purchased">Acquistata</string>
+    <string name="seed_origin_home_saved">Mio raccolto</string>
+    <string name="seed_origin_exchanged">Scambio o dono</string>
+    <string name="seed_origin_source_hint">Provenienza</string>
+    <string name="seed_origin_source_helper">Vivaio, scambio di semi, orto d\'origine…</string>
+    <string name="seed_for_exchange">Disponibile per lo scambio</string>
+    <string name="seed_for_exchange_short">Da scambiare</string>
+    <string name="seed_exchange_title">Semi da scambiare</string>
+    <string name="seed_exchange_empty">Ancora nessun seme da scambiare. Attiva «Disponibile per lo scambio» su un seme.</string>
     <string name="germination_seeds_sown">Semi seminati</string>
     <string name="germination_emergence_date">Data di emergenza</string>
     <string name="germination_emerged_count">Piantine spuntate</string>

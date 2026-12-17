@@ -34,6 +34,11 @@ class SeedAdapter(
                 seedVarietyTextView.text = seed.variety
                 seedVarietyTextView.isVisible = !seed.variety.isNullOrEmpty()
 
+                // Origine (grainothèque)
+                val origin = SeedExchange.cardLabel(itemView.context, seed)
+                seedOriginTextView.isVisible = origin != null
+                seedOriginTextView.text = origin
+
                 // Badge « à renouveler »
                 val reason = SeedViability.renewalReason(seed, currentYear)
                 seedRenewalBadge.isVisible = reason != null

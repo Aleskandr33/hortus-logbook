@@ -46,7 +46,17 @@ data class Seed(
 
     // Niveau de stock (SeedStockLevel), null = non renseigné
     @ColumnInfo(name = "stock_level_key", defaultValue = "NULL")
-    val stockLevelKey: String? = null
+    val stockLevelKey: String? = null,
+
+    // Grainothèque : origine (SeedOrigin), provenance libre et disponibilité à l'échange
+    @ColumnInfo(name = "origin_key", defaultValue = "NULL")
+    val originKey: String? = null,
+
+    @ColumnInfo(name = "origin_source", defaultValue = "NULL")
+    val originSource: String? = null,
+
+    @ColumnInfo(name = "for_exchange", defaultValue = "0")
+    val forExchange: Boolean = false
 ) {
     val category: ProductCategory
         get() = ProductCategory.fromStorageKey(categoryKey)

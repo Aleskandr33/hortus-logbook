@@ -647,6 +647,17 @@
     <string name="seed_renewal_badge_empty">Épuisé</string>
     <string name="seed_renewal_badge_low">Stock bas</string>
     <string name="seed_renewal_badge_too_old">Trop vieilles</string>
+    <string name="seed_origin_label">Origine</string>
+    <string name="seed_origin_unknown">Non renseignée</string>
+    <string name="seed_origin_purchased">Achetée</string>
+    <string name="seed_origin_home_saved">Ma récolte</string>
+    <string name="seed_origin_exchanged">Échange ou don</string>
+    <string name="seed_origin_source_hint">Provenance</string>
+    <string name="seed_origin_source_helper">Grainetier, bourse aux graines, jardin d\'origine…</string>
+    <string name="seed_for_exchange">Disponible à l\'échange</string>
+    <string name="seed_for_exchange_short">À échanger</string>
+    <string name="seed_exchange_title">Graines à échanger</string>
+    <string name="seed_exchange_empty">Aucune graine à échanger pour l\'instant. Activez « Disponible à l\'échange » sur une graine.</string>
     <string name="germination_seeds_sown">Graines semées</string>
     <string name="germination_emergence_date">Date de levée</string>
     <string name="germination_emerged_count">Plants levés</string>

@@ -22,6 +22,7 @@ import com.hortusapp.hortuslogbook.databinding.DialogAddSeedBinding
 import com.hortusapp.hortuslogbook.constants.PeriodType
 import com.hortusapp.hortuslogbook.constants.HarvestCategory
 import com.hortusapp.hortuslogbook.constants.ProductCategory
+import com.hortusapp.hortuslogbook.constants.SeedOrigin
 import com.hortusapp.hortuslogbook.constants.SeedStockLevel
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
@@ -66,6 +67,7 @@ class SeedFormDialog(
 
         setupCategoryDropdown()
         setupStockFields()
+        setupOriginFields()
         setupPhotoManager()
         setupPhotoButton()
         setupScanButton()
@@ -123,6 +125,22 @@ class SeedFormDialog(
         binding.seedYearInput.doAfterTextChanged { updateViabilityHelper() }
         binding.nameInput.doAfterTextChanged { updateViabilityHelper() }
         updateViabilityHelper()
+    }
+
+    /** Grainothèque : origine, provenance libre et disponibilité à l'échange. */
+    private fun setupOriginFields() {
+        val origins: List<SeedOrigin?> = listOf(null) + SeedOrigin.entries
+        val labels = origins.map { it?.toLocalizedString(context) ?: context.getString(R.string.seed_origin_unknown) }
+        binding.originDropdown.setAdapter(ArrayAdapter(context, R.layout.list_item, labels))
+        val current = SeedOrigin.fromStorageKeyOrNull(existingSeed?.originKey)
+        binding.originDropdown.setText(labels[origins.indexOf(current)], false)
+        existingSeed?.originSource?.let { binding.originSourceInput.setText(it) }
+        binding.forExchangeSwitch.isChecked = existingSeed?.forExchange == true
+    }
+
+    private fun selectedOriginKey(): String? {
+        val text = binding.originDropdown.text.toString()
+        return SeedOrigin.entries.firstOrNull { it.toLocalizedString(context) == text }?.storageKey
     }
 
     private fun selectedStockLevelKey(): String? {
@@ -400,7 +418,10 @@ class SeedFormDialog(
             pricePerKg = pricePerKg,
             harvestCategoryKey = harvestCategoryField.storageKey,
             seedYear = enteredSeedYear(),
-            stockLevelKey = selectedStockLevelKey()
+            stockLevelKey = selectedStockLevelKey(),
+            originKey = selectedOriginKey(),
+            originSource = binding.originSourceInput.text?.toString()?.trim()?.takeIf { it.isNotEmpty() },
+            forExchange = binding.forExchangeSwitch.isChecked
         )
 
         onSeedCreated(Pair(seed, originalPhotoPath))

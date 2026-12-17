@@ -756,6 +756,15 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_28_29 = object : Migration(28, 29) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Grainothèque (phase 10.7)
+            db.execSQL("ALTER TABLE seeds ADD COLUMN origin_key TEXT DEFAULT NULL")
+            db.execSQL("ALTER TABLE seeds ADD COLUMN origin_source TEXT DEFAULT NULL")
+            db.execSQL("ALTER TABLE seeds ADD COLUMN for_exchange INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -783,6 +792,7 @@ object DatabaseMigrations {
         MIGRATION_24_25,
         MIGRATION_25_26,
         MIGRATION_26_27,
-        MIGRATION_27_28
+        MIGRATION_27_28,
+        MIGRATION_28_29
     )
 }

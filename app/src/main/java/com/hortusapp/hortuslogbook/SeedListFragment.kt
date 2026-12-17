@@ -78,6 +78,12 @@ class SeedListFragment : Fragment(R.layout.fragment_seed_list) {
                 SeedRenewal.showDialog(requireContext(), seeds)
             }
         }
+        // Graines à échanger (grainothèque), elles aussi sur toutes les graines
+        binding.exchangeButton.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                SeedExchange.showDialog(requireContext(), viewModel.getAllSeedsForExport())
+            }
+        }
     }
 
     override fun onResume() {

@@ -344,6 +344,23 @@ class GardenDatabaseMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate28To29_addsSeedOriginAndExchangeFlag() {
+        helper.createDatabase(testDbName, 28).apply {
+            execSQL("INSERT INTO seeds (id, name, category_key) VALUES (1, 'Tomate', 'VEGETABLE')")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(testDbName, 29, true, *migrations)
+        db.query("SELECT origin_key, origin_source, for_exchange FROM seeds WHERE id = 1").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertTrue(cursor.isNull(0))
+            assertTrue(cursor.isNull(1))
+            assertEquals("Pas à l'échange par défaut", 0, cursor.getInt(2))
+        }
+        db.close()
+    }
+
     /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat

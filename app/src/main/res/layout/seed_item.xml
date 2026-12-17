@@ -53,6 +53,19 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"/>
 
+            <!-- Grainothèque : origine, provenance, « À échanger » -->
+            <TextView
+                android:id="@+id/seedOriginTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?android:attr/textColorSecondary"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/seedNameTextView"/>
+
             <!-- Badge « à renouveler » (stock épuisé ou bas, graines trop vieilles) -->
             <TextView
                 android:id="@+id/seedRenewalBadge"
@@ -66,7 +79,7 @@
                 android:textColor="@color/seed_renewal_badge_text"
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/seedNameTextView"/>
+                app:layout_constraintTop_toBottomOf="@id/seedOriginTextView"/>
 
             <TextView
                 android:id="@+id/seedNotesTextView"

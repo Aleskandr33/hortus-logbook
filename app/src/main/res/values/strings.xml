@@ -489,6 +489,17 @@
     <string name="seed_renewal_badge_empty">Used up</string>
     <string name="seed_renewal_badge_low">Low stock</string>
     <string name="seed_renewal_badge_too_old">Too old</string>
+    <string name="seed_origin_label">Origin</string>
+    <string name="seed_origin_unknown">Not specified</string>
+    <string name="seed_origin_purchased">Bought</string>
+    <string name="seed_origin_home_saved">My harvest</string>
+    <string name="seed_origin_exchanged">Swap or gift</string>
+    <string name="seed_origin_source_hint">Source</string>
+    <string name="seed_origin_source_helper">Seed shop, seed swap, the garden they come from…</string>
+    <string name="seed_for_exchange">Available to swap</string>
+    <string name="seed_for_exchange_short">To swap</string>
+    <string name="seed_exchange_title">Seeds to swap</string>
+    <string name="seed_exchange_empty">No seeds to swap yet. Turn on “Available to swap” on a seed.</string>
     <string name="germination_seeds_sown">Seeds sown</string>
     <string name="germination_emergence_date">Emergence date</string>
     <string name="germination_emerged_count">Seedlings up</string>

@@ -445,6 +445,17 @@
     <string name="seed_renewal_badge_empty">Aufgebraucht</string>
     <string name="seed_renewal_badge_low">Wenig Vorrat</string>
     <string name="seed_renewal_badge_too_old">Zu alt</string>
+    <string name="seed_origin_label">Herkunft</string>
+    <string name="seed_origin_unknown">Nicht angegeben</string>
+    <string name="seed_origin_purchased">Gekauft</string>
+    <string name="seed_origin_home_saved">Eigene Ernte</string>
+    <string name="seed_origin_exchanged">Tausch oder Geschenk</string>
+    <string name="seed_origin_source_hint">Bezugsquelle</string>
+    <string name="seed_origin_source_helper">Saatguthändler, Saatgutbörse, Herkunftsgarten…</string>
+    <string name="seed_for_exchange">Zum Tausch verfügbar</string>
+    <string name="seed_for_exchange_short">Zum Tauschen</string>
+    <string name="seed_exchange_title">Saatgut zum Tauschen</string>
+    <string name="seed_exchange_empty">Noch kein Saatgut zum Tauschen. Aktivieren Sie „Zum Tausch verfügbar“ bei einem Samen.</string>
     <string name="germination_seeds_sown">Gesäte Samen</string>
     <string name="germination_emergence_date">Auflaufdatum</string>
     <string name="germination_emerged_count">Aufgelaufene Pflanzen</string>

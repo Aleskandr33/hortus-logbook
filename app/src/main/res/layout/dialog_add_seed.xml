@@ -375,6 +375,47 @@
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
+        <!-- Grainothèque : origine, provenance, échange -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/originInputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/seed_origin_label">
+
+            <AutoCompleteTextView
+                android:id="@+id/originDropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/originSourceInputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/seed_origin_source_hint"
+            app:helperText="@string/seed_origin_source_helper">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/originSourceInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLength="120"
+                android:imeOptions="actionNext" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/forExchangeSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/seed_for_exchange" />
+
         <!-- Prix au kg (marché) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/pricePerKgInputLayout"

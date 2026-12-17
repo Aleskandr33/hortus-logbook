@@ -485,6 +485,17 @@
     <string name="seed_renewal_badge_empty">Esgotado</string>
     <string name="seed_renewal_badge_low">Stock baixo</string>
     <string name="seed_renewal_badge_too_old">Demasiado velhas</string>
+    <string name="seed_origin_label">Origem</string>
+    <string name="seed_origin_unknown">Não indicada</string>
+    <string name="seed_origin_purchased">Comprada</string>
+    <string name="seed_origin_home_saved">Minha colheita</string>
+    <string name="seed_origin_exchanged">Troca ou oferta</string>
+    <string name="seed_origin_source_hint">Proveniência</string>
+    <string name="seed_origin_source_helper">Loja de sementes, feira de trocas, horta de origem…</string>
+    <string name="seed_for_exchange">Disponível para troca</string>
+    <string name="seed_for_exchange_short">Para trocar</string>
+    <string name="seed_exchange_title">Sementes para trocar</string>
+    <string name="seed_exchange_empty">Ainda não há sementes para trocar. Ative «Disponível para troca» numa semente.</string>
     <string name="germination_seeds_sown">Sementes semeadas</string>
     <string name="germination_emergence_date">Data de emergência</string>
     <string name="germination_emerged_count">Plântulas nascidas</string>
