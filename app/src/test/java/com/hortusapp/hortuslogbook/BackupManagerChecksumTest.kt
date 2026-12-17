@@ -42,6 +42,27 @@ class BackupManagerChecksumTest {
     }
 
     @Test
+    fun checksum_withoutProblems_unchangedByTheNewField() {
+        // Une sauvegarde sans maladies ni ravageurs garde le même checksum qu'avant la 1.6.0
+        val backup = createMinimalBackup()
+        val before = MessageDigest.getInstance("SHA-256").run {
+            update("version:${backup.version}".toByteArray())
+            update("timestamp:${backup.timestamp}".toByteArray())
+            listOf(
+                json.encodeToString(backup.activities), json.encodeToString(backup.seeds),
+                json.encodeToString(backup.perennials), json.encodeToString(backup.notes),
+                json.encodeToString(backup.activitySeedAssociations), json.encodeToString(backup.activityPerennialAssociations),
+                json.encodeToString(backup.gardenPlans), json.encodeToString(backup.gardenPlots),
+                json.encodeToString(backup.plantPlacements)
+            ).forEach { update(it.toByteArray()) }
+            digest().joinToString("") { "%02x".format(it) }
+        }
+        val validator = BackupValidator(json)
+        assertEquals(before, validator.computeChecksum(backup))
+        assertNotEquals(before, validator.computeChecksum(backup.copy(plantProblems = listOf(PlantProblem(problemKey = "APHIDS", date = 1L)))))
+    }
+
+    @Test
     fun checksum_isConsistentForSameData() {
         val backup = createMinimalBackup()
         val checksum1 = computeChecksum(backup)

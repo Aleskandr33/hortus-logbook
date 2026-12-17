@@ -386,6 +386,25 @@ class GardenDatabaseMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate30To31_createsEmptyProblemJournal() {
+        helper.createDatabase(testDbName, 30).close()
+
+        val db = helper.runMigrationsAndValidate(testDbName, 31, true, *migrations)
+        db.execSQL("INSERT INTO plant_problems (problem_key, date) VALUES ('APHIDS', 1700000000000)")
+        db.query("SELECT seed_ids, perennial_ids, garden_plot_id, treatment, outcome_key, notes, custom_name FROM plant_problems").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("[]", cursor.getString(0))
+            assertEquals("[]", cursor.getString(1))
+            assertTrue(cursor.isNull(2))
+            assertEquals("", cursor.getString(3))
+            assertEquals("ONGOING", cursor.getString(4))
+            assertEquals("", cursor.getString(5))
+            assertTrue(cursor.isNull(6))
+        }
+        db.close()
+    }
+
     /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat

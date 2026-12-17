@@ -27,6 +27,10 @@ class BackupValidator(private val json: Json) {
         digest.update(json.encodeToString(backup.gardenPlans).toByteArray(Charsets.UTF_8))
         digest.update(json.encodeToString(backup.gardenPlots).toByteArray(Charsets.UTF_8))
         digest.update(json.encodeToString(backup.plantPlacements).toByteArray(Charsets.UTF_8))
+        // Ajouté en 1.6.0 : seulement s'il y en a, pour que les sauvegardes antérieures restent valides
+        if (backup.plantProblems.isNotEmpty()) {
+            digest.update(json.encodeToString(backup.plantProblems).toByteArray(Charsets.UTF_8))
+        }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 

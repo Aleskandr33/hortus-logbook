@@ -77,6 +77,7 @@
     <!-- Garden Assistant type colors (for strip and dashboard) -->
     <color name="companion_planting_type_color">#66BB6A</color>
     <color name="rotation_type_color">#FF7043</color>
+    <color name="problems_type_color">#AB47BC</color>
 
     <!-- Couleurs du plan de jardin -->
     <color name="garden_plan_background">#F5F5F5</color>

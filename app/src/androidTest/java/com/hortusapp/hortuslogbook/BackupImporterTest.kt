@@ -51,6 +51,7 @@ class BackupImporterTest {
             Perennial(id = 30, name = "Pommier", typeKey = "TREE", periods = emptyList(), syncToCalendar = false)
         ),
         notes = listOf(Note(id = 40, title = "Note", content = "Contenu")),
+        plantProblems = listOf(PlantProblem(id = 70, problemKey = "APHIDS", seedIds = listOf(20))),
         activitySeedAssociations = listOf(ActivitySeedAssociation(activityId = 10, seedId = 20)),
         activityPerennialAssociations = listOf(ActivityPerennialAssociation(activityId = 11, perennialId = 30)),
         gardenPlans = listOf(GardenPlan(id = 50, name = "Jardin", widthCm = 500, heightCm = 300)),
@@ -90,6 +91,7 @@ class BackupImporterTest {
         assertEquals(1, associations.getAllActivityPerennialAssociations().first().size)
         assertEquals(1, database.gardenPlanDao().getAllGardenPlans().first().size)
         assertEquals(1, database.plantPlacementDao().getAllPlacements().first().size)
+        assertEquals(listOf(20), database.plantProblemDao().getAllProblems().first().single().seedIds)
     }
 
     @Test
@@ -134,6 +136,10 @@ class BackupImporterTest {
             notes = listOf(
                 Note(id = 40, title = "Note", content = "Contenu", photoPath = "/p.jpg",
                     seedIds = listOf(20), perennialIds = listOf(30), gardenPlotId = 60)
+            ),
+            plantProblems = listOf(
+                PlantProblem(id = 70, problemKey = "DOWNY_MILDEW", date = 1_700_200_000_000,
+                    seedIds = listOf(20), perennialIds = listOf(30), gardenPlotId = 60, treatment = "Bouillie bordelaise")
             )
         )
         importer.mergeBackupInTransaction(backup)
@@ -172,6 +178,13 @@ class BackupImporterTest {
         assertEquals(listOf(pommier.id), note.perennialIds)
         assertEquals(verger.id, note.gardenPlotId)
 
+        // Problème : mêmes liens que la note
+        val problem = database.plantProblemDao().getAllProblems().first().single()
+        assertEquals(listOf(tomateId), problem.seedIds)
+        assertEquals(listOf(pommier.id), problem.perennialIds)
+        assertEquals(verger.id, problem.gardenPlotId)
+        assertEquals("Bouillie bordelaise", problem.treatment)
+
         // Emplacement dans la bonne parcelle, avec la bonne vivace
         val placement = database.plantPlacementDao().getAllPlacements().first().single()
         assertEquals(verger.id, placement.gardenPlotId)
@@ -183,6 +196,7 @@ class BackupImporterTest {
         assertEquals(2, database.seedDao().getAllSeeds().first().size)
         assertEquals(1, database.perennialDao().getAllPerennials().first().size)
         assertEquals(1, database.noteDao().getAllNotes().first().size)
+        assertEquals(1, database.plantProblemDao().getAllProblems().first().size)
         assertEquals(2, database.gardenPlotDao().getAllPlots().first().size)
         assertEquals(1, database.plantPlacementDao().getAllPlacements().first().size)
         assertEquals(1, database.activityPlantAssociationDao().getAllActivitySeedAssociations().first().size)

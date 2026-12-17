@@ -28,6 +28,8 @@ class BackupManager(
         val gardenPlans: List<GardenPlan> = emptyList(),
         val gardenPlots: List<GardenPlot> = emptyList(),
         val plantPlacements: List<PlantPlacement> = emptyList(),
+        // Journal des maladies et ravageurs (phase 10.5) ; absent des anciennes sauvegardes
+        val plantProblems: List<PlantProblem> = emptyList(),
         val checksum: String? = null
     )
 

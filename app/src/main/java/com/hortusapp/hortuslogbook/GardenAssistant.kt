@@ -23,7 +23,8 @@ class GardenAssistant(
     private val perennialRepository: PerennialRepository,
     private val gardenActivityDao: GardenActivityDao,
     private val activityPlantAssociationDao: ActivityPlantAssociationDao,
-    private val gardenPlotDao: GardenPlotDao
+    private val gardenPlotDao: GardenPlotDao,
+    private val plantProblemDao: PlantProblemDao
 ) {
     // Initialize companion planting service
     private val companionPlantingService = CompanionPlantingService(context)
@@ -54,7 +55,7 @@ class GardenAssistant(
     enum class AdvicePriority { LOW, MEDIUM, HIGH }
     
     enum class AdviceType { 
-        SOWING, PLANTING, FLOWERING, HARVEST, PRUNING, MULTIPLICATION, COMPANION_PLANTING, ROTATION
+        SOWING, PLANTING, FLOWERING, HARVEST, PRUNING, MULTIPLICATION, COMPANION_PLANTING, ROTATION, PROBLEMS
     }
     
     /**
@@ -76,8 +77,44 @@ class GardenAssistant(
         advice.addAll(getMultiplicationAdvice(today))
         advice.addAll(getCompanionPlantingAdvice())
         advice.addAll(getRotationAdvice())
+        advice.addAll(getProblemAdvice(today))
 
         return advice.sortedByDescending { it.priority }
+    }
+
+    /**
+     * Maladies et ravageurs (phase 10.5) : un problème noté au moins deux années sur la même
+     * plante ou parcelle, dont la période habituelle arrive dans les 3 semaines.
+     */
+    private suspend fun getProblemAdvice(today: LocalDate): List<AdviceItem> {
+        val problems = plantProblemDao.getAllProblems().first()
+        if (problems.isEmpty()) return emptyList()
+        val seeds = seedRepository.getAllSeeds().first()
+        val perennials = perennialRepository.getAllPerennials().first()
+        val plots = gardenPlotDao.getAllPlots().first()
+
+        // Une carte par problème et par date habituelle, avec toutes les plantes et parcelles concernées
+        return PlantProblemStats.upcoming(problems, today)
+            .groupBy { it.problem to it.nextTypicalDate(today) }
+            .mapNotNull { (key, recurrences) ->
+                val subjects = recurrences.mapNotNull { recurrence ->
+                    PlantProblemText.subjectName(recurrence.subject, seeds, perennials, plots)
+                }.distinct().sorted()
+                if (subjects.isEmpty()) return@mapNotNull null
+                val maxYears = recurrences.maxOf { it.years.size }
+                AdviceItem(
+                    title = context.getString(
+                        R.string.advice_problem_title,
+                        PlantProblemText.name(context, recurrences.first()),
+                        PlantProblemText.dayAndMonth(key.second)
+                    ),
+                    description = context.resources.getQuantityString(R.plurals.advice_problem_desc, maxYears, maxYears),
+                    priority = AdvicePriority.MEDIUM,
+                    type = AdviceType.PROBLEMS,
+                    plants = subjects.map { PlantInfo(it) },
+                    isGroupedPlantActivity = true
+                )
+            }
     }
 
     /**

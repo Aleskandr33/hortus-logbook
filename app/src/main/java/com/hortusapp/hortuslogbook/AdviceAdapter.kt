@@ -281,6 +281,7 @@ fun getTypeColor(context: android.content.Context, type: GardenAssistant.AdviceT
         GardenAssistant.AdviceType.MULTIPLICATION -> R.color.multiplication_chip_color
         GardenAssistant.AdviceType.COMPANION_PLANTING -> R.color.companion_planting_type_color
         GardenAssistant.AdviceType.ROTATION -> R.color.rotation_type_color
+        GardenAssistant.AdviceType.PROBLEMS -> R.color.problems_type_color
     }
     return ContextCompat.getColor(context, colorRes)
 }

@@ -19,9 +19,10 @@ import java.util.concurrent.TimeUnit
         ActivityPerennialAssociation::class,
         GardenPlan::class,
         GardenPlot::class,
-        PlantPlacement::class
+        PlantPlacement::class,
+        PlantProblem::class
                ],
-    version = 30,
+    version = 31,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -34,6 +35,7 @@ abstract class GardenDatabase : RoomDatabase() {
     abstract fun gardenPlanDao(): GardenPlanDao
     abstract fun gardenPlotDao(): GardenPlotDao
     abstract fun plantPlacementDao(): PlantPlacementDao
+    abstract fun plantProblemDao(): PlantProblemDao
 
     companion object {
         private const val DATABASE_NAME = "garden_database"

@@ -12,6 +12,7 @@ import com.hortusapp.hortuslogbook.GardenActivityDao
 import com.hortusapp.hortuslogbook.GardenAssistant
 import com.hortusapp.hortuslogbook.GardenDatabase
 import com.hortusapp.hortuslogbook.GardenPlotDao
+import com.hortusapp.hortuslogbook.PlantProblemDao
 import com.hortusapp.hortuslogbook.GardenRepository
 import com.hortusapp.hortuslogbook.PerennialRepository
 import com.hortusapp.hortuslogbook.PlantIdentificationService
@@ -121,9 +122,10 @@ object AppModule {
         perennialRepository: PerennialRepository,
         gardenActivityDao: GardenActivityDao,
         activityPlantAssociationDao: ActivityPlantAssociationDao,
-        gardenPlotDao: GardenPlotDao
+        gardenPlotDao: GardenPlotDao,
+        plantProblemDao: PlantProblemDao
     ): GardenAssistant =
-        GardenAssistant(context, gardenRepository, seedRepository, perennialRepository, gardenActivityDao, activityPlantAssociationDao, gardenPlotDao)
+        GardenAssistant(context, gardenRepository, seedRepository, perennialRepository, gardenActivityDao, activityPlantAssociationDao, gardenPlotDao, plantProblemDao)
 
     @Provides
     @Singleton

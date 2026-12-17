@@ -158,6 +158,9 @@ class SelectiveBackupDialog : DialogFragment() {
                         runCatching { flow.first().size }.getOrElse { 0 }
                     }
                 categoryCounts[BackupDataCategory.ASSOCIATIONS] = seedAssociations + perennialAssociations
+
+                categoryCounts[BackupDataCategory.PLANT_PROBLEMS] =
+                    runCatching { database.plantProblemDao().getAllProblems().first().size }.getOrElse { 0 }
                 
                 // Mettre à jour l'affichage sur le thread principal
                 updateCategoriesDisplay()

@@ -10,7 +10,8 @@ enum class BackupDataCategory(val stringRes: Int, val isEssential: Boolean = fal
     GARDEN_PLANS(R.string.backup_category_garden_plans),
     GARDEN_PLOTS(R.string.backup_category_garden_plots),
     PLANT_PLACEMENTS(R.string.backup_category_plant_placements),
-    ASSOCIATIONS(R.string.backup_category_associations);
+    ASSOCIATIONS(R.string.backup_category_associations),
+    PLANT_PROBLEMS(R.string.problem_menu_title);
 
     fun getDisplayName(context: Context): String {
         return context.getString(stringRes)

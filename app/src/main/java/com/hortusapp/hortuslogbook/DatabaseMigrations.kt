@@ -774,6 +774,25 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_30_31 = object : Migration(30, 31) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Journal des maladies et ravageurs (phase 10.5)
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `plant_problems` (" +
+                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`problem_key` TEXT NOT NULL, " +
+                    "`custom_name` TEXT DEFAULT NULL, " +
+                    "`date` INTEGER NOT NULL, " +
+                    "`seed_ids` TEXT NOT NULL DEFAULT '[]', " +
+                    "`perennial_ids` TEXT NOT NULL DEFAULT '[]', " +
+                    "`garden_plot_id` INTEGER DEFAULT NULL, " +
+                    "`treatment` TEXT NOT NULL DEFAULT '', " +
+                    "`outcome_key` TEXT NOT NULL DEFAULT 'ONGOING', " +
+                    "`notes` TEXT NOT NULL DEFAULT '')"
+            )
+        }
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -803,6 +822,7 @@ object DatabaseMigrations {
         MIGRATION_26_27,
         MIGRATION_27_28,
         MIGRATION_28_29,
-        MIGRATION_29_30
+        MIGRATION_29_30,
+        MIGRATION_30_31
     )
 }

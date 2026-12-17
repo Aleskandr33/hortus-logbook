@@ -78,7 +78,8 @@ class BackupExporter(
             activityPerennialAssociations = activityPerennialAssociations,
             gardenPlans = gardenPlans,
             gardenPlots = gardenPlots,
-            plantPlacements = plantPlacements
+            plantPlacements = plantPlacements,
+            plantProblems = database.plantProblemDao().getAllProblems().first()
         )
     }
 
@@ -136,6 +137,9 @@ class BackupExporter(
                     Log.e("BackupManager", "Erreur lors de la récupération des placements de plantes", e)
                     emptyList()
                 }
+            } else emptyList(),
+            plantProblems = if (BackupDataCategory.PLANT_PROBLEMS in selectedCategories) {
+                database.plantProblemDao().getAllProblems().first()
             } else emptyList()
         )
     }
@@ -190,6 +194,8 @@ class BackupExporter(
         writer.write(json.encodeToString(backup.gardenPlots))
         writer.write(",\"plantPlacements\":")
         writer.write(json.encodeToString(backup.plantPlacements))
+        writer.write(",\"plantProblems\":")
+        writer.write(json.encodeToString(backup.plantProblems))
         writer.write(",\"checksum\":")
         writer.write(json.encodeToString(backup.checksum))
         writer.write("}")
@@ -246,7 +252,8 @@ class BackupExporter(
             activityPerennialAssociations = activityPerennialAssociations,
             gardenPlans = gardenPlans,
             gardenPlots = gardenPlots,
-            plantPlacements = plantPlacements
+            plantPlacements = plantPlacements,
+            plantProblems = database.plantProblemDao().getAllProblems().first()
         )
     }
 
@@ -304,6 +311,9 @@ class BackupExporter(
                     Log.e("BackupManager", "Erreur lors de la récupération des placements de plantes", e)
                     emptyList()
                 }
+            } else emptyList(),
+            plantProblems = if (BackupDataCategory.PLANT_PROBLEMS in selectedCategories) {
+                database.plantProblemDao().getAllProblems().first()
             } else emptyList()
         )
     }

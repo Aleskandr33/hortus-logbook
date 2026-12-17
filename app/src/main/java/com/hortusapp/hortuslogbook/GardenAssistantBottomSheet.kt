@@ -42,7 +42,8 @@ class GardenAssistantBottomSheet(
         GardenAssistant.AdviceType.PRUNING to 5,
         GardenAssistant.AdviceType.MULTIPLICATION to 6,
         GardenAssistant.AdviceType.COMPANION_PLANTING to 7,
-        GardenAssistant.AdviceType.ROTATION to 8
+        GardenAssistant.AdviceType.ROTATION to 8,
+        GardenAssistant.AdviceType.PROBLEMS to 9
     )
 
     fun show() {
@@ -88,6 +89,7 @@ class GardenAssistantBottomSheet(
             addTab(newTab().setText(R.string.assistant_tab_multiplication).setTag(GardenAssistant.AdviceType.MULTIPLICATION))
             addTab(newTab().setText(R.string.companion_planting).setTag(GardenAssistant.AdviceType.COMPANION_PLANTING))
             addTab(newTab().setText(R.string.assistant_tab_rotation).setTag(GardenAssistant.AdviceType.ROTATION))
+            addTab(newTab().setText(R.string.assistant_tab_problems).setTag(GardenAssistant.AdviceType.PROBLEMS))
 
             addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
                 override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -279,6 +281,7 @@ class GardenAssistantBottomSheet(
             GardenAssistant.AdviceType.MULTIPLICATION -> context.getString(R.string.assistant_tab_multiplication)
             GardenAssistant.AdviceType.COMPANION_PLANTING -> context.getString(R.string.companion_planting)
             GardenAssistant.AdviceType.ROTATION -> context.getString(R.string.assistant_tab_rotation)
+            GardenAssistant.AdviceType.PROBLEMS -> context.getString(R.string.assistant_tab_problems)
         }
     }
 }

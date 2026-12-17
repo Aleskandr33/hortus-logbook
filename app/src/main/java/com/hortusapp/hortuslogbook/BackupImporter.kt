@@ -107,7 +107,7 @@ class BackupImporter(
             listOf(
                 "plant_placements", "garden_plots", "garden_plans",
                 "activity_seed_associations", "activity_perennial_associations",
-                "notes", "activities", "seeds", "perennials"
+                "notes", "plant_problems", "activities", "seeds", "perennials"
             ).forEach { table -> db.execSQL("DELETE FROM $table") }
 
             backupData.gardenPlans.forEach { database.gardenPlanDao().insertGardenPlan(it) }
@@ -123,6 +123,7 @@ class BackupImporter(
                 database.activityPlantAssociationDao().insertActivityPerennialAssociation(it)
             }
             backupData.plantPlacements.forEach { database.plantPlacementDao().insertPlacement(it) }
+            backupData.plantProblems.forEach { database.plantProblemDao().insertProblem(it) }
         }
     }
 
@@ -160,6 +161,7 @@ class BackupImporter(
         val existingActivities = database.gardenActivityDao().getAllActivities().first()
         val existingNotes = database.noteDao().getAllNotes().first()
         val existingPlacements = database.plantPlacementDao().getAllPlacements().first()
+        val existingProblems = database.plantProblemDao().getAllProblems().first()
         val associationDao = database.activityPlantAssociationDao()
         val seedLinks = associationDao.getAllActivitySeedAssociations().first()
             .map { it.activityId to it.seedId }.toMutableSet()
@@ -180,6 +182,7 @@ class BackupImporter(
         fun activityKey(a: GardenActivity) = listOf(a.typeKey, a.date, a.description, a.quantity, a.plantsCount, a.cost)
         fun noteKey(n: Note) = listOf(n.title, n.date, n.content)
         fun placementKey(p: PlantPlacement) = listOf(p.gardenPlotId, p.name, p.xPosition, p.yPosition)
+        fun problemKey(p: PlantProblem) = listOf(p.problemKey, p.customName, p.date)
 
         database.withTransaction {
             // 1. Plans (reconnus par leur nom)
@@ -232,6 +235,19 @@ class BackupImporter(
                         seedIds = note.seedIds.mapNotNull { seedIds[it] }.distinct(),
                         perennialIds = note.perennialIds.mapNotNull { perennialIds[it] }.distinct(),
                         gardenPlotId = note.gardenPlotId?.let { plotIds[it] }
+                    )
+                )
+            }
+
+            // 5 bis. Maladies et ravageurs, mêmes liens que les notes
+            val existingProblemKeys = existingProblems.map { problemKey(it) }.toSet()
+            backupData.plantProblems.filter { problemKey(it) !in existingProblemKeys }.forEach { problem ->
+                database.plantProblemDao().insertProblem(
+                    problem.copy(
+                        id = 0,
+                        seedIds = problem.seedIds.mapNotNull { seedIds[it] }.distinct(),
+                        perennialIds = problem.perennialIds.mapNotNull { perennialIds[it] }.distinct(),
+                        gardenPlotId = problem.gardenPlotId?.let { plotIds[it] }
                     )
                 )
             }

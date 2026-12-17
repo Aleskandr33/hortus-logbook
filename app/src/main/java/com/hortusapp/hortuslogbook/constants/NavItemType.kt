@@ -14,6 +14,7 @@ enum class NavItemType : EnumWithLocalizedString {
     ASSISTANT,
     GARDEN_PLAN,
     GENERAL_STATISTICS,
+    PLANT_PROBLEMS,
     EDIT_NAV; // Élément spécial pour l'édition
 
     override val storageKey: String
@@ -31,6 +32,7 @@ enum class NavItemType : EnumWithLocalizedString {
             ASSISTANT -> R.string.garden_assistant_menu_title
             GARDEN_PLAN -> R.string.garden_plan_menu_title
             GENERAL_STATISTICS -> R.string.general_statistics_menu_title
+            PLANT_PROBLEMS -> R.string.problem_menu_title
             EDIT_NAV -> R.string.edit_nav_title
         })
     }
@@ -56,6 +58,7 @@ enum class NavItemType : EnumWithLocalizedString {
             ASSISTANT to R.drawable.assistant,
             GARDEN_PLAN to R.drawable.plan,
             GENERAL_STATISTICS to R.drawable.statistiques2,
+            PLANT_PROBLEMS to R.drawable.ic_plant_problems,
             EDIT_NAV to R.drawable.edition
         )
     }

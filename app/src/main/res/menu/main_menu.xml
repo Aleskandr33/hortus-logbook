@@ -51,6 +51,11 @@
         android:orderInCategory="10"/>
 
     <item
+        android:id="@+id/menu_plant_problems"
+        android:title="@string/problem_menu_title"
+        android:orderInCategory="10"/>
+
+    <item
         android:id="@+id/menu_settings"
         android:title="@string/settings_menu_title"
         android:orderInCategory="11"/>

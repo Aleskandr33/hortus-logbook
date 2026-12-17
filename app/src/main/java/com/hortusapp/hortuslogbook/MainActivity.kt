@@ -242,6 +242,7 @@ class MainActivity : AppCompatActivity() {
             }
             NavItemType.GARDEN_PLAN -> navigateTo(GardenPlanFragment())
             NavItemType.GENERAL_STATISTICS -> navigateTo(GeneralStatisticsFragment.newInstance())
+            NavItemType.PLANT_PROBLEMS -> navigateTo(PlantProblemsFragment())
             else -> Log.w("MainActivity", "Action non définie pour ${navItemType.name}")
         }
     }
@@ -321,7 +322,8 @@ class MainActivity : AppCompatActivity() {
         R.id.menu_notes to NavItemType.NOTES,
         R.id.menu_assistant to NavItemType.ASSISTANT,
         R.id.menu_garden_plan to NavItemType.GARDEN_PLAN,
-        R.id.menu_statistics to NavItemType.GENERAL_STATISTICS
+        R.id.menu_statistics to NavItemType.GENERAL_STATISTICS,
+        R.id.menu_plant_problems to NavItemType.PLANT_PROBLEMS
     )
 
     private fun showPopupMenu(view: View) {
