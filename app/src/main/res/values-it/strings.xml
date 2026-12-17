@@ -591,16 +591,6 @@
     <string name="apply">Applica</string>
     <string name="error_select_activity_type">Seleziona un tipo di attività</string>
     <string name="error_select_multiplication_method">Seleziona un metodo di moltiplicazione</string>
-    <string name="backup_existing_data">Dati esistenti: Semi=%1$d, Attività=%2$d, Perenni=%3$d, Note=%4$d</string>
-    <string name="backup_import_data">Dati da importare: Attività=%1$d, Semi=%2$d, Perenni=%3$d, Note=%4$d</string>
-    <string name="backup_activities_inserted">Attività inserite: %1$d</string>
-    <string name="backup_seeds_inserted">Semi inseriti: %1$d</string>
-    <string name="backup_perennials_inserted">Perenni inserite: %1$d</string>
-    <string name="backup_notes_inserted">Note inserite: %1$d</string>
-    <string name="backup_garden_plans_inserted">Piani giardino inseriti: %1$d</string>
-    <string name="backup_garden_plots_inserted">Parcelle inserite: %1$d</string>
-    <string name="backup_plant_placements_inserted">Posizionamenti piante inseriti: %1$d</string>
-    <string name="backup_garden_data_info">Dati giardino esistenti: Piani=%1$d, Parcelle=%2$d, Posizionamenti=%3$d | Da importare: Piani=%4$d, Parcelle=%5$d, Posizionamenti=%6$d</string>
     <string name="backup_merge_success">Unione completata con successo</string>
     <string name="backup_merge_error">Errore durante l\'unione</string>
     <string name="harvests_filename">raccolti_%1$d_%2$d.pdf</string>

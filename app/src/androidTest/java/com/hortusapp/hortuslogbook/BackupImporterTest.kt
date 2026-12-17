@@ -14,7 +14,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Tests de la restauration complète d'une sauvegarde (remplacement des données).
+ * Tests de la restauration complète d'une sauvegarde (remplacement des données)
+ * et de la fusion avec les données existantes.
  */
 @RunWith(AndroidJUnit4::class)
 class BackupImporterTest {
@@ -107,5 +108,83 @@ class BackupImporterTest {
         assertEquals(listOf("Ancienne graine"), database.seedDao().getAllSeeds().first().map { it.name })
         assertEquals(listOf("Ancienne note"), database.noteDao().getAllNotes().first().map { it.title })
         assertTrue(database.gardenActivityDao().getAllActivities().first().isEmpty())
+    }
+
+    /**
+     * Fusion dans une base déjà remplie dont les identifiants recouvrent ceux de la sauvegarde :
+     * chaque lien doit suivre le nouvel identifiant, jamais l'ancien.
+     */
+    @Test
+    fun merge_remapsEveryLinkToTheNewIds_andDoesNotDuplicateOnSecondMerge() = runBlocking {
+        // Données locales avec les mêmes identifiants que la sauvegarde
+        database.gardenPlanDao().insertGardenPlan(GardenPlan(id = 50, name = "Potager", widthCm = 500, heightCm = 300))
+        database.gardenPlotDao().insertPlot(
+            GardenPlot(id = 60, gardenPlanId = 50, name = "Serre", shapeKey = "RECTANGLE",
+                xPosition = 0f, yPosition = 0f, widthCm = 200, heightCm = 100)
+        )
+        database.seedDao().insertSeed(Seed(id = 20, name = "Courgette", categoryKey = "VEGETABLE", periods = emptyList()))
+        database.seedDao().insertSeed(Seed(id = 21, name = "Tomate", categoryKey = "VEGETABLE", periods = emptyList()))
+        database.gardenActivityDao().insertActivity(
+            GardenActivity(id = 10, typeKey = "WATERING", date = 1_600_000_000_000, description = "Arrosage")
+        )
+
+        val base = fullBackup()
+        val backup = base.copy(
+            activities = base.activities.map { if (it.id == 10L) it.copy(gardenPlotId = 60, calendarEventId = 99) else it },
+            notes = listOf(
+                Note(id = 40, title = "Note", content = "Contenu", photoPath = "/p.jpg",
+                    seedIds = listOf(20), perennialIds = listOf(30), gardenPlotId = 60)
+            )
+        )
+        importer.mergeBackupInTransaction(backup)
+
+        val plans = database.gardenPlanDao().getAllGardenPlans().first()
+        val jardin = plans.single { it.name == "Jardin" }
+        val verger = database.gardenPlotDao().getAllPlots().first().single { it.name == "Verger" }
+        val seeds = database.seedDao().getAllSeeds().first()
+        val pommier = database.perennialDao().getAllPerennials().first().single()
+        val activities = database.gardenActivityDao().getAllActivities().first()
+        val plantation = activities.single { it.description == "Plantation" }
+        val recolte = activities.single { it.description == "Récolte" }
+        val seedLinks = database.activityPlantAssociationDao().getAllActivitySeedAssociations().first()
+        val perennialLinks = database.activityPlantAssociationDao().getAllActivityPerennialAssociations().first()
+
+        // Plan et parcelle de la sauvegarde ajoutés, rattachés entre eux
+        assertEquals(2, plans.size)
+        assertEquals(jardin.id, verger.gardenPlanId)
+        // « Tomate » reconnue : pas de doublon
+        assertEquals(listOf("Courgette", "Tomate"), seeds.map { it.name }.sorted())
+        val tomateId = seeds.single { it.name == "Tomate" }.id
+        assertEquals(21, tomateId)
+
+        // Activité de la sauvegarde : nouvel identifiant, parcelle suivie, agenda d'origine oublié
+        assertNotEquals(10L, plantation.id)
+        assertEquals(verger.id.toLong(), plantation.gardenPlotId)
+        assertNull(plantation.calendarEventId)
+
+        // Liens refaits vers les bons éléments ; l'« Arrosage » local (id 10) n'a rien reçu
+        assertEquals(setOf(plantation.id to tomateId), seedLinks.map { it.activityId to it.seedId }.toSet())
+        assertEquals(setOf(recolte.id to pommier.id), perennialLinks.map { it.activityId to it.perennialId }.toSet())
+
+        // Note : plantes et parcelle suivies
+        val note = database.noteDao().getAllNotes().first().single()
+        assertEquals(listOf(tomateId), note.seedIds)
+        assertEquals(listOf(pommier.id), note.perennialIds)
+        assertEquals(verger.id, note.gardenPlotId)
+
+        // Emplacement dans la bonne parcelle, avec la bonne vivace
+        val placement = database.plantPlacementDao().getAllPlacements().first().single()
+        assertEquals(verger.id, placement.gardenPlotId)
+        assertEquals(pommier.id, placement.perennialId)
+
+        // Deuxième fusion de la même sauvegarde : rien n'est dupliqué
+        importer.mergeBackupInTransaction(backup)
+        assertEquals(3, database.gardenActivityDao().getAllActivities().first().size)
+        assertEquals(2, database.seedDao().getAllSeeds().first().size)
+        assertEquals(1, database.perennialDao().getAllPerennials().first().size)
+        assertEquals(1, database.noteDao().getAllNotes().first().size)
+        assertEquals(2, database.gardenPlotDao().getAllPlots().first().size)
+        assertEquals(1, database.plantPlacementDao().getAllPlacements().first().size)
+        assertEquals(1, database.activityPlantAssociationDao().getAllActivitySeedAssociations().first().size)
     }
 }

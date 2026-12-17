@@ -128,260 +128,150 @@ class BackupImporter(
 
     private suspend fun mergeBackup(backupData: BackupManager.BackupData): ImportResult = withContext(Dispatchers.IO) {
         try {
-            val warnings = mutableListOf<String>()
-            // Récupérer les données existantes
-            val existingSeeds = database.seedDao().getAllSeeds().first()
-            val existingPerennials = database.perennialDao().getAllPerennials().first()
-            val existingActivities = database.gardenActivityDao().getAllActivities().first()
-            val existingNotes = database.noteDao().getAllNotes().first()
-
-            // Récupérer les associations existantes
-            val existingSeedAssociations = database.activityPlantAssociationDao().getAllActivitySeedAssociations().first()
-            val existingPerennialAssociations = database.activityPlantAssociationDao().getAllActivityPerennialAssociations().first()
-
-            // Récupérer les données de plans existantes
-            val existingGardenPlans = database.gardenPlanDao().getAllGardenPlans().first()
-            val existingGardenPlots = database.gardenPlotDao().getAllPlots().first()
-            val existingPlantPlacements = database.plantPlacementDao().getAllPlacements().first()
-
-            Log.d("BackupManager", context.getString(R.string.backup_existing_data,
-                existingSeeds.size, existingActivities.size, existingPerennials.size, existingNotes.size))
-            Log.d("BackupManager", context.getString(R.string.backup_import_data,
-                backupData.activities.size, backupData.seeds.size, backupData.perennials.size, backupData.notes.size))
-            Log.d("BackupManager", "Associations existantes : seeds=${existingSeedAssociations.size}, perennials=${existingPerennialAssociations.size}")
-            Log.d("BackupManager", "Associations à importer : seeds=${backupData.activitySeedAssociations.size}, perennials=${backupData.activityPerennialAssociations.size}")
-            Log.d("BackupManager", context.getString(R.string.backup_garden_data_info,
-                existingGardenPlans.size, existingGardenPlots.size, existingPlantPlacements.size,
-                backupData.gardenPlans.size, backupData.gardenPlots.size, backupData.plantPlacements.size))
-
-            // Cartes de correspondance pour les IDs
-            val activityIdMap = mutableMapOf<Long, Long>()
-            val seedIdMap = mutableMapOf<Int, Int>()
-            val perennialIdMap = mutableMapOf<Int, Int>()
-            val planIdMap = mutableMapOf<Int, Int>()
-            val plotIdMap = mutableMapOf<Int, Int>()
-
-            // Préparer les listes en réinitialisant les IDs
-            val activitiesToInsert = backupData.activities
-                .filter { activity -> activity.id !in existingActivities.map { it.id } }
-                .map { it.copy(id = 0) }
-
-            val seedsToInsert = backupData.seeds
-                .filter { seed -> !existingSeeds.any { it.name == seed.name && it.variety == seed.variety } }
-                .map { it.copy(id = 0) }
-
-            val perennialsToInsert = backupData.perennials
-                .filter { perennial -> !existingPerennials.any { it.name == perennial.name && it.variety == perennial.variety } }
-                .map { it.copy(id = 0) }
-
-            val notesToInsert = backupData.notes
-                .filter { note -> note.id !in existingNotes.map { it.id } }
-                .map { it.copy(id = 0) }
-
-            // Filtrer les plans de jardin (par nom pour éviter les doublons)
-            val plansToInsert = backupData.gardenPlans
-                .filter { plan -> !existingGardenPlans.any { it.name == plan.name } }
-                .map { it.copy(id = 0) }
-
-            // Filtrer les parcelles (par nom pour éviter les doublons basiques)
-            val plotsToInsert = backupData.gardenPlots
-                .filter { plot ->
-                    !existingGardenPlots.any { existing ->
-                        existing.name == plot.name
-                    }
-                }
-                .map { it.copy(id = 0) }
-
-            // Filtrer les placements (éviter les doublons par nom)
-            val placementsToInsert = backupData.plantPlacements
-                .filter { placement ->
-                    !existingPlantPlacements.any { existing ->
-                        existing.name == placement.name
-                    }
-                }
-                .map { it.copy(id = 0) }
-
-            // Insertion des activités avec suivi des IDs
-            if (activitiesToInsert.isNotEmpty()) {
-                activitiesToInsert.forEach { activity ->
-                    val originalId = activity.id
-                    val newId = database.gardenActivityDao().insertActivity(activity)
-                    if (originalId != 0L) {
-                        activityIdMap[originalId] = newId
-                    }
-                }
-                Log.d("BackupManager", context.getString(R.string.backup_activities_inserted, activitiesToInsert.size))
-            }
-
-            // Insertion des seeds avec suivi des IDs
-            if (seedsToInsert.isNotEmpty()) {
-                seedsToInsert.forEach { seed ->
-                    val originalId = seed.id
-                    val newSeed = seed.copy(id = 0)  // Assurez-vous que l'ID est 0 pour générer un nouvel ID
-                    val newId = database.seedDao().insertSeed(newSeed).toInt()
-                    if (originalId != 0) {
-                        seedIdMap[originalId] = newId
-                    }
-                }
-                Log.d("BackupManager", context.getString(R.string.backup_seeds_inserted, seedsToInsert.size))
-            }
-
-            // Insertion des perennials avec suivi des IDs
-            if (perennialsToInsert.isNotEmpty()) {
-                perennialsToInsert.forEach { perennial ->
-                    val originalId = perennial.id
-                    val newPerennial = perennial.copy(id = 0)  // Assurez-vous que l'ID est 0
-                    val newId = database.perennialDao().insertPerennial(newPerennial).toInt()
-                    if (originalId != 0) {
-                        perennialIdMap[originalId] = newId
-                    }
-                }
-                Log.d("BackupManager", context.getString(R.string.backup_perennials_inserted, perennialsToInsert.size))
-            }
-
-            if (notesToInsert.isNotEmpty()) {
-                database.noteDao().insertNotes(notesToInsert)
-                Log.d("BackupManager", context.getString(R.string.backup_notes_inserted, notesToInsert.size))
-            }
-
-            // Insertion des plans de jardin avec suivi des IDs
-            if (plansToInsert.isNotEmpty()) {
-                try {
-                    plansToInsert.forEach { plan ->
-                        val originalId = plan.id
-                        val newPlan = plan.copy(id = 0)
-                        val newId = database.gardenPlanDao().insertGardenPlan(newPlan).toInt()
-                        if (originalId != 0) {
-                            planIdMap[originalId] = newId
-                        }
-                    }
-                    Log.d("BackupManager", context.getString(R.string.backup_garden_plans_inserted, plansToInsert.size))
-                } catch (e: Exception) {
-                    Log.e("BackupManager", "Erreur lors de l'insertion des plans de jardin: ${e.message}", e)
-                }
-            }
-
-            // Insertion des parcelles avec mise à jour des références aux plans
-            if (plotsToInsert.isNotEmpty()) {
-                try {
-                    plotsToInsert.forEach { plot ->
-                        val originalId = plot.id
-                        val originalPlanId = plot.gardenPlanId
-                        val newPlanId = planIdMap[originalPlanId] ?: run {
-                            // Si le plan n'est pas dans le mapping, vérifier s'il existe déjà
-                            val existingPlan = existingGardenPlans.find { it.id == originalPlanId }
-                            existingPlan?.id ?: run {
-                                Log.w("BackupManager", "Plan $originalPlanId introuvable pour la parcelle ${plot.name}, parcelle ignorée")
-                                warnings.add(context.getString(R.string.import_warning_plot_skipped, plot.name))
-                                return@forEach
-                            }
-                        }
-
-                        val newPlot = plot.copy(id = 0, gardenPlanId = newPlanId)
-                        val newId = database.gardenPlotDao().insertPlot(newPlot).toInt()
-                        if (originalId != 0) {
-                            plotIdMap[originalId] = newId
-                        }
-                    }
-                    Log.d("BackupManager", context.getString(R.string.backup_garden_plots_inserted, plotsToInsert.size))
-                } catch (e: Exception) {
-                    Log.e("BackupManager", "Erreur lors de l'insertion des parcelles: ${e.message}", e)
-                }
-            }
-
-            // Insertion des placements avec mise à jour des références aux parcelles
-            if (placementsToInsert.isNotEmpty()) {
-                try {
-                    placementsToInsert.forEach { placement ->
-                        val originalPlotId = placement.gardenPlotId
-                        val newPlotId = plotIdMap[originalPlotId] ?: run {
-                            // Si la parcelle n'est pas dans le mapping, vérifier si elle existe déjà
-                            val existingPlot = existingGardenPlots.find { it.id == originalPlotId }
-                            existingPlot?.id ?: run {
-                                Log.w("BackupManager", "Parcelle $originalPlotId introuvable pour le placement ${placement.name}, placement ignoré")
-                                warnings.add(context.getString(R.string.import_warning_placement_skipped, placement.name))
-                                return@forEach
-                            }
-                        }
-
-                        val newPlacement = placement.copy(id = 0, gardenPlotId = newPlotId)
-                        database.plantPlacementDao().insertPlacement(newPlacement)
-                    }
-                    Log.d("BackupManager", context.getString(R.string.backup_plant_placements_inserted, placementsToInsert.size))
-                } catch (e: Exception) {
-                    Log.e("BackupManager", "Erreur lors de l'insertion des placements: ${e.message}", e)
-                }
-            }
-
-            // Créer des ensembles pour une recherche efficace des associations existantes
-            val existingSeedAssociationSet = existingSeedAssociations.map {
-                Pair(it.activityId, it.seedId)
-            }.toSet()
-
-            val existingPerennialAssociationSet = existingPerennialAssociations.map {
-                Pair(it.activityId, it.perennialId)
-            }.toSet()
-
-            // Traitement des associations seed
-            for (assoc in backupData.activitySeedAssociations) {
-                val newActivityId = activityIdMap[assoc.activityId] ?: assoc.activityId
-                val newSeedId = seedIdMap[assoc.seedId] ?: assoc.seedId
-
-                // Vérifier que les IDs existent et que l'association n'existe pas déjà
-                val activityExists = existingActivities.any { it.id == newActivityId } ||
-                        activityIdMap.containsValue(newActivityId)
-
-                val seedExists = existingSeeds.any { it.id == newSeedId } ||
-                        seedIdMap.containsValue(newSeedId)
-
-                val associationExists = existingSeedAssociationSet.contains(Pair(newActivityId, newSeedId))
-
-                if (activityExists && seedExists && !associationExists) {
-                    val newAssoc = ActivitySeedAssociation(
-                        activityId = newActivityId,
-                        seedId = newSeedId
-                    )
-                    try {
-                        database.activityPlantAssociationDao().insertActivitySeedAssociation(newAssoc)
-                    } catch (e: Exception) {
-                        Log.e("BackupManager", "Erreur lors de l'insertion de l'association activity-seed", e)
-                    }
-                }
-            }
-
-            // Traitement des associations perennial
-            for (assoc in backupData.activityPerennialAssociations) {
-                val newActivityId = activityIdMap[assoc.activityId] ?: assoc.activityId
-                val newPerennialId = perennialIdMap[assoc.perennialId] ?: assoc.perennialId
-
-                // Vérifier que les IDs existent et que l'association n'existe pas déjà
-                val activityExists = existingActivities.any { it.id == newActivityId } ||
-                        activityIdMap.containsValue(newActivityId)
-
-                val perennialExists = existingPerennials.any { it.id == newPerennialId } ||
-                        perennialIdMap.containsValue(newPerennialId)
-
-                val associationExists = existingPerennialAssociationSet.contains(Pair(newActivityId, newPerennialId))
-
-                if (activityExists && perennialExists && !associationExists) {
-                    val newAssoc = ActivityPerennialAssociation(
-                        activityId = newActivityId,
-                        perennialId = newPerennialId
-                    )
-                    try {
-                        database.activityPlantAssociationDao().insertActivityPerennialAssociation(newAssoc)
-                    } catch (e: Exception) {
-                        Log.e("BackupManager", "Erreur lors de l'insertion de l'association activity-perennial", e)
-                    }
-                }
-            }
-
+            val warnings = mergeBackupInTransaction(backupData)
             Log.d("BackupManager", context.getString(R.string.backup_merge_success))
             ImportResult.Success(warnings)
         } catch (e: Exception) {
+            // La transaction est annulée : la base reste telle qu'avant la fusion
             Log.e("BackupManager", context.getString(R.string.backup_merge_error), e)
-            e.printStackTrace()
             ImportResult.Error(e.localizedMessage ?: "Unknown error")
         }
+    }
+
+    /**
+     * Ajoute le contenu de la sauvegarde aux données existantes, en une seule transaction.
+     *
+     * Les identifiants de la sauvegarde ne veulent rien dire sur cet appareil : chaque élément
+     * est soit reconnu parmi les données existantes (même contenu), soit inséré avec un nouvel
+     * identifiant, et une table de correspondance (identifiant de la sauvegarde → identifiant
+     * local) sert à refaire tous les liens. Un lien vers un élément absent de la sauvegarde
+     * est abandonné plutôt que rattaché au hasard.
+     *
+     * @return les avertissements à montrer (éléments ignorés)
+     */
+    internal suspend fun mergeBackupInTransaction(backupData: BackupManager.BackupData): List<String> {
+        val warnings = mutableListOf<String>()
+
+        // Données existantes, lues avant la transaction
+        val existingPlans = database.gardenPlanDao().getAllGardenPlans().first()
+        val existingPlots = database.gardenPlotDao().getAllPlots().first()
+        val existingSeeds = database.seedDao().getAllSeeds().first()
+        val existingPerennials = database.perennialDao().getAllPerennials().first()
+        val existingActivities = database.gardenActivityDao().getAllActivities().first()
+        val existingNotes = database.noteDao().getAllNotes().first()
+        val existingPlacements = database.plantPlacementDao().getAllPlacements().first()
+        val associationDao = database.activityPlantAssociationDao()
+        val seedLinks = associationDao.getAllActivitySeedAssociations().first()
+            .map { it.activityId to it.seedId }.toMutableSet()
+        val perennialLinks = associationDao.getAllActivityPerennialAssociations().first()
+            .map { it.activityId to it.perennialId }.toMutableSet()
+
+        Log.d("BackupManager", "Merge: ${backupData.activities.size} activities, ${backupData.seeds.size} seeds, " +
+            "${backupData.perennials.size} perennials, ${backupData.notes.size} notes")
+
+        // Correspondances : identifiant dans la sauvegarde -> identifiant local
+        val planIds = mutableMapOf<Int, Int>()
+        val plotIds = mutableMapOf<Int, Int>()
+        val seedIds = mutableMapOf<Int, Int>()
+        val perennialIds = mutableMapOf<Int, Int>()
+        val activityIds = mutableMapOf<Long, Long>()
+
+        // Clés de reconnaissance d'un élément déjà présent
+        fun activityKey(a: GardenActivity) = listOf(a.typeKey, a.date, a.description, a.quantity, a.plantsCount, a.cost)
+        fun noteKey(n: Note) = listOf(n.title, n.date, n.content)
+        fun placementKey(p: PlantPlacement) = listOf(p.gardenPlotId, p.name, p.xPosition, p.yPosition)
+
+        database.withTransaction {
+            // 1. Plans (reconnus par leur nom)
+            backupData.gardenPlans.forEach { plan ->
+                planIds[plan.id] = existingPlans.firstOrNull { it.name == plan.name }?.id
+                    ?: database.gardenPlanDao().insertGardenPlan(plan.copy(id = 0)).toInt()
+            }
+
+            // 2. Parcelles (reconnues par leur nom dans le même plan)
+            backupData.gardenPlots.forEach { plot ->
+                val planId = planIds[plot.gardenPlanId]
+                if (planId == null) {
+                    warnings += context.getString(R.string.import_warning_plot_skipped, plot.name)
+                    return@forEach
+                }
+                plotIds[plot.id] = existingPlots.firstOrNull { it.gardenPlanId == planId && it.name == plot.name }?.id
+                    ?: database.gardenPlotDao().insertPlot(plot.copy(id = 0, gardenPlanId = planId)).toInt()
+            }
+
+            // 3. Plantes (reconnues par nom et variété)
+            backupData.seeds.forEach { seed ->
+                seedIds[seed.id] = existingSeeds.firstOrNull { it.name == seed.name && it.variety == seed.variety }?.id
+                    ?: database.seedDao().insertSeed(seed.copy(id = 0)).toInt()
+            }
+            backupData.perennials.forEach { perennial ->
+                perennialIds[perennial.id] = existingPerennials.firstOrNull { it.name == perennial.name && it.variety == perennial.variety }?.id
+                    ?: database.perennialDao().insertPerennial(perennial.copy(id = 0)).toInt()
+            }
+
+            // 4. Activités (reconnues par type, date, description et quantités)
+            val existingActivityIds = existingActivities.associateBy({ activityKey(it) }, { it.id })
+            backupData.activities.forEach { activity ->
+                activityIds[activity.id] = existingActivityIds[activityKey(activity)]
+                    ?: database.gardenActivityDao().insertActivity(
+                        activity.copy(
+                            id = 0,
+                            gardenPlotId = activity.gardenPlotId?.let { plotIds[it.toInt()]?.toLong() },
+                            // L'événement d'agenda appartient à l'appareil d'origine
+                            calendarEventId = null
+                        )
+                    )
+            }
+
+            // 5. Notes (reconnues par titre, date et contenu), liens vers les plantes et la parcelle refaits
+            val existingNoteKeys = existingNotes.map { noteKey(it) }.toSet()
+            backupData.notes.filter { noteKey(it) !in existingNoteKeys }.forEach { note ->
+                database.noteDao().insertNote(
+                    note.copy(
+                        id = 0,
+                        seedIds = note.seedIds.mapNotNull { seedIds[it] }.distinct(),
+                        perennialIds = note.perennialIds.mapNotNull { perennialIds[it] }.distinct(),
+                        gardenPlotId = note.gardenPlotId?.let { plotIds[it] }
+                    )
+                )
+            }
+
+            // 6. Liens activités-plantes, seulement si les deux côtés sont connus
+            backupData.activitySeedAssociations.forEach { link ->
+                val activityId = activityIds[link.activityId] ?: return@forEach
+                val seedId = seedIds[link.seedId] ?: return@forEach
+                if (seedLinks.add(activityId to seedId)) {
+                    associationDao.insertActivitySeedAssociation(ActivitySeedAssociation(activityId = activityId, seedId = seedId))
+                }
+            }
+            backupData.activityPerennialAssociations.forEach { link ->
+                val activityId = activityIds[link.activityId] ?: return@forEach
+                val perennialId = perennialIds[link.perennialId] ?: return@forEach
+                if (perennialLinks.add(activityId to perennialId)) {
+                    associationDao.insertActivityPerennialAssociation(ActivityPerennialAssociation(activityId = activityId, perennialId = perennialId))
+                }
+            }
+
+            // 7. Emplacements sur le plan (reconnus par parcelle, nom et position)
+            val existingPlacementKeys = existingPlacements.map { placementKey(it) }.toMutableSet()
+            backupData.plantPlacements.forEach { placement ->
+                val plotId = plotIds[placement.gardenPlotId]
+                if (plotId == null) {
+                    warnings += context.getString(R.string.import_warning_placement_skipped, placement.name)
+                    return@forEach
+                }
+                val local = placement.copy(
+                    id = 0,
+                    gardenPlotId = plotId,
+                    seedId = placement.seedId?.let { seedIds[it] },
+                    perennialId = placement.perennialId?.let { perennialIds[it] },
+                    activityId = placement.activityId?.let { activityIds[it] }
+                )
+                if (existingPlacementKeys.add(placementKey(local))) {
+                    database.plantPlacementDao().insertPlacement(local)
+                }
+            }
+        }
+        return warnings
     }
 }

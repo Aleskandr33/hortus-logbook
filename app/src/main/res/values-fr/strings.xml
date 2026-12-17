@@ -263,16 +263,6 @@
     <string name="apply">Appliquer</string>
     <string name="error_select_activity_type">Veuillez sélectionner un type d\'activité</string>
     <string name="error_select_multiplication_method">Veuillez sélectionner une méthode de multiplication</string>
-    <string name="backup_existing_data">Données existantes : Seeds=%1$d, Activities=%2$d, Perennials=%3$d, Notes=%4$d</string>
-    <string name="backup_import_data">Données à importer : Activities=%1$d, Seeds=%2$d, Perennials=%3$d, Notes=%4$d</string>
-    <string name="backup_activities_inserted">Activités insérées : %1$d</string>
-    <string name="backup_seeds_inserted">Seeds insérés : %1$d</string>
-    <string name="backup_perennials_inserted">Perennials insérés : %1$d</string>
-    <string name="backup_notes_inserted">Notes insérées : %1$d</string>
-    <string name="backup_garden_plans_inserted">Plans de jardin insérés : %1$d</string>
-    <string name="backup_garden_plots_inserted">Parcelles insérées : %1$d</string>
-    <string name="backup_plant_placements_inserted">Placements de plantes insérés : %1$d</string>
-    <string name="backup_garden_data_info">Données jardin existantes : Plans=%1$d, Parcelles=%2$d, Placements=%3$d | À importer : Plans=%4$d, Parcelles=%5$d, Placements=%6$d</string>
     <string name="backup_merge_success">Fusion terminée avec succès</string>
     <string name="backup_merge_error">Erreur lors de la fusion</string>
     <string name="harvests_filename">recoltes_%1$d_%2$d.pdf</string>

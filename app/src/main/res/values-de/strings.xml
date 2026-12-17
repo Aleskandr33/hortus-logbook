@@ -570,16 +570,6 @@
     <string name="apply">Anwenden</string>
     <string name="error_select_activity_type">Bitte wählen Sie einen Aktivitätstyp aus</string>
     <string name="error_select_multiplication_method">Bitte wählen Sie eine Vermehrungsmethode aus</string>
-    <string name="backup_existing_data">Vorhandene Daten: Samen=%1$d, Aktivitäten=%2$d, Mehrjährige=%3$d, Notizen=%4$d</string>
-    <string name="backup_import_data">Zu importierende Daten: Aktivitäten=%1$d, Samen=%2$d, Mehrjährige=%3$d, Notizen=%4$d</string>
-    <string name="backup_activities_inserted">Aktivitäten eingefügt: %1$d</string>
-    <string name="backup_seeds_inserted">Samen eingefügt: %1$d</string>
-    <string name="backup_perennials_inserted">Mehrjährige eingefügt: %1$d</string>
-    <string name="backup_notes_inserted">Notizen eingefügt: %1$d</string>
-    <string name="backup_garden_plans_inserted">Gartenpläne eingefügt: %1$d</string>
-    <string name="backup_garden_plots_inserted">Gartenbeete eingefügt: %1$d</string>
-    <string name="backup_plant_placements_inserted">Pflanzplatzierungen eingefügt: %1$d</string>
-    <string name="backup_garden_data_info">Bestehende Gartendaten: Pläne=%1$d, Beete=%2$d, Platzierungen=%3$d | Zu importieren: Pläne=%4$d, Beete=%5$d, Platzierungen=%6$d</string>
     <string name="backup_merge_success">Zusammenführung erfolgreich abgeschlossen</string>
     <string name="backup_merge_error">Fehler bei der Zusammenführung</string>
     <string name="harvests_filename">ernten_%1$d_%2$d.pdf</string>

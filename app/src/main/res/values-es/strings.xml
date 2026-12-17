@@ -622,16 +622,6 @@
     <string name="apply">Aplicar</string>
     <string name="error_select_activity_type">Por favor selecciona un tipo de actividad</string>
     <string name="error_select_multiplication_method">Por favor selecciona un método de multiplicación</string>
-    <string name="backup_existing_data">Datos existentes: Semillas=%1$d, Actividades=%2$d, Perennes=%3$d, Notas=%4$d</string>
-    <string name="backup_import_data">Datos a importar: Actividades=%1$d, Semillas=%2$d, Perennes=%3$d, Notas=%4$d</string>
-    <string name="backup_activities_inserted">Actividades insertadas: %1$d</string>
-    <string name="backup_seeds_inserted">Semillas insertadas: %1$d</string>
-    <string name="backup_perennials_inserted">Perennes insertadas: %1$d</string>
-    <string name="backup_notes_inserted">Notas insertadas: %1$d</string>
-    <string name="backup_garden_plans_inserted">Planes de jardín insertados: %1$d</string>
-    <string name="backup_garden_plots_inserted">Parcelas de jardín insertadas: %1$d</string>
-    <string name="backup_plant_placements_inserted">Colocaciones de plantas insertadas: %1$d</string>
-    <string name="backup_garden_data_info">Datos de jardín existentes: Planes=%1$d, Parcelas=%2$d, Colocaciones=%3$d | A importar: Planes=%4$d, Parcelas=%5$d, Colocaciones=%6$d</string>
     <string name="backup_merge_success">Fusión completada exitosamente</string>
     <string name="backup_merge_error">Error durante la fusión</string>
 
