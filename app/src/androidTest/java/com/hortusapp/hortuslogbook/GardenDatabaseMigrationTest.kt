@@ -1,6 +1,9 @@
 package com.hortusapp.hortuslogbook
 
+import androidx.room.Room
 import androidx.room.testing.MigrationTestHelper
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
@@ -17,7 +20,11 @@ import org.junit.runner.RunWith
 class GardenDatabaseMigrationTest {
 
     private val testDbName = "migration-test"
-    private val latestVersion = 24
+    // Dernier schéma exporté (généré depuis @Database) : ne reste jamais en retard sur l'application
+    private val latestVersion = InstrumentationRegistry.getInstrumentation().context.assets
+        .list(GardenDatabase::class.java.canonicalName!!)!!
+        .mapNotNull { it.removeSuffix(".json").toIntOrNull() }
+        .max()
     private val migrations = DatabaseMigrations.ALL_MIGRATIONS
 
     @get:Rule
@@ -405,5 +412,59 @@ class GardenDatabaseMigrationTest {
         }
 
         db.close()
+    }
+
+    /**
+     * Mise à jour depuis la 1.5.5 (base en version 25) jusqu'à la dernière version :
+     * les données existantes sont conservées, les nouveaux champs sont vides, et
+     * l'application relit tout normalement avec Room.
+     */
+    @Test
+    fun migrateFrom155_keepsUserDataAndAppReadsIt() {
+        helper.createDatabase(testDbName, 25).apply {
+            execSQL("INSERT INTO seeds (id, name, variety, category_key, periods, price_per_kg, harvest_category_key) VALUES (1, 'Tomate', 'Cœur de bœuf', 'VEGETABLE', '[]', 4.5, 'VEGETABLE')")
+            execSQL("INSERT INTO perennials (id, name, type_key, harvest_category_key) VALUES (1, 'Pommier', 'TREE', 'FRUIT')")
+            execSQL("INSERT INTO activities (id, type, date, description, is_completed, completed_date, calendar_event_id) VALUES (1, 'SOWING', 1700000000000, 'Semis de tomates', 1, 1700000100000, 77)")
+            execSQL("INSERT INTO activities (id, type, date, description, category, quantity, is_completed) VALUES (2, 'HARVEST', 1710000000000, 'Pommes', 'FRUIT', 3.5, 1)")
+            execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (1, 1)")
+            execSQL("INSERT INTO activity_perennial_associations (activity_id, perennial_id) VALUES (2, 1)")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(testDbName, latestVersion, true, *migrations).close()
+
+        // Relecture par l'application elle-même (entités et convertisseurs Room)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val room = Room.databaseBuilder(context, GardenDatabase::class.java, testDbName)
+            .addMigrations(*migrations)
+            .build()
+        try {
+            runBlocking {
+                val seed = room.seedDao().getAllSeeds().first().single()
+                assertEquals("Tomate", seed.name)
+                assertEquals("Cœur de bœuf", seed.variety)
+                assertEquals(4.5f, seed.pricePerKg!!, 0.001f)
+                assertEquals("VEGETABLE", seed.harvestCategoryKey)
+                assertNull(seed.seedYear)
+                assertNull(seed.stockLevelKey)
+                assertNull(seed.originKey)
+                assertFalse(seed.forExchange)
+
+                val activities = room.gardenActivityDao().getAllActivities().first().associateBy { it.id }
+                val sowing = activities.getValue(1L)
+                assertTrue(sowing.isCompleted)
+                assertEquals(1700000100000L, sowing.completedDate)
+                assertEquals(77L, sowing.calendarEventId)
+                assertNull(sowing.seedsSown)
+                assertNull(sowing.seriesId)
+                assertEquals(3.5f, activities.getValue(2L).quantity!!, 0.001f)
+
+                val associations = room.activityPlantAssociationDao()
+                assertEquals(1, associations.getAllActivitySeedAssociations().first().size)
+                assertEquals(1, associations.getAllActivityPerennialAssociations().first().size)
+            }
+        } finally {
+            room.close()
+        }
     }
 }
