@@ -119,6 +119,12 @@ class SeedListFragment : Fragment(R.layout.fragment_seed_list) {
             onDeleteClick = { seed -> showDeleteDialog(seed) },
             onHistoryClick = { seed -> showSeedHistory(seed) },
             onStatisticsClick = { seed -> showSeedStatistics(seed) },
+            onPhotosClick = { seed ->
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, PhotoTimelineFragment.newInstanceForSeed(seed))
+                    .addToBackStack(null)
+                    .commit()
+            },
             onSeedClick = { seed ->
                 // Si un listener est défini, l'appeler, sinon comportement normal
                 if (onSeedSelectedListener != null) {

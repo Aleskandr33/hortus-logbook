@@ -101,6 +101,14 @@
             app:layout_constraintTop_toBottomOf="@+id/textGroup">
 
             <ImageButton
+                android:id="@+id/photosButton"
+                style="@style/ActionIconButton"
+                app:srcCompat="@drawable/ic_photo_timeline"
+                android:layout_marginEnd="8dp"
+                android:layout_gravity="end"
+                android:contentDescription="@string/photo_timeline_title"/>
+
+            <ImageButton
                 android:id="@+id/historyButton"
                 style="@style/ActionIconButton"
                 app:srcCompat="@drawable/historique"

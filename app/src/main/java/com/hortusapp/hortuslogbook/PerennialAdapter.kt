@@ -17,6 +17,7 @@ class PerennialAdapter(
     private val onDeleteClick: (Perennial) -> Unit,
     private val onHistoryClick: (Perennial) -> Unit,
     private val onStatisticsClick: (Perennial) -> Unit,
+    private val onPhotosClick: (Perennial) -> Unit,
     private val onPerennialClick: (Perennial) -> Unit
 ) : ListAdapter<Perennial, PerennialAdapter.ViewHolder>(PerennialDiffCallback()) {
 
@@ -62,6 +63,7 @@ class PerennialAdapter(
                 deleteButton.setOnClickListener { onDeleteClick(perennial) }
                 historyButton.setOnClickListener { onHistoryClick(perennial) }
                 statisticsButton.setOnClickListener { onStatisticsClick(perennial) }
+                photosButton.setOnClickListener { onPhotosClick(perennial) }
             }
         }
     }

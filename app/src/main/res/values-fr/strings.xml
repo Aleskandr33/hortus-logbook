@@ -658,6 +658,13 @@
     <string name="seed_for_exchange_short">À échanger</string>
     <string name="seed_exchange_title">Graines à échanger</string>
     <string name="seed_exchange_empty">Aucune graine à échanger pour l\'instant. Activez « Disponible à l\'échange » sur une graine.</string>
+    <string name="note_link_plants">Plantes</string>
+    <string name="note_link_plot">Parcelle</string>
+    <string name="note_link_none">Aucune</string>
+    <string name="photo_timeline_title">Frise photo</string>
+    <string name="photo_timeline_empty">Pas encore de photo. Rattachez une note avec photo à cette plante ou parcelle (boutons Plantes ou Parcelle de la note) pour remplir la frise.</string>
+    <string name="photo_timeline_all_year">Toute l\'année</string>
+    <string name="photo_timeline_no_viewer">Aucune application pour ouvrir cette photo</string>
     <string name="germination_seeds_sown">Graines semées</string>
     <string name="germination_emergence_date">Date de levée</string>
     <string name="germination_emerged_count">Plants levés</string>

@@ -368,6 +368,24 @@ class GardenDatabaseMigrationTest {
         db.close()
     }
 
+    @Test
+    fun migrate29To30_notesGetEmptyPlantAndPlotLinks() {
+        helper.createDatabase(testDbName, 29).apply {
+            execSQL("INSERT INTO notes (id, title, content, date, photo_path) VALUES (1, 'Mildiou', 'Taches', 1700000000000, '/p.jpg')")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(testDbName, 30, true, *migrations)
+        db.query("SELECT seed_ids, perennial_ids, garden_plot_id, photo_path FROM notes WHERE id = 1").use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("[]", cursor.getString(0))
+            assertEquals("[]", cursor.getString(1))
+            assertTrue(cursor.isNull(2))
+            assertEquals("/p.jpg", cursor.getString(3))
+        }
+        db.close()
+    }
+
     /**
      * Chaîne complète de migration 9 -> version actuelle.
      * Vérifie que toutes les migrations s'enchaînent et que le résultat
@@ -428,6 +446,7 @@ class GardenDatabaseMigrationTest {
             execSQL("INSERT INTO activities (id, type, date, description, category, quantity, is_completed) VALUES (2, 'HARVEST', 1710000000000, 'Pommes', 'FRUIT', 3.5, 1)")
             execSQL("INSERT INTO activity_seed_associations (activity_id, seed_id) VALUES (1, 1)")
             execSQL("INSERT INTO activity_perennial_associations (activity_id, perennial_id) VALUES (2, 1)")
+            execSQL("INSERT INTO notes (id, title, content, date, photo_path) VALUES (1, 'Floraison', 'Belle année', 1715000000000, '/n.jpg')")
             close()
         }
 
@@ -458,6 +477,12 @@ class GardenDatabaseMigrationTest {
                 assertNull(sowing.seedsSown)
                 assertNull(sowing.seriesId)
                 assertEquals(3.5f, activities.getValue(2L).quantity!!, 0.001f)
+
+                val note = room.noteDao().getAllNotes().first().single()
+                assertEquals("Floraison", note.title)
+                assertEquals(1715000000000L, note.date)
+                assertEquals(emptyList<Int>(), note.seedIds)
+                assertNull(note.gardenPlotId)
 
                 val associations = room.activityPlantAssociationDao()
                 assertEquals(1, associations.getAllActivitySeedAssociations().first().size)

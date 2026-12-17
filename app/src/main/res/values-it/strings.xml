@@ -465,6 +465,13 @@
     <string name="seed_for_exchange_short">Da scambiare</string>
     <string name="seed_exchange_title">Semi da scambiare</string>
     <string name="seed_exchange_empty">Ancora nessun seme da scambiare. Attiva «Disponibile per lo scambio» su un seme.</string>
+    <string name="note_link_plants">Piante</string>
+    <string name="note_link_plot">Appezzamento</string>
+    <string name="note_link_none">Nessuno</string>
+    <string name="photo_timeline_title">Cronologia foto</string>
+    <string name="photo_timeline_empty">Ancora nessuna foto. Collega una nota con foto a questa pianta o appezzamento (pulsanti Piante o Appezzamento della nota) per riempire la cronologia.</string>
+    <string name="photo_timeline_all_year">Tutto l\'anno</string>
+    <string name="photo_timeline_no_viewer">Nessuna app per aprire questa foto</string>
     <string name="germination_seeds_sown">Semi seminati</string>
     <string name="germination_emergence_date">Data di emergenza</string>
     <string name="germination_emerged_count">Piantine spuntate</string>
@@ -518,9 +525,9 @@
         <item quantity="other">%1$d semine, l\'ultima il %2$s</item>
     </plurals>
     <plurals name="series_edit_message">
-        <item quantity="one">Applicare anche descrizione, piante, aiuola e semi seminati alla %d semina successiva della serie? Le date non cambiano.</item>
-        <item quantity="many">Applicare anche descrizione, piante, aiuola e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
-        <item quantity="other">Applicare anche descrizione, piante, aiuola e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
+        <item quantity="one">Applicare anche descrizione, piante, appezzamento e semi seminati alla %d semina successiva della serie? Le date non cambiano.</item>
+        <item quantity="many">Applicare anche descrizione, piante, appezzamento e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
+        <item quantity="other">Applicare anche descrizione, piante, appezzamento e semi seminati alle %d semine successive della serie? Le date non cambiano.</item>
     </plurals>
     <plurals name="series_delete_message">
         <item quantity="one">Questa semina fa parte di una serie. Eliminare anche la %d semina successiva non ancora fatta?</item>

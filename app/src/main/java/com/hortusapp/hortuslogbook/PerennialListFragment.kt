@@ -103,6 +103,12 @@ class PerennialListFragment : Fragment(R.layout.fragment_perennial_list) {
             onDeleteClick = { perennial -> showDeleteDialog(perennial) },
             onHistoryClick = { perennial -> showPerennialHistory(perennial) },
             onStatisticsClick = { perennial -> showPerennialStatistics(perennial) },
+            onPhotosClick = { perennial ->
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, PhotoTimelineFragment.newInstanceForPerennial(perennial))
+                    .addToBackStack(null)
+                    .commit()
+            },
             onPerennialClick = { perennial ->
                 // Si un listener est défini, l'appeler, sinon comportement normal
                 if (onPerennialSelectedListener != null) {

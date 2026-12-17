@@ -28,6 +28,13 @@ class Converters {
         try { json.decodeFromString(periodsString) } catch (e: Exception) { emptyList() }
 
     @TypeConverter
+    fun fromIdList(ids: List<Int>): String = json.encodeToString(ids)
+
+    @TypeConverter
+    fun toIdList(idsString: String): List<Int> =
+        try { json.decodeFromString(idsString) } catch (e: Exception) { emptyList() }
+
+    @TypeConverter
     fun fromPerennialPeriods(periods: List<PerennialPeriod>): String = json.encodeToString(periods)
 
     @TypeConverter

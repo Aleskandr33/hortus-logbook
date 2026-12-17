@@ -496,6 +496,13 @@
     <string name="seed_for_exchange_short">Para trocar</string>
     <string name="seed_exchange_title">Sementes para trocar</string>
     <string name="seed_exchange_empty">Ainda não há sementes para trocar. Ative «Disponível para troca» numa semente.</string>
+    <string name="note_link_plants">Plantas</string>
+    <string name="note_link_plot">Canteiro</string>
+    <string name="note_link_none">Nenhum</string>
+    <string name="photo_timeline_title">Cronologia de fotos</string>
+    <string name="photo_timeline_empty">Ainda não há fotos. Associe uma nota com foto a esta planta ou canteiro (botões Plantas ou Canteiro da nota) para preencher a cronologia.</string>
+    <string name="photo_timeline_all_year">Todo o ano</string>
+    <string name="photo_timeline_no_viewer">Nenhuma aplicação para abrir esta foto</string>
     <string name="germination_seeds_sown">Sementes semeadas</string>
     <string name="germination_emergence_date">Data de emergência</string>
     <string name="germination_emerged_count">Plântulas nascidas</string>

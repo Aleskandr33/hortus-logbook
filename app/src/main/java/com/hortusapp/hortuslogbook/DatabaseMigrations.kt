@@ -765,6 +765,15 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_29_30 = object : Migration(29, 30) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Frise photo (phase 10.6) : notes rattachées à des plantes et à une parcelle
+            db.execSQL("ALTER TABLE notes ADD COLUMN seed_ids TEXT NOT NULL DEFAULT '[]'")
+            db.execSQL("ALTER TABLE notes ADD COLUMN perennial_ids TEXT NOT NULL DEFAULT '[]'")
+            db.execSQL("ALTER TABLE notes ADD COLUMN garden_plot_id INTEGER DEFAULT NULL")
+        }
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -793,6 +802,7 @@ object DatabaseMigrations {
         MIGRATION_25_26,
         MIGRATION_26_27,
         MIGRATION_27_28,
-        MIGRATION_28_29
+        MIGRATION_28_29,
+        MIGRATION_29_30
     )
 }

@@ -500,6 +500,13 @@
     <string name="seed_for_exchange_short">To swap</string>
     <string name="seed_exchange_title">Seeds to swap</string>
     <string name="seed_exchange_empty">No seeds to swap yet. Turn on “Available to swap” on a seed.</string>
+    <string name="note_link_plants">Plants</string>
+    <string name="note_link_plot">Plot</string>
+    <string name="note_link_none">None</string>
+    <string name="photo_timeline_title">Photo timeline</string>
+    <string name="photo_timeline_empty">No photos yet. Link a note with a photo to this plant or plot (Plants or Plot buttons in the note) to fill the timeline.</string>
+    <string name="photo_timeline_all_year">All year</string>
+    <string name="photo_timeline_no_viewer">No app to open this photo</string>
     <string name="germination_seeds_sown">Seeds sown</string>
     <string name="germination_emergence_date">Emergence date</string>
     <string name="germination_emerged_count">Seedlings up</string>

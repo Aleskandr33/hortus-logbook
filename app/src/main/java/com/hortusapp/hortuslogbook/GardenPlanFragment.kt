@@ -827,6 +827,13 @@ class GardenPlanFragment : Fragment() {
     private data class ActivityLineMapping(val lineIndex: Int, val activity: GardenActivity)
     private val activityMappings = mutableListOf<ActivityLineMapping>()
     
+    private fun openPhotoTimeline(fragment: PhotoTimelineFragment) {
+        requireActivity().supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
     private fun showPlotDetailsDialog(plot: GardenPlot) {
         // Récupérer les activités de plantation pour cette parcelle
         lifecycleScope.launch {
@@ -901,6 +908,10 @@ class GardenPlanFragment : Fragment() {
             .setNegativeButton(R.string.close, null)
         } else {
             builder.setPositiveButton(R.string.close, null)
+        }
+        // Frise photo de la parcelle (notes rattachées à cette parcelle)
+        builder.setNeutralButton(R.string.photo_timeline_title) { _, _ ->
+            openPhotoTimeline(PhotoTimelineFragment.newInstanceForPlot(plot.id, plot.name))
         }
         
         // Créer et montrer simplement le dialogue standard

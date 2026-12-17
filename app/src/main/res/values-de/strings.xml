@@ -456,6 +456,13 @@
     <string name="seed_for_exchange_short">Zum Tauschen</string>
     <string name="seed_exchange_title">Saatgut zum Tauschen</string>
     <string name="seed_exchange_empty">Noch kein Saatgut zum Tauschen. Aktivieren Sie „Zum Tausch verfügbar“ bei einem Samen.</string>
+    <string name="note_link_plants">Pflanzen</string>
+    <string name="note_link_plot">Parzelle</string>
+    <string name="note_link_none">Keines</string>
+    <string name="photo_timeline_title">Fotochronik</string>
+    <string name="photo_timeline_empty">Noch keine Fotos. Verknüpfen Sie eine Notiz mit Foto mit dieser Pflanze oder Parzelle (Schaltflächen Pflanzen oder Parzelle in der Notiz), um die Chronik zu füllen.</string>
+    <string name="photo_timeline_all_year">Ganzes Jahr</string>
+    <string name="photo_timeline_no_viewer">Keine App zum Öffnen dieses Fotos</string>
     <string name="germination_seeds_sown">Gesäte Samen</string>
     <string name="germination_emergence_date">Auflaufdatum</string>
     <string name="germination_emerged_count">Aufgelaufene Pflanzen</string>
@@ -506,8 +513,8 @@
         <item quantity="other">%1$d Aussaaten, die letzte am %2$s</item>
     </plurals>
     <plurals name="series_edit_message">
-        <item quantity="one">Beschreibung, Pflanzen, Beet und gesäte Samen auch auf die %d folgende Aussaat der Serie übertragen? Die Daten bleiben gleich.</item>
-        <item quantity="other">Beschreibung, Pflanzen, Beet und gesäte Samen auch auf die %d folgenden Aussaaten der Serie übertragen? Die Daten bleiben gleich.</item>
+        <item quantity="one">Beschreibung, Pflanzen, Parzelle und gesäte Samen auch auf die %d folgende Aussaat der Serie übertragen? Die Daten bleiben gleich.</item>
+        <item quantity="other">Beschreibung, Pflanzen, Parzelle und gesäte Samen auch auf die %d folgenden Aussaaten der Serie übertragen? Die Daten bleiben gleich.</item>
     </plurals>
     <plurals name="series_delete_message">
         <item quantity="one">Diese Aussaat gehört zu einer Serie. Auch die %d folgende, noch nicht erledigte Aussaat löschen?</item>

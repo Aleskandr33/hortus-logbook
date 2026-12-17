@@ -16,6 +16,7 @@ class SeedAdapter(
     private val onDeleteClick: (Seed) -> Unit,
     private val onHistoryClick: (Seed) -> Unit,
     private val onStatisticsClick: (Seed) -> Unit,
+    private val onPhotosClick: (Seed) -> Unit,
     private val onSeedClick: (Seed) -> Unit
 ) : ListAdapter<Seed, SeedAdapter.ViewHolder>(SeedDiffCallback()) {
 
@@ -68,6 +69,7 @@ class SeedAdapter(
                 deleteButton.setOnClickListener { onDeleteClick(seed) }
                 historyButton.setOnClickListener { onHistoryClick(seed) }
                 statisticsButton.setOnClickListener { onStatisticsClick(seed) }
+                photosButton.setOnClickListener { onPhotosClick(seed) }
             }
         }
     }
