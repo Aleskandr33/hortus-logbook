@@ -116,7 +116,7 @@
     <string name="assistant_open">Ouvrir l\'assistant</string>
     <string name="assistant_overdue_suffix">en retard</string>
     <string name="assistant_overdue_badge">EN RETARD</string>
-    <string name="assistant_overdue_desc">La période de %1$s a commencé le %2$s. N\'oubliez pas !</string>
+    <string name="assistant_overdue_desc">La période de %1$s se termine le %2$s. N\'oubliez pas !</string>
     <string name="assistant_urgency_banner">%d en retard</string>
 
     <string name="priority_high">Haute</string>

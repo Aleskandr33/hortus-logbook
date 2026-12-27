@@ -242,7 +242,7 @@
     <string name="assistant_open">Abrir asistente</string>
     <string name="assistant_overdue_suffix">atrasado</string>
     <string name="assistant_overdue_badge">ATRASADO</string>
-    <string name="assistant_overdue_desc">El período de %1$s comenzó el %2$s. ¡No lo olvides!</string>
+    <string name="assistant_overdue_desc">El período de %1$s termina el %2$s. ¡No lo olvides!</string>
     <string name="assistant_urgency_banner">%d atrasado(s)</string>
 
     <string name="priority_high">Alta</string>

@@ -244,7 +244,7 @@
     <string name="assistant_open">Open assistant</string>
     <string name="assistant_overdue_suffix">overdue</string>
     <string name="assistant_overdue_badge">OVERDUE</string>
-    <string name="assistant_overdue_desc">The %1$s period started on %2$s. Don\'t forget!</string>
+    <string name="assistant_overdue_desc">The %1$s period ends on %2$s. Don\'t forget!</string>
     <string name="assistant_urgency_banner">%d overdue</string>
 
     <string name="priority_high">High</string>

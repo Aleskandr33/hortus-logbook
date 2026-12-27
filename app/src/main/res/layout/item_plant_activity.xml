@@ -40,6 +40,15 @@
                 tools:chipBackgroundColor="@color/design_default_color_error" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/activityDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Graines prêtes à être semées maintenant" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/plantsRecyclerView"
             android:layout_width="match_parent"

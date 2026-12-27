@@ -211,7 +211,7 @@
     <string name="assistant_open">Assistent öffnen</string>
     <string name="assistant_overdue_suffix">überfällig</string>
     <string name="assistant_overdue_badge">ÜBERFÄLLIG</string>
-    <string name="assistant_overdue_desc">Die %1$s-Periode begann am %2$s. Vergessen Sie nicht!</string>
+    <string name="assistant_overdue_desc">Die %1$s-Periode endet am %2$s. Vergessen Sie nicht!</string>
     <string name="assistant_urgency_banner">%d überfällig</string>
 
 

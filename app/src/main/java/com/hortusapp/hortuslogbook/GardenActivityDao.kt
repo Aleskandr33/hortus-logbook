@@ -142,18 +142,6 @@ interface GardenActivityDao {
     fun getActivitiesByIds(activityIds: List<Long>): Flow<List<GardenActivity>>
     
     @Query("""
-        SELECT * FROM activities 
-        WHERE type = :activityType
-        AND date BETWEEN :startDate AND :endDate 
-        ORDER BY date DESC
-    """)
-    suspend fun getActivitiesByTypeInDateRange(
-        activityType: String,
-        startDate: Long,
-        endDate: Long
-    ): List<GardenActivity>
-    
-    @Query("""
         SELECT * FROM activities
         WHERE type IN (:activityTypes)
         AND garden_plot_id = :plotId

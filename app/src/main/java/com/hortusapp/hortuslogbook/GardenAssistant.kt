@@ -6,8 +6,6 @@ import com.hortusapp.hortuslogbook.constants.ActivityType
 import com.hortusapp.hortuslogbook.constants.toLocalizedString
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 
 
 /**
@@ -65,16 +63,8 @@ class GardenAssistant(
         val today = LocalDate.now()
         val advice = mutableListOf<AdviceItem>()
 
-        // Overdue tasks first (highest priority)
-        advice.addAll(getOverdueAdvice(today))
-
-        // Add activity-specific advice
-        advice.addAll(getSowingAdvice(today))
-        advice.addAll(getPlantingAdvice(today))
-        advice.addAll(getFloweringAdvice(today))
-        advice.addAll(getHarvestAdvice(today))
-        advice.addAll(getPruningAdvice(today))
-        advice.addAll(getMultiplicationAdvice(today))
+        // Semis, plantations, récoltes… : les retards d'abord
+        advice.addAll(getPeriodAdvice(today))
         advice.addAll(getCompanionPlantingAdvice())
         advice.addAll(getRotationAdvice())
         advice.addAll(getProblemAdvice(today))
@@ -93,7 +83,7 @@ class GardenAssistant(
         fun plantInfos(list: List<Seed>) = list.map { PlantInfo(it.name, it.variety) }.sortedBy { it.getDisplayName() }
 
         val advice = mutableListOf<AdviceItem>()
-        val holdBack = FrostAdvice.plantsToHoldBack(seeds, frost, today)
+        val holdBack = seedsHeldBackByFrost(today)
         if (holdBack.isNotEmpty()) {
             advice += AdviceItem(
                 title = context.getString(R.string.advice_frost_spring_title, FrostText.format(frost.lastSpringFrost!!)),
@@ -153,708 +143,155 @@ class GardenAssistant(
             }
     }
 
+    private class CardTexts(val todoTitle: Int, val todoDesc: Int, val doneTitle: Int, val doneDesc: Int)
+
+    private val cardTexts = mapOf(
+        AdviceType.SOWING to CardTexts(
+            R.string.advice_sowing_pending_title_grouped, R.string.advice_sowing_pending_desc_grouped,
+            R.string.advice_sowing_completed_title_grouped, R.string.advice_sowing_completed_desc_grouped
+        ),
+        AdviceType.PLANTING to CardTexts(
+            R.string.advice_planting_pending_title_grouped, R.string.advice_planting_pending_desc_grouped,
+            R.string.advice_planting_completed_title_grouped, R.string.advice_planting_completed_desc_grouped
+        ),
+        AdviceType.FLOWERING to CardTexts(
+            R.string.advice_flowering_pending_title_grouped, R.string.advice_flowering_pending_desc_grouped,
+            R.string.advice_flowering_observed_title_grouped, R.string.advice_flowering_observed_desc_grouped
+        ),
+        AdviceType.HARVEST to CardTexts(
+            R.string.advice_harvest_pending_title_grouped, R.string.advice_harvest_pending_desc_grouped,
+            R.string.advice_harvest_recent_title_grouped, R.string.advice_harvest_recent_desc_grouped
+        ),
+        AdviceType.PRUNING to CardTexts(
+            R.string.advice_pruning_pending_title_grouped, R.string.advice_pruning_pending_desc_grouped,
+            R.string.advice_pruning_recent_title_grouped, R.string.advice_pruning_recent_desc_grouped
+        ),
+        AdviceType.MULTIPLICATION to CardTexts(
+            R.string.advice_multiplication_pending_title_grouped, R.string.advice_multiplication_pending_desc_grouped,
+            R.string.advice_multiplication_recent_title_grouped, R.string.advice_multiplication_recent_desc_grouped
+        )
+    )
+
+    private class PlantTask(val plant: PlantInfo, val type: AdviceType, val task: PeriodTasks.Task)
+
     /**
-     * Detect overdue tasks: plants whose period started > 15 days ago
-     * with no corresponding activity recorded this season
+     * Semis, plantations, floraisons, récoltes, tailles et multiplications de la période en cours
+     * (voir [PeriodTasks]). Chaque plante n'est que dans une carte par type de tâche : en retard,
+     * à faire ou faite.
      */
-    private suspend fun getOverdueAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val seeds = seedRepository.getAllSeeds().first()
-        val perennials = perennialRepository.getAllPerennials().first()
+    private suspend fun getPeriodAdvice(today: LocalDate): List<AdviceItem> {
+        val tasks = (seedTasks(today) + perennialTasks(today)).sortedBy { it.plant.getDisplayName() }
 
-        // Check periods for overdue detection
-        val overdueThreshold = 15L // days
-
-        // Map PeriodType to ActivityType for checking recorded activities
-        val periodToActivity = mapOf(
-            PeriodType.SOWING to ActivityType.SOWING,
-            PeriodType.PLANTING to ActivityType.PLANTING,
-            PeriodType.PRUNING to ActivityType.PRUNING,
-            PeriodType.MULTIPLICATION to ActivityType.MULTIPLICATION
-        )
-
-        val periodToAdviceType = mapOf(
-            PeriodType.SOWING to AdviceType.SOWING,
-            PeriodType.PLANTING to AdviceType.PLANTING,
-            PeriodType.PRUNING to AdviceType.PRUNING,
-            PeriodType.MULTIPLICATION to AdviceType.MULTIPLICATION
-        )
-
-        val periodToActionName = mapOf(
-            PeriodType.SOWING to context.getString(R.string.assistant_tab_sowing).lowercase(),
-            PeriodType.PLANTING to context.getString(R.string.assistant_tab_planting).lowercase(),
-            PeriodType.PRUNING to context.getString(R.string.assistant_tab_pruning).lowercase(),
-            PeriodType.MULTIPLICATION to context.getString(R.string.assistant_tab_multiplication).lowercase()
-        )
-
-        // Get recent activities for each type (last 6 months)
-        val sixMonthsAgoTimestamp = today.minusMonths(6).toEpochDay() * 24 * 60 * 60 * 1000
-        val nowTimestamp = System.currentTimeMillis()
-
-        // Cache activity-to-plant associations
-        val activitySeedIds = mutableMapOf<String, Set<Int>>()
-        val activityPerennialIds = mutableMapOf<String, Set<Int>>()
-
-        for ((periodType, activityType) in periodToActivity) {
-            val activities = gardenActivityDao.getActivitiesByTypeInDateRange(
-                activityType.name, sixMonthsAgoTimestamp, nowTimestamp
-            )
-            val seedIds = mutableSetOf<Int>()
-            val perennialIds = mutableSetOf<Int>()
-            for (activity in activities) {
-                seedIds.addAll(activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first())
-                perennialIds.addAll(activityPlantAssociationDao.getPerennialIdsForActivity(activity.id).first())
-            }
-            activitySeedIds[periodType.name] = seedIds
-            activityPerennialIds[periodType.name] = perennialIds
-        }
-
-        // Check seeds for overdue periods
-        for (seed in seeds) {
-            for (period in seed.periods) {
-                val periodType = period.type
-                if (periodType !in periodToActivity) continue
-
-                if (!isDateInPeriod(today, period.startDate, period.endDate)) continue
-
-                // Check if period started > 15 days ago
-                val periodStartThisYear = period.startDate.withYear(today.year)
-                val adjustedStart = if (periodStartThisYear.isAfter(today) && period.startDate.monthValue > today.monthValue) {
-                    period.startDate.withYear(today.year - 1)
-                } else {
-                    periodStartThisYear
-                }
-
-                val daysSinceStart = ChronoUnit.DAYS.between(adjustedStart, today)
-                if (daysSinceStart < overdueThreshold) continue
-
-                // Check if activity was already recorded
-                val recordedSeedIds = activitySeedIds[periodType.name] ?: emptySet()
-                if (seed.id in recordedSeedIds) continue
-
-                val actionName = periodToActionName[periodType] ?: continue
-                val adviceType = periodToAdviceType[periodType] ?: continue
-                val startDateFormatted = DateTimeFormatter.ofPattern("d MMMM").format(adjustedStart)
-
-                advice.add(
-                    AdviceItem(
-                        title = "${seed.name} — $actionName ${context.getString(R.string.assistant_overdue_suffix)}",
-                        description = context.getString(R.string.assistant_overdue_desc, actionName, startDateFormatted),
-                        priority = AdvicePriority.HIGH,
-                        type = adviceType,
-                        plants = listOf(PlantInfo(seed.name, seed.variety)),
-                        isOverdue = true
-                    )
-                )
-            }
-        }
-
-        // Check perennials for overdue periods
-        for (perennial in perennials) {
-            for (period in perennial.periods) {
-                val periodType = period.type
-                if (periodType !in periodToActivity) continue
-
-                if (!isDateInPeriod(today, period.startDate, period.endDate)) continue
-
-                val periodStartThisYear = period.startDate.withYear(today.year)
-                val adjustedStart = if (periodStartThisYear.isAfter(today) && period.startDate.monthValue > today.monthValue) {
-                    period.startDate.withYear(today.year - 1)
-                } else {
-                    periodStartThisYear
-                }
-
-                val daysSinceStart = ChronoUnit.DAYS.between(adjustedStart, today)
-                if (daysSinceStart < overdueThreshold) continue
-
-                val recordedPerennialIds = activityPerennialIds[periodType.name] ?: emptySet()
-                if (perennial.id in recordedPerennialIds) continue
-
-                val actionName = periodToActionName[periodType] ?: continue
-                val adviceType = periodToAdviceType[periodType] ?: continue
-                val startDateFormatted = DateTimeFormatter.ofPattern("d MMMM").format(adjustedStart)
-
-                advice.add(
-                    AdviceItem(
-                        title = "${perennial.name} — $actionName ${context.getString(R.string.assistant_overdue_suffix)}",
-                        description = context.getString(R.string.assistant_overdue_desc, actionName, startDateFormatted),
-                        priority = AdvicePriority.HIGH,
-                        type = adviceType,
-                        plants = listOf(PlantInfo(perennial.name, perennial.variety)),
-                        isOverdue = true
-                    )
-                )
-            }
-        }
-
-        return advice
-    }
-    
-    private suspend fun getSowingAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val seeds = seedRepository.getAllSeeds().first()
-        
-        // Current sowings (seeds that should be sown around now)
-        val currentSowings = seeds.filter { seed ->
-            seed.periods.any { period ->
-                period.type == PeriodType.SOWING && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Get sowing activities from the past 3 months (shorter period than planting)
-        val threeMonthsAgo = today.minusMonths(3)
-        val threeMonthsAgoTimestamp = threeMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all sowing activities from the past 3 months
-        val sowingActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.SOWING.name, 
-            threeMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all seeds that were sown recently
-        val sownSeedIds = mutableSetOf<Int>()
-        val sownSeedsInfo = mutableListOf<PlantInfo>()
-        for (activity in sowingActivities) {
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            sownSeedIds.addAll(seedIds)
-            
-            // Get seed details for sown seeds that are still in current sowing period
-            for (seedId in seedIds) {
-                val seed = seeds.find { it.id == seedId }
-                if (seed != null && currentSowings.contains(seed)) {
-                    sownSeedsInfo.add(PlantInfo(seed.name, seed.variety))
-                }
-            }
-        }
-        
-        // Filter current sowings to only include seeds that haven't been sown yet
-        val sowingsToMake = currentSowings.filter { seed ->
-            !sownSeedIds.contains(seed.id)
-        }
-        
-        // Card 1: Semis à faire (seeds in current period not yet sown) - priorité HIGH pour apparaître en premier
-        if (sowingsToMake.isNotEmpty()) {
-            val plants = sowingsToMake.map { PlantInfo(it.name, it.variety) }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_sowing_pending_title_grouped),
-                    description = context.getString(R.string.advice_sowing_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.SOWING,
+        val late = tasks.filter { it.task.state == PeriodTasks.State.LATE }
+            .sortedBy { it.task.periodEnd }
+            .map { lateAdvice(it) }
+        val cards = cardTexts.flatMap { (type, texts) ->
+            fun card(state: PeriodTasks.State, title: Int, desc: Int, priority: AdvicePriority): AdviceItem? {
+                val plants = tasks.filter { it.type == type && it.task.state == state }.map { it.plant }.distinct()
+                return if (plants.isEmpty()) null else AdviceItem(
+                    title = context.getString(title),
+                    description = context.getString(desc),
+                    priority = priority,
+                    type = type,
                     plants = plants,
                     isGroupedPlantActivity = true
                 )
+            }
+            listOfNotNull(
+                card(PeriodTasks.State.TODO, texts.todoTitle, texts.todoDesc, AdvicePriority.HIGH),
+                card(PeriodTasks.State.DONE, texts.doneTitle, texts.doneDesc, AdvicePriority.LOW)
             )
         }
-        
-        // Card 2: Semis déjà effectués (recently sown seeds still in current period) - priorité LOW pour apparaître en second
-        if (sownSeedsInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniqueSownSeeds = sownSeedsInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_sowing_completed_title_grouped),
-                    description = context.getString(R.string.advice_sowing_completed_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.SOWING,
-                    plants = uniqueSownSeeds,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
+        return late + cards
     }
-    
-    private suspend fun getPlantingAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val seeds = seedRepository.getAllSeeds().first()
-        
-        // Look for seeds that should be planted (transplanted) now
-        val plantsToTransplant = seeds.filter { seed ->
-            seed.periods.any { period ->
-                period.type == PeriodType.PLANTING && 
-                isDateInPeriod(today, period.startDate, period.endDate)
+
+    private fun lateAdvice(late: PlantTask): AdviceItem {
+        val action = context.getString(
+            when (late.type) {
+                AdviceType.SOWING -> R.string.assistant_tab_sowing
+                AdviceType.PLANTING -> R.string.assistant_tab_planting
+                AdviceType.PRUNING -> R.string.assistant_tab_pruning
+                else -> R.string.assistant_tab_multiplication
             }
-        }
-        
-        // Filter to only include seeds that have been sown in the past 6 months
-        val sixMonthsAgo = today.minusMonths(6)
-        val sixMonthsAgoTimestamp = sixMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all sowing activities from the past 6 months
-        val sowingActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.SOWING.name, 
-            sixMonthsAgoTimestamp,
-            System.currentTimeMillis()
+        ).lowercase()
+        val plantLabel = PlantProblemText.plantLabel(late.plant.name, late.plant.variety)
+        return AdviceItem(
+            title = "$plantLabel — $action ${context.getString(R.string.assistant_overdue_suffix)}",
+            description = context.getString(
+                R.string.assistant_overdue_desc, action, PlantProblemText.dayAndMonth(late.task.periodEnd)
+            ),
+            priority = AdvicePriority.HIGH,
+            type = late.type,
+            plants = listOf(late.plant),
+            isOverdue = true
         )
-        
-        // Get all planting activities from the past 6 months
-        val plantingActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.PLANTING.name, 
-            sixMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all seeds that were sown in these activities
-        val sownSeedIds = mutableSetOf<Int>()
-        for (activity in sowingActivities) {
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            sownSeedIds.addAll(seedIds)
-        }
-        
-        // Get all seeds that were already planted
-        val plantedSeedIds = mutableSetOf<Int>()
-        val plantedSeedsInfo = mutableListOf<PlantInfo>()
-        for (activity in plantingActivities) {
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            plantedSeedIds.addAll(seedIds)
-            
-            // Get seed details for planted seeds
-            for (seedId in seedIds) {
-                val seed = seeds.find { it.id == seedId }
-                if (seed != null) {
-                    plantedSeedsInfo.add(PlantInfo(seed.name, seed.variety))
-                }
-            }
-        }
-        
-        // Filter plantation recommendations to only include sown seeds that haven't been planted yet
-        val sownPlantsToTransplant = plantsToTransplant.filter { seed ->
-            sownSeedIds.contains(seed.id) && !plantedSeedIds.contains(seed.id)
-        }
-        
-        // Card 1: Plantations à faire (sown seeds ready for transplanting) - priorité HIGH pour apparaître en premier
-        if (sownPlantsToTransplant.isNotEmpty()) {
-            val plants = sownPlantsToTransplant.map { PlantInfo(it.name, it.variety) }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_planting_pending_title_grouped),
-                    description = context.getString(R.string.advice_planting_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.PLANTING,
-                    plants = plants,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        // Card 2: Plantations déjà effectuées (recently completed plantings) - priorité LOW pour apparaître en second
-        if (plantedSeedsInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniquePlantedSeeds = plantedSeedsInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_planting_completed_title_grouped),
-                    description = context.getString(R.string.advice_planting_completed_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.PLANTING,
-                    plants = uniquePlantedSeeds,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
     }
-    
-    private suspend fun getFloweringAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val perennials = perennialRepository.getAllPerennials().first()
-        
-        // Look for plants currently flowering
-        val floweringPlants = perennials.filter { perennial ->
-            perennial.periods.any { period ->
-                period.type == PeriodType.FLOWERING && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Get flowering activities from the past 2 months (flowering period is shorter)
-        val twoMonthsAgo = today.minusMonths(2)
-        val twoMonthsAgoTimestamp = twoMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all flowering activities from the past 2 months
-        val floweringActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.FLOWERING.name, 
-            twoMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all perennials that had flowering activities recently
-        val observedPerennialIds = mutableSetOf<Int>()
-        val observedPerennialsInfo = mutableListOf<PlantInfo>()
-        for (activity in floweringActivities) {
-            val perennialIds = activityPlantAssociationDao.getPerennialIdsForActivity(activity.id).first()
-            observedPerennialIds.addAll(perennialIds)
-            
-            // Get perennial details for observed flowerings that are still in current flowering period
-            for (perennialId in perennialIds) {
-                val perennial = perennials.find { it.id == perennialId }
-                if (perennial != null && floweringPlants.contains(perennial)) {
-                    observedPerennialsInfo.add(PlantInfo(perennial.name, perennial.variety))
-                }
-            }
-        }
-        
-        // Filter flowering plants to only include those not yet observed
-        val floweringsToObserve = floweringPlants.filter { perennial ->
-            !observedPerennialIds.contains(perennial.id)
-        }
-        
-        // Card 1: Floraisons à observer (plants in flowering period not yet observed) - priorité HIGH pour apparaître en premier
-        if (floweringsToObserve.isNotEmpty()) {
-            val plants = floweringsToObserve.map { PlantInfo(it.name, it.variety) }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_flowering_pending_title_grouped),
-                    description = context.getString(R.string.advice_flowering_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.FLOWERING,
-                    plants = plants,
-                    isGroupedPlantActivity = true
-                )
+
+    private suspend fun seedTasks(today: LocalDate): List<PlantTask> {
+        val activities = gardenActivityDao.getAllActivities().first().associateBy { it.id }
+        val activitiesBySeed = activityPlantAssociationDao.getAllActivitySeedAssociations().first()
+            .groupBy({ it.seedId }, { activities[it.activityId] })
+        // Ne pas conseiller de planter ce que l'alerte de gel dit de retenir
+        val heldBackIds = seedsHeldBackByFrost(today).map { it.id }.toSet()
+
+        return seedRepository.getAllSeeds().first().flatMap { seed ->
+            val done = activitiesBySeed[seed.id].orEmpty().filterNotNull()
+            fun periods(type: PeriodType) =
+                seed.periods.filter { it.type == type }.map { PeriodTasks.Period(it.startDate, it.endDate) }
+            val sowings = done.filter { it.typeKey == ActivityType.SOWING.storageKey }
+                .map { PeriodTasks.Sowing(DateUtils.millisToLocalDate(it.date), onPlot = it.gardenPlotId != null) }
+            val plantings = done.datesOf(ActivityType.PLANTING)
+
+            val plant = PlantInfo(seed.name, seed.variety)
+            listOfNotNull(
+                PeriodTasks.task(periods(PeriodType.SOWING), sowings.map { it.date }, today)
+                    ?.let { PlantTask(plant, AdviceType.SOWING, it) },
+                PeriodTasks.planting(
+                    periods(PeriodType.PLANTING), periods(PeriodType.SOWING).isNotEmpty(), sowings, plantings, today
+                )?.takeIf { it.state == PeriodTasks.State.DONE || seed.id !in heldBackIds }
+                    ?.let { PlantTask(plant, AdviceType.PLANTING, it) },
+                PeriodTasks.harvest(
+                    periods(PeriodType.HARVEST), sowings.map { it.date } + plantings,
+                    done.datesOf(ActivityType.HARVEST), today
+                )?.let { PlantTask(plant, AdviceType.HARVEST, it) }
             )
         }
-        
-        // Card 2: Floraisons observées (recently observed flowerings still in current period) - priorité LOW pour apparaître en second
-        if (observedPerennialsInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniqueObservedPerennials = observedPerennialsInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_flowering_observed_title_grouped),
-                    description = context.getString(R.string.advice_flowering_observed_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.FLOWERING,
-                    plants = uniqueObservedPerennials,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
     }
-    
-    private suspend fun getHarvestAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val seeds = seedRepository.getAllSeeds().first()
-        val perennials = perennialRepository.getAllPerennials().first()
-        
-        // Consider annual plants (seeds) that are currently in harvest period
-        val harvestableSeeds = seeds.filter { seed ->
-            seed.periods.any { period ->
-                period.type == PeriodType.HARVEST && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Consider perennial plants that are currently in harvest period
-        val harvestablePerennials = perennials.filter { perennial ->
-            perennial.periods.any { period ->
-                period.type == PeriodType.HARVEST && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Get planting and sowing activities from the past 10 months (to include autumn sowing from previous year)
-        val tenMonthsAgo = today.minusMonths(10)
-        val tenMonthsAgoTimestamp = tenMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all planting activities from the past 10 months
-        val plantingActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.PLANTING.name, 
-            tenMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all sowing activities from the past 10 months (for direct sowing like spinach, beans, winter fava beans, etc.)
-        val sowingActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.SOWING.name, 
-            tenMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all seeds that were planted OR sown in the past 10 months
-        val plantedOrSownRecentlySeedIds = mutableSetOf<Int>()
-        
-        // From planting activities (transplanted plants)
-        for (activity in plantingActivities) {
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            plantedOrSownRecentlySeedIds.addAll(seedIds)
-        }
-        
-        // From sowing activities (direct sown plants)
-        for (activity in sowingActivities) {
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            plantedOrSownRecentlySeedIds.addAll(seedIds)
-        }
-        
-        // Filter harvestable seeds to only include those planted OR sown in the past 10 months
-        val harvestableAndPlantedSeeds = harvestableSeeds.filter { seed ->
-            plantedOrSownRecentlySeedIds.contains(seed.id)
-        }
-        
-        // Get harvest activities from the past month (harvest period is shorter)
-        val oneMonthAgo = today.minusMonths(1)
-        val oneMonthAgoTimestamp = oneMonthAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all harvest activities from the past month
-        val harvestActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.HARVEST.name, 
-            oneMonthAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all seeds and perennials that were harvested recently
-        val recentlyHarvestedSeedIds = mutableSetOf<Int>()
-        val recentlyHarvestedPerennialIds = mutableSetOf<Int>()
-        val recentlyHarvestedInfo = mutableListOf<PlantInfo>()
-        
-        for (activity in harvestActivities) {
-            // Handle seeds (annuals)
-            val seedIds = activityPlantAssociationDao.getSeedIdsForActivity(activity.id).first()
-            recentlyHarvestedSeedIds.addAll(seedIds)
-            
-            // Handle perennials
-            val perennialIds = activityPlantAssociationDao.getPerennialIdsForActivity(activity.id).first()
-            recentlyHarvestedPerennialIds.addAll(perennialIds)
-            
-            // Get seed details for recently harvested seeds that are still in harvest period
-            for (seedId in seedIds) {
-                val seed = seeds.find { it.id == seedId }
-                if (seed != null && harvestableAndPlantedSeeds.contains(seed)) {
-                    recentlyHarvestedInfo.add(PlantInfo(seed.name, seed.variety))
-                }
-            }
-            
-            // Get perennial details for recently harvested perennials that are still in harvest period
-            for (perennialId in perennialIds) {
-                val perennial = perennials.find { it.id == perennialId }
-                if (perennial != null && harvestablePerennials.contains(perennial)) {
-                    recentlyHarvestedInfo.add(PlantInfo(perennial.name, perennial.variety))
-                }
-            }
-        }
-        
-        // Filter harvestable seeds to only include those not recently harvested (to avoid over-harvesting)
-        val seedsToHarvest = harvestableAndPlantedSeeds.filter { seed ->
-            !recentlyHarvestedSeedIds.contains(seed.id)
-        }
-        
-        // Filter harvestable perennials to only include those not recently harvested
-        val perennialsToHarvest = harvestablePerennials.filter { perennial ->
-            !recentlyHarvestedPerennialIds.contains(perennial.id)
-        }
-        
-        // Combine all plants ready for harvest
-        val allPlantsToHarvest = mutableListOf<PlantInfo>()
-        allPlantsToHarvest.addAll(seedsToHarvest.map { PlantInfo(it.name, it.variety) })
-        allPlantsToHarvest.addAll(perennialsToHarvest.map { PlantInfo(it.name, it.variety) })
-        
-        // Card 1: Récoltes à faire (annuals planted this year + perennials ready for harvest) - priorité HIGH pour apparaître en premier
-        if (allPlantsToHarvest.isNotEmpty()) {
-            val plants = allPlantsToHarvest.sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_harvest_pending_title_grouped),
-                    description = context.getString(R.string.advice_harvest_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.HARVEST,
-                    plants = plants,
-                    isGroupedPlantActivity = true
-                )
+
+    private suspend fun perennialTasks(today: LocalDate): List<PlantTask> {
+        val activities = gardenActivityDao.getAllActivities().first().associateBy { it.id }
+        val activitiesByPerennial = activityPlantAssociationDao.getAllActivityPerennialAssociations().first()
+            .groupBy({ it.perennialId }, { activities[it.activityId] })
+
+        return perennialRepository.getAllPerennials().first().flatMap { perennial ->
+            val done = activitiesByPerennial[perennial.id].orEmpty().filterNotNull()
+            fun periods(type: PeriodType) =
+                perennial.periods.filter { it.type == type }.map { PeriodTasks.Period(it.startDate, it.endDate) }
+            val plant = PlantInfo(perennial.name, perennial.variety)
+
+            val flowering = PeriodTasks.task(periods(PeriodType.FLOWERING), done.datesOf(ActivityType.FLOWERING), today)
+                // Une floraison s'observe : elle n'est jamais en retard
+                ?.let { if (it.state == PeriodTasks.State.LATE) it.copy(state = PeriodTasks.State.TODO) else it }
+            listOfNotNull(
+                flowering?.let { PlantTask(plant, AdviceType.FLOWERING, it) },
+                PeriodTasks.harvest(periods(PeriodType.HARVEST), null, done.datesOf(ActivityType.HARVEST), today)
+                    ?.let { PlantTask(plant, AdviceType.HARVEST, it) },
+                PeriodTasks.task(periods(PeriodType.PRUNING), done.datesOf(ActivityType.PRUNING), today)
+                    ?.let { PlantTask(plant, AdviceType.PRUNING, it) },
+                PeriodTasks.task(periods(PeriodType.MULTIPLICATION), done.datesOf(ActivityType.MULTIPLICATION), today)
+                    ?.let { PlantTask(plant, AdviceType.MULTIPLICATION, it) }
             )
         }
-        
-        // Card 2: Récemment récoltées (recently harvested plants still in harvest period) - priorité LOW pour apparaître en second
-        if (recentlyHarvestedInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniqueRecentlyHarvested = recentlyHarvestedInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_harvest_recent_title_grouped),
-                    description = context.getString(R.string.advice_harvest_recent_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.HARVEST,
-                    plants = uniqueRecentlyHarvested,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
     }
-    
-    private suspend fun getPruningAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val perennials = perennialRepository.getAllPerennials().first()
-        
-        // Look for perennials that need pruning
-        val plantsToPrune = perennials.filter { perennial ->
-            perennial.periods.any { period ->
-                period.type == PeriodType.PRUNING && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Get pruning activities from the past 3 months (pruning period is moderate)
-        val threeMonthsAgo = today.minusMonths(3)
-        val threeMonthsAgoTimestamp = threeMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all pruning activities from the past 3 months
-        val pruningActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.PRUNING.name, 
-            threeMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all perennials that were pruned recently
-        val recentlyPrunedPerennialIds = mutableSetOf<Int>()
-        val recentlyPrunedPerennialsInfo = mutableListOf<PlantInfo>()
-        for (activity in pruningActivities) {
-            val perennialIds = activityPlantAssociationDao.getPerennialIdsForActivity(activity.id).first()
-            recentlyPrunedPerennialIds.addAll(perennialIds)
-            
-            // Get perennial details for recently pruned perennials that are still in pruning period
-            for (perennialId in perennialIds) {
-                val perennial = perennials.find { it.id == perennialId }
-                if (perennial != null && plantsToPrune.contains(perennial)) {
-                    recentlyPrunedPerennialsInfo.add(PlantInfo(perennial.name, perennial.variety))
-                }
-            }
-        }
-        
-        // Filter pruning perennials to only include those not recently pruned
-        val pruningsToMake = plantsToPrune.filter { perennial ->
-            !recentlyPrunedPerennialIds.contains(perennial.id)
-        }
-        
-        // Card 1: Tailles à faire (perennials in pruning period not recently pruned) - priorité HIGH pour apparaître en premier
-        if (pruningsToMake.isNotEmpty()) {
-            val plants = pruningsToMake.map { PlantInfo(it.name, it.variety) }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_pruning_pending_title_grouped),
-                    description = context.getString(R.string.advice_pruning_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.PRUNING,
-                    plants = plants,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        // Card 2: Récemment taillées (recently pruned perennials still in pruning period) - priorité LOW pour apparaître en second
-        if (recentlyPrunedPerennialsInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniqueRecentlyPruned = recentlyPrunedPerennialsInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_pruning_recent_title_grouped),
-                    description = context.getString(R.string.advice_pruning_recent_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.PRUNING,
-                    plants = uniqueRecentlyPruned,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
+
+    private fun List<GardenActivity>.datesOf(type: ActivityType): List<LocalDate> =
+        filter { it.typeKey == type.storageKey }.map { DateUtils.millisToLocalDate(it.date) }
+
+    private suspend fun seedsHeldBackByFrost(today: LocalDate): List<Seed> {
+        val frost = settingsManager.frostSettings.first()?.dates ?: return emptyList()
+        return FrostAdvice.plantsToHoldBack(seedRepository.getAllSeeds().first(), frost, today)
     }
-    
-    private suspend fun getMultiplicationAdvice(today: LocalDate): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        val perennials = perennialRepository.getAllPerennials().first()
-        
-        // Look for perennials ready for multiplication
-        val plantsToMultiply = perennials.filter { perennial ->
-            perennial.periods.any { period ->
-                period.type == PeriodType.MULTIPLICATION && 
-                isDateInPeriod(today, period.startDate, period.endDate)
-            }
-        }
-        
-        // Get multiplication activities from the past 6 months (multiplication is less frequent)
-        val sixMonthsAgo = today.minusMonths(6)
-        val sixMonthsAgoTimestamp = sixMonthsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-        
-        // Get all multiplication activities from the past 6 months
-        val multiplicationActivities = gardenActivityDao.getActivitiesByTypeInDateRange(
-            ActivityType.MULTIPLICATION.name, 
-            sixMonthsAgoTimestamp,
-            System.currentTimeMillis()
-        )
-        
-        // Get all perennials that were multiplied recently
-        val recentlyMultipliedPerennialIds = mutableSetOf<Int>()
-        val recentlyMultipliedPerennialsInfo = mutableListOf<PlantInfo>()
-        for (activity in multiplicationActivities) {
-            val perennialIds = activityPlantAssociationDao.getPerennialIdsForActivity(activity.id).first()
-            recentlyMultipliedPerennialIds.addAll(perennialIds)
-            
-            // Get perennial details for recently multiplied perennials that are still in multiplication period
-            for (perennialId in perennialIds) {
-                val perennial = perennials.find { it.id == perennialId }
-                if (perennial != null && plantsToMultiply.contains(perennial)) {
-                    recentlyMultipliedPerennialsInfo.add(PlantInfo(perennial.name, perennial.variety))
-                }
-            }
-        }
-        
-        // Filter multiplication perennials to only include those not recently multiplied
-        val multiplicationsToMake = plantsToMultiply.filter { perennial ->
-            !recentlyMultipliedPerennialIds.contains(perennial.id)
-        }
-        
-        // Card 1: Multiplications à faire (perennials in multiplication period not recently multiplied) - priorité HIGH pour apparaître en premier
-        if (multiplicationsToMake.isNotEmpty()) {
-            val plants = multiplicationsToMake.map { PlantInfo(it.name, it.variety) }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_multiplication_pending_title_grouped),
-                    description = context.getString(R.string.advice_multiplication_pending_desc_grouped),
-                    priority = AdvicePriority.HIGH,
-                    type = AdviceType.MULTIPLICATION,
-                    plants = plants,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        // Card 2: Récemment multipliées (recently multiplied perennials still in multiplication period) - priorité LOW pour apparaître en second
-        if (recentlyMultipliedPerennialsInfo.isNotEmpty()) {
-            // Remove duplicates and sort alphabetically
-            val uniqueRecentlyMultiplied = recentlyMultipliedPerennialsInfo.distinctBy { "${it.name}-${it.variety}" }
-                .sortedBy { it.getDisplayName() } // Tri alphabétique
-            advice.add(
-                AdviceItem(
-                    title = context.getString(R.string.advice_multiplication_recent_title_grouped),
-                    description = context.getString(R.string.advice_multiplication_recent_desc_grouped),
-                    priority = AdvicePriority.LOW,
-                    type = AdviceType.MULTIPLICATION,
-                    plants = uniqueRecentlyMultiplied,
-                    isGroupedPlantActivity = true
-                )
-            )
-        }
-        
-        return advice
-    }
-    
+
     /**
      * Rotation des cultures : une carte par parcelle existante, d'après les plantations et les
      * semis en place déjà faits (voir [PlotRotation]).
@@ -988,28 +425,6 @@ class GardenAssistant(
         return lines.joinToString("\n")
     }
 
-    // Helpers
-    
-    private fun isDateInPeriod(today: LocalDate, startDate: LocalDate, endDate: LocalDate): Boolean {
-        // Check if the specific date (ignoring year) is within the period
-        val monthDay = today.monthValue * 100 + today.dayOfMonth
-        val startMonthDay = startDate.monthValue * 100 + startDate.dayOfMonth
-        val endMonthDay = endDate.monthValue * 100 + endDate.dayOfMonth
-        
-        // If period wraps around the year (e.g., Nov-Feb)
-        return if (startMonthDay > endMonthDay) {
-            monthDay >= startMonthDay || monthDay <= endMonthDay
-        } else {
-            monthDay in startMonthDay..endMonthDay
-        }
-    }
-    
-    private fun isDateInPeriodForNextWeek(today: LocalDate, nextWeek: LocalDate, periodStart: LocalDate): Boolean {
-        val periodStartThisYear = periodStart.withYear(today.year)
-        return (periodStartThisYear.isEqual(today) || periodStartThisYear.isAfter(today)) && 
-               (periodStartThisYear.isEqual(nextWeek) || periodStartThisYear.isBefore(nextWeek))
-    }
-    
     /**
      * Generate companion planting advice based on user's plants
      */
@@ -1022,8 +437,7 @@ class GardenAssistant(
         
         // Extract unique normalized plant names (ignore varieties and duplicates)
         val rawPlantNames = (seeds.map { it.name } + perennials.map { it.name })
-        val normalizedNames = rawPlantNames.map { companionPlantingService.normalizePlantName(it) }.distinct()
-        val plantNames = normalizedNames.map { companionPlantingService.translatePlant(it) }.distinct()
+        val plantNames = rawPlantNames.map { companionPlantingService.normalizePlantName(it) }.distinct()
         
         if (plantNames.isEmpty()) {
             // No plants to work with
@@ -1087,7 +501,4 @@ class GardenAssistant(
         
         return advice
     }
-    
-    
-    
 }

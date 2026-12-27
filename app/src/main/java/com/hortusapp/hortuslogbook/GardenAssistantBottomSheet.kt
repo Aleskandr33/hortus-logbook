@@ -97,7 +97,10 @@ class GardenAssistantBottomSheet(
                     updateDisplayedContent()
                 }
                 override fun onTabUnselected(tab: TabLayout.Tab?) {}
-                override fun onTabReselected(tab: TabLayout.Tab?) {}
+                override fun onTabReselected(tab: TabLayout.Tab?) {
+                    // Quitter la liste des retards ouverte depuis le bandeau
+                    updateDisplayedContent()
+                }
             })
         }
     }

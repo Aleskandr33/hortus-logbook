@@ -88,9 +88,6 @@ interface ActivityPlantAssociationDao {
     @Query("DELETE FROM activity_seed_associations WHERE activity_id = :activityId")
     suspend fun deleteActivitySeedAssociations(activityId: Long)
 
-    @Query("SELECT seed_id FROM activity_seed_associations WHERE activity_id = :activityId")
-    fun getSeedIdsForActivity(activityId: Long): Flow<List<Int>>
-
     @Query("""
         SELECT s.* FROM seeds s
         INNER JOIN activity_seed_associations asa ON s.id = asa.seed_id
@@ -103,9 +100,6 @@ interface ActivityPlantAssociationDao {
 
     @Query("DELETE FROM activity_perennial_associations WHERE activity_id = :activityId")
     suspend fun deleteActivityPerennialAssociations(activityId: Long)
-
-    @Query("SELECT perennial_id FROM activity_perennial_associations WHERE activity_id = :activityId")
-    fun getPerennialIdsForActivity(activityId: Long): Flow<List<Int>>
 
     @Query("""
         SELECT p.* FROM perennials p

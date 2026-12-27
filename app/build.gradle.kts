@@ -15,8 +15,8 @@ android {
         applicationId = "com.hortusapp.hortuslogbook"
         minSdk = 26
         targetSdk = 37
-        versionCode = 36
-        versionName = "1.6.0"
+        versionCode = 37
+        versionName = "1.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

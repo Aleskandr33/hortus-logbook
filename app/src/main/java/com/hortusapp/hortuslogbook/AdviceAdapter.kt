@@ -200,6 +200,8 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
 
         fun bind(item: GardenAssistant.AdviceItem) {
             binding.activityTitle.text = item.title
+            binding.activityDescription.text = item.description
+            binding.activityDescription.isVisible = item.description.isNotBlank()
 
             val context = binding.root.context
             val (chipColor, chipText) = getPriorityChipInfo(context, item.priority)
