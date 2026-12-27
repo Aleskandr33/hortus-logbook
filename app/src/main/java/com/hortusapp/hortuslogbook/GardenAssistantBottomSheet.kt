@@ -3,15 +3,22 @@ package com.hortusapp.hortuslogbook
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
+import com.hortusapp.hortuslogbook.constants.ActivityType
 import com.hortusapp.hortuslogbook.databinding.DialogGardenAssistantBinding
+import com.hortusapp.hortuslogbook.di.DialogEntryPoint
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -22,14 +29,19 @@ import java.time.format.FormatStyle
  * urgency banner, expandable cards, and category-filtered tabs.
  */
 class GardenAssistantBottomSheet(
-    private val context: Context,
+    private val activity: AppCompatActivity,
     private val lifecycleOwner: LifecycleOwner,
     private val gardenAssistant: GardenAssistant
 ) {
+    private val context: Context = activity
     private val dialog = BottomSheetDialog(context)
     private val binding = DialogGardenAssistantBinding.inflate(LayoutInflater.from(context))
-    private val adviceAdapter = AdviceAdapter()
+    private val adviceAdapter = AdviceAdapter { plant, item -> showPlantActions(plant, item) }
     private val dashboardAdapter = DashboardAdapter { type -> selectTabForType(type) }
+    private val viewModel by lazy { ViewModelProvider(activity)[GardenViewModel::class.java] }
+    private val entryPoint by lazy {
+        EntryPointAccessors.fromApplication(context.applicationContext, DialogEntryPoint::class.java)
+    }
     private var allAdvice: List<GardenAssistant.AdviceItem> = emptyList()
     private var currentTabType: GardenAssistant.AdviceType? = null // null = "Tous" (dashboard)
 
@@ -267,6 +279,67 @@ class GardenAssistantBottomSheet(
         }
 
         return result
+    }
+
+    /** Toucher une plante : noter la tâche ou ouvrir la fiche. */
+    private fun showPlantActions(plant: GardenAssistant.PlantInfo, item: GardenAssistant.AdviceItem) {
+        val action = item.action
+        if (action == null) {
+            openSheet(plant)
+            return
+        }
+        val choices = arrayOf(
+            context.getString(R.string.assistant_record, action.toLocalizedString(context)),
+            context.getString(R.string.assistant_open_sheet)
+        )
+        MaterialAlertDialogBuilder(context)
+            .setTitle(PlantProblemText.plantLabel(plant.name, plant.variety))
+            .setItems(choices) { _, which -> if (which == 0) recordActivity(plant, action) else openSheet(plant) }
+            .show()
+    }
+
+    private fun openSheet(plant: GardenAssistant.PlantInfo) {
+        val fragment = plant.seedId?.let { SeedListFragment.newInstanceWithSheet(it) }
+            ?: plant.perennialId?.let { PerennialListFragment.newInstanceWithSheet(it) }
+            ?: return
+        dialog.dismiss()
+        activity.supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
+    /** Formulaire d'activité prérempli à la date du jour ; les conseils sont recalculés ensuite. */
+    private fun recordActivity(plant: GardenAssistant.PlantInfo, type: ActivityType) {
+        lifecycleOwner.lifecycleScope.launch {
+            val prefill = ActivityFormDialog.Prefill(
+                type = type,
+                seed = plant.seedId?.let { entryPoint.seedRepository().getAllSeeds().first().find { seed -> seed.id == it } },
+                perennial = plant.perennialId?.let {
+                    entryPoint.perennialRepository().getAllPerennials().first().find { perennial -> perennial.id == it }
+                }
+            )
+            lateinit var form: ActivityFormDialog
+            form = ActivityFormDialog(
+                context = context,
+                lifecycleOwner = lifecycleOwner,
+                selectedDate = System.currentTimeMillis(),
+                prefill = prefill,
+                onActivityCreated = { created, shouldNotify ->
+                    lifecycleOwner.lifecycleScope.launch {
+                        val id = viewModel.addActivity(created)
+                        if (shouldNotify) {
+                            NotificationHelper(context).scheduleActivityNotification(
+                                created.copy(id = id), entryPoint.settingsManager().daysBeforeNotification.first()
+                            )
+                        }
+                        form.saveAssociatedPlants(id)?.join()
+                        loadAdvice()
+                    }
+                }
+            )
+            form.show()
+        }
     }
 
     private fun selectTabForType(type: GardenAssistant.AdviceType) {

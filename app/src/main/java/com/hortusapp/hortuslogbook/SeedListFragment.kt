@@ -43,6 +43,13 @@ class SeedListFragment : Fragment(R.layout.fragment_seed_list) {
     private var onSeedSelectedListener: ((Int, String) -> Unit)? = null
 
     companion object {
+        private const val ARG_OPEN_ID = "open_id"
+
+        /** Liste avec la fiche de cette plante ouverte. */
+        fun newInstanceWithSheet(seedId: Int) = SeedListFragment().apply {
+            arguments = Bundle().apply { putInt(ARG_OPEN_ID, seedId) }
+        }
+
         fun newInstance(onSeedSelected: (Int, String) -> Unit): SeedListFragment {
             return SeedListFragment().apply {
                 this.onSeedSelectedListener = onSeedSelected
@@ -68,6 +75,16 @@ class SeedListFragment : Fragment(R.layout.fragment_seed_list) {
         setupFilterButton()
         setupRenewalButton()
         setupPdfExport()
+        openRequestedSheet()
+    }
+
+    /** Fiche demandée à l'ouverture, une seule fois (pas au retour sur la liste). */
+    private fun openRequestedSheet() {
+        val seedId = arguments?.getInt(ARG_OPEN_ID, 0)?.takeIf { it != 0 } ?: return
+        arguments?.remove(ARG_OPEN_ID)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.getSeedById(seedId).first()?.let { showEditDialog(it) }
+        }
     }
 
     /** Liste des graines à renouveler (toutes les graines, sans tenir compte du filtre). */

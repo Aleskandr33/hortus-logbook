@@ -1007,7 +1007,11 @@
     <string name="advice_harvest_recent_title_grouped">Récemment récoltées</string>
     <string name="advice_harvest_recent_desc_grouped">Plantes récoltées récemment</string>
     <string name="advice_out_of_stock_title">À racheter</string>
-    <string name="advice_out_of_stock_desc">C\'est la bonne période, mais votre stock est épuisé</string>
+    <string name="advice_out_of_stock_desc">Votre stock est épuisé pour ces plantes, à semer ou planter maintenant ou bientôt</string>
+    <string name="advice_upcoming_title">À venir</string>
+    <string name="advice_upcoming_desc">Commence dans les deux prochaines semaines</string>
+    <string name="assistant_record">Noter : %1$s</string>
+    <string name="assistant_open_sheet">Ouvrir la fiche</string>
     <string name="advice_harvest_ending_title">Fin de récolte proche</string>
     <string name="advice_harvest_ending_desc">La période de récolte se termine dans les 15 jours</string>
     <string name="advice_pruning_pending_title_grouped">Tailles à faire</string>

@@ -44,6 +44,13 @@ class PerennialListFragment : Fragment(R.layout.fragment_perennial_list) {
     private var onPerennialSelectedListener: ((Int, String) -> Unit)? = null
 
     companion object {
+        private const val ARG_OPEN_ID = "open_id"
+
+        /** Liste avec la fiche de cette plante ouverte. */
+        fun newInstanceWithSheet(perennialId: Int) = PerennialListFragment().apply {
+            arguments = Bundle().apply { putInt(ARG_OPEN_ID, perennialId) }
+        }
+
         fun newInstance(onPerennialSelected: (Int, String) -> Unit): PerennialListFragment {
             return PerennialListFragment().apply {
                 this.onPerennialSelectedListener = onPerennialSelected
@@ -68,6 +75,16 @@ class PerennialListFragment : Fragment(R.layout.fragment_perennial_list) {
         setupAddButton()
         setupFilterButton()
         setupPdfExport()
+        openRequestedSheet()
+    }
+
+    /** Fiche demandée à l'ouverture, une seule fois (pas au retour sur la liste). */
+    private fun openRequestedSheet() {
+        val perennialId = arguments?.getInt(ARG_OPEN_ID, 0)?.takeIf { it != 0 } ?: return
+        arguments?.remove(ARG_OPEN_ID)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.getPerennialById(perennialId).first()?.let { showEditDialog(it) }
+        }
     }
 
     override fun onResume() {

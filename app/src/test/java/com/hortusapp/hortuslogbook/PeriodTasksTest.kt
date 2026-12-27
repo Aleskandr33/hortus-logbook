@@ -84,4 +84,26 @@ class PeriodTasksTest {
         assertEquals("Bientôt finie", State.LATE, PeriodTasks.harvest(tomato, listOf(d("2026-05-10")), emptyList(), d("2026-10-05"))?.state)
         assertEquals("Vivace", State.TODO, PeriodTasks.harvest(tomato, null, emptyList(), d("2026-07-10"))?.state)
     }
+
+    @Test
+    fun `a venir dans les deux semaines`() {
+        fun upcoming(on: String, done: List<LocalDate> = emptyList()) =
+            PeriodTasks.withUpcoming(marchToJuly, d(on)) { PeriodTasks.task(marchToJuly, done, it) }
+        assertNull(upcoming("2026-02-14"))
+        assertEquals(PeriodTasks.Task(State.UPCOMING, Period(d("2026-03-01"), d("2026-07-31"))), upcoming("2026-02-15"))
+        assertEquals(State.TODO, upcoming("2026-03-01")?.state)
+        assertEquals("Déjà fait en avance", State.DONE, upcoming("2026-02-25", listOf(d("2026-02-24")))?.state)
+        // Période de janvier annoncée fin décembre
+        val january = period("01-05", "02-10")
+        assertEquals(d("2027-01-05"), PeriodTasks.withUpcoming(january, d("2026-12-27")) { PeriodTasks.task(january, emptyList(), it) }?.period?.start)
+    }
+
+    @Test
+    fun `plantation a venir seulement s'il y a un semis en attente`() {
+        fun upcoming(sowings: List<Sowing>) = PeriodTasks.withUpcoming(planting, d("2026-04-25")) {
+            PeriodTasks.planting(planting, true, sowings, emptyList(), it)
+        }?.state
+        assertNull(upcoming(emptyList()))
+        assertEquals(State.UPCOMING, upcoming(listOf(Sowing(d("2026-03-10"), onPlot = false))))
+    }
 }

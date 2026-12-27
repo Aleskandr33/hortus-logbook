@@ -1045,7 +1045,11 @@
     <string name="advice_harvest_recent_title_grouped">Raccolte di recente</string>
     <string name="advice_harvest_recent_desc_grouped">Piante raccolte di recente</string>
     <string name="advice_out_of_stock_title">Da ricomprare</string>
-    <string name="advice_out_of_stock_desc">È il periodo giusto, ma la tua scorta è esaurita</string>
+    <string name="advice_out_of_stock_desc">La tua scorta è esaurita per queste piante, da seminare o piantare ora o presto</string>
+    <string name="advice_upcoming_title">In arrivo</string>
+    <string name="advice_upcoming_desc">Inizia nelle prossime due settimane</string>
+    <string name="assistant_record">Annota: %1$s</string>
+    <string name="assistant_open_sheet">Apri la scheda</string>
     <string name="advice_harvest_ending_title">Raccolta quasi finita</string>
     <string name="advice_harvest_ending_desc">Il periodo di raccolta termina entro 15 giorni</string>
     <string name="advice_pruning_pending_title_grouped">Da potare</string>

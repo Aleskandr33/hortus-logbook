@@ -37,7 +37,11 @@
     <string name="advice_harvest_recent_title_grouped">Recentemente Colhidas</string>
     <string name="advice_harvest_recent_desc_grouped">Plantas colhidas recentemente</string>
     <string name="advice_out_of_stock_title">Para repor</string>
-    <string name="advice_out_of_stock_desc">É a época certa, mas seu estoque está esgotado</string>
+    <string name="advice_out_of_stock_desc">Seu estoque está esgotado para estas plantas, a semear ou plantar agora ou em breve</string>
+    <string name="advice_upcoming_title">Em breve</string>
+    <string name="advice_upcoming_desc">Começa nas próximas duas semanas</string>
+    <string name="assistant_record">Anotar: %1$s</string>
+    <string name="assistant_open_sheet">Abrir a ficha</string>
     <string name="advice_harvest_ending_title">Colheita perto do fim</string>
     <string name="advice_harvest_ending_desc">O período de colheita termina em até 15 dias</string>
     <string name="advice_pruning_pending_title_grouped">Podas a Fazer</string>

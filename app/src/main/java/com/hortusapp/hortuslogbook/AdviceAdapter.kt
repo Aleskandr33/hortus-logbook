@@ -30,7 +30,9 @@ sealed class AdviceListItem {
  * Standalone adapter for garden advice, used in the BottomSheet.
  * Supports section headers, expandable advice cards, and grouped plant activities.
  */
-class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(AdviceListDiffCallback()) {
+class AdviceAdapter(
+    private val onPlantClick: (GardenAssistant.PlantInfo, GardenAssistant.AdviceItem) -> Unit
+) : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(AdviceListDiffCallback()) {
 
     companion object {
         private const val VIEW_TYPE_SECTION_HEADER = 0
@@ -60,7 +62,7 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
             }
             VIEW_TYPE_PLANT_ACTIVITY -> {
                 val binding = ItemPlantActivityBinding.inflate(inflater, parent, false)
-                PlantActivityViewHolder(binding)
+                PlantActivityViewHolder(binding, onPlantClick)
             }
             else -> {
                 val binding = ItemGardenAdviceBinding.inflate(inflater, parent, false)
@@ -77,10 +79,14 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
             }
             is AdviceViewHolder -> {
                 val item = (getItem(position) as AdviceListItem.Advice).item
-                holder.bind(item, expandedItems) { title ->
-                    if (expandedItems.contains(title)) expandedItems.remove(title)
-                    else expandedItems.add(title)
-                }
+                holder.bind(
+                    item, expandedItems,
+                    onToggle = { title ->
+                        if (expandedItems.contains(title)) expandedItems.remove(title)
+                        else expandedItems.add(title)
+                    },
+                    onPlantClick = onPlantClick
+                )
             }
             is PlantActivityViewHolder -> {
                 val item = (getItem(position) as AdviceListItem.Advice).item
@@ -111,7 +117,8 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
         fun bind(
             item: GardenAssistant.AdviceItem,
             expandedItems: MutableSet<String>,
-            onToggle: (String) -> Unit
+            onToggle: (String) -> Unit,
+            onPlantClick: (GardenAssistant.PlantInfo, GardenAssistant.AdviceItem) -> Unit
         ) {
             val context = binding.root.context
 
@@ -163,11 +170,15 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
             // Expand/collapse state
             val isExpanded = item.isOverdue || expandedItems.contains(item.title)
             binding.expandableContent.isVisible = isExpanded
-            binding.expandIcon.rotation = if (isExpanded) 180f else 0f
+            // Un retard reste déplié : le toucher propose de le noter
+            binding.expandIcon.setImageResource(if (item.isOverdue) R.drawable.ic_chevron_right else R.drawable.ic_expand_more)
+            binding.expandIcon.rotation = if (isExpanded && !item.isOverdue) 180f else 0f
 
             // Click to toggle expand
             binding.root.setOnClickListener {
-                if (!item.isOverdue) { // Overdue items stay expanded
+                if (item.isOverdue) {
+                    item.plants.firstOrNull()?.let { onPlantClick(it, item) }
+                } else {
                     onToggle(item.title)
                     val nowExpanded = expandedItems.contains(item.title)
 
@@ -188,10 +199,12 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
     }
 
     class PlantActivityViewHolder(
-        private val binding: ItemPlantActivityBinding
+        private val binding: ItemPlantActivityBinding,
+        private val onPlantClick: (GardenAssistant.PlantInfo, GardenAssistant.AdviceItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        private val plantAdapter = PlantNameAdapter()
+        private var boundItem: GardenAssistant.AdviceItem? = null
+        private val plantAdapter = PlantNameAdapter { plant -> boundItem?.let { onPlantClick(plant, it) } }
         private val companionAdapter = CompanionPlantAdapter()
 
         init {
@@ -199,6 +212,7 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
         }
 
         fun bind(item: GardenAssistant.AdviceItem) {
+            boundItem = item
             binding.activityTitle.text = item.title
             binding.activityDescription.text = item.description
             binding.activityDescription.isVisible = item.description.isNotBlank()
@@ -221,7 +235,9 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
         }
     }
 
-    class PlantNameAdapter : ListAdapter<GardenAssistant.PlantInfo, PlantNameViewHolder>(
+    class PlantNameAdapter(
+        private val onClick: (GardenAssistant.PlantInfo) -> Unit
+    ) : ListAdapter<GardenAssistant.PlantInfo, PlantNameViewHolder>(
         object : DiffUtil.ItemCallback<GardenAssistant.PlantInfo>() {
             override fun areItemsTheSame(o: GardenAssistant.PlantInfo, n: GardenAssistant.PlantInfo) =
                 o.name == n.name && o.variety == n.variety
@@ -233,12 +249,16 @@ class AdviceAdapter : ListAdapter<AdviceListItem, RecyclerView.ViewHolder>(Advic
             val binding = ItemPlantNameBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             return PlantNameViewHolder(binding)
         }
-        override fun onBindViewHolder(holder: PlantNameViewHolder, position: Int) = holder.bind(getItem(position))
+        override fun onBindViewHolder(holder: PlantNameViewHolder, position: Int) =
+            holder.bind(getItem(position), onClick)
     }
 
     class PlantNameViewHolder(private val binding: ItemPlantNameBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(plant: GardenAssistant.PlantInfo) {
-            binding.plantName.text = plant.getDisplayName()
+        fun bind(plant: GardenAssistant.PlantInfo, onClick: (GardenAssistant.PlantInfo) -> Unit) {
+            binding.plantName.text = listOfNotNull(plant.getDisplayName(), plant.startsOn).joinToString(" · ")
+            binding.plantChevron.isVisible = plant.hasSheet
+            binding.root.setOnClickListener(if (plant.hasSheet) View.OnClickListener { onClick(plant) } else null)
+            binding.root.isClickable = plant.hasSheet
         }
     }
 

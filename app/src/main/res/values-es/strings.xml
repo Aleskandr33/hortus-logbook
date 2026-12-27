@@ -37,7 +37,11 @@
     <string name="advice_harvest_recent_title_grouped">Recientemente Cosechado</string>
     <string name="advice_harvest_recent_desc_grouped">Plantas cosechadas recientemente</string>
     <string name="advice_out_of_stock_title">Para reponer</string>
-    <string name="advice_out_of_stock_desc">Es el momento adecuado, pero tus existencias están agotadas</string>
+    <string name="advice_out_of_stock_desc">Tus existencias están agotadas para estas plantas, que se siembran o plantan ahora o pronto</string>
+    <string name="advice_upcoming_title">Próximamente</string>
+    <string name="advice_upcoming_desc">Empieza en las próximas dos semanas</string>
+    <string name="assistant_record">Anotar: %1$s</string>
+    <string name="assistant_open_sheet">Abrir la ficha</string>
     <string name="advice_harvest_ending_title">Cosecha a punto de terminar</string>
     <string name="advice_harvest_ending_desc">El período de cosecha termina en menos de 15 días</string>
     <string name="advice_pruning_pending_title_grouped">Podas Pendientes</string>

@@ -35,13 +35,22 @@ class GardenAssistant(
         val type: AdviceType,
         val plants: List<PlantInfo> = emptyList(),
         val isGroupedPlantActivity: Boolean = false,
-        val isOverdue: Boolean = false
+        val isOverdue: Boolean = false,
+        /** Activité que l'on peut noter en touchant une plante de la carte. */
+        val action: ActivityType? = null
     )
     
     data class PlantInfo(
         val name: String,
-        val variety: String? = null
+        val variety: String? = null,
+        /** Plante du jardinier : sa fiche peut s'ouvrir depuis la carte. */
+        val seedId: Int? = null,
+        val perennialId: Int? = null,
+        /** Date de début d'une tâche à venir. */
+        val startsOn: String? = null
     ) {
+        val hasSheet: Boolean get() = seedId != null || perennialId != null
+
         private fun cleanName(): String =
             name.replace(Regex("^\\[\\w+] "), "")
 
@@ -81,7 +90,7 @@ class GardenAssistant(
     private suspend fun getFrostAdvice(today: LocalDate): List<AdviceItem> {
         val frost = settingsManager.frostSettings.first()?.dates ?: return emptyList()
         val seeds = seedRepository.getAllSeeds().first()
-        fun plantInfos(list: List<Seed>) = list.map { PlantInfo(it.name, it.variety) }.sortedBy { it.getDisplayName() }
+        fun plantInfos(list: List<Seed>) = list.map { PlantInfo(it.name, it.variety, seedId = it.id) }.sortedBy { it.getDisplayName() }
 
         val advice = mutableListOf<AdviceItem>()
         val holdBack = seedsHeldBackByFrost(today)
@@ -184,27 +193,34 @@ class GardenAssistant(
     /**
      * Semis, plantations, floraisons, récoltes, tailles et multiplications de la période en cours
      * (voir [PeriodTasks]). Chaque plante n'est que dans une carte par type de tâche : en retard,
-     * à faire, à racheter ou faite. Seul ce qui se termine bientôt est en priorité haute.
+     * à faire, à racheter, à venir ou faite. Seul ce qui se termine bientôt est en priorité haute.
      */
     private suspend fun getPeriodAdvice(today: LocalDate): List<AdviceItem> {
         val (toBuy, tasks) = (seedTasks(today) + perennialTasks(today))
             .sortedBy { it.plant.getDisplayName() }
             .partition { it.outOfStock }
 
-        fun card(type: AdviceType, from: List<PlantTask>, title: Int, desc: Int, priority: AdvicePriority): AdviceItem? {
-            val plants = from.filter { it.type == type }.map { it.plant }.distinct()
+        fun card(
+            type: AdviceType, from: List<PlantTask>, title: Int, desc: Int, priority: AdvicePriority,
+            canRecord: Boolean = true
+        ): AdviceItem? {
+            val plants = from.filter { it.type == type }.map { it.plant }.distinctBy { it.getDisplayName() }
             return if (plants.isEmpty()) null else AdviceItem(
                 title = context.getString(title),
                 description = context.getString(desc),
                 priority = priority,
                 type = type,
                 plants = plants,
-                isGroupedPlantActivity = true
+                isGroupedPlantActivity = true,
+                action = if (canRecord) type.toActivityType() else null
             )
         }
 
         val byState = tasks.groupBy { it.task.state }
         val (harvestsEnding, late) = byState[PeriodTasks.State.LATE].orEmpty().partition { it.type == AdviceType.HARVEST }
+        val upcoming = byState[PeriodTasks.State.UPCOMING].orEmpty().sortedBy { it.task.period.start }.map {
+            PlantTask(it.plant.copy(startsOn = PlantProblemText.dayAndMonth(it.task.period.start)), it.type, it.task)
+        }
         val cards = cardTexts.flatMap { (type, texts) ->
             listOfNotNull(
                 card(
@@ -212,17 +228,28 @@ class GardenAssistant(
                     // Une floraison s'observe, rien ne presse
                     if (type == AdviceType.FLOWERING) AdvicePriority.LOW else AdvicePriority.MEDIUM
                 ),
-                card(type, toBuy, R.string.advice_out_of_stock_title, R.string.advice_out_of_stock_desc, AdvicePriority.MEDIUM),
+                card(type, toBuy, R.string.advice_out_of_stock_title, R.string.advice_out_of_stock_desc, AdvicePriority.MEDIUM, canRecord = false),
+                card(type, upcoming, R.string.advice_upcoming_title, R.string.advice_upcoming_desc, AdvicePriority.LOW),
                 card(type, byState[PeriodTasks.State.DONE].orEmpty(), texts.doneTitle, texts.doneDesc, AdvicePriority.LOW)
             )
         }
-        return late.sortedBy { it.task.periodEnd }.map { lateAdvice(it) } +
+        return late.sortedBy { it.task.period.end }.map { lateAdvice(it) } +
             listOfNotNull(
                 card(
                     AdviceType.HARVEST, harvestsEnding,
                     R.string.advice_harvest_ending_title, R.string.advice_harvest_ending_desc, AdvicePriority.HIGH
                 )
             ) + cards
+    }
+
+    private fun AdviceType.toActivityType(): ActivityType? = when (this) {
+        AdviceType.SOWING -> ActivityType.SOWING
+        AdviceType.PLANTING -> ActivityType.PLANTING
+        AdviceType.FLOWERING -> ActivityType.FLOWERING
+        AdviceType.HARVEST -> ActivityType.HARVEST
+        AdviceType.PRUNING -> ActivityType.PRUNING
+        AdviceType.MULTIPLICATION -> ActivityType.MULTIPLICATION
+        AdviceType.COMPANION_PLANTING, AdviceType.ROTATION, AdviceType.PROBLEMS -> null
     }
 
     private fun lateAdvice(late: PlantTask): AdviceItem {
@@ -238,12 +265,13 @@ class GardenAssistant(
         return AdviceItem(
             title = "$plantLabel — $action ${context.getString(R.string.assistant_overdue_suffix)}",
             description = context.getString(
-                R.string.assistant_overdue_desc, action, PlantProblemText.dayAndMonth(late.task.periodEnd)
+                R.string.assistant_overdue_desc, action, PlantProblemText.dayAndMonth(late.task.period.end)
             ),
             priority = AdvicePriority.HIGH,
             type = late.type,
             plants = listOf(late.plant),
-            isOverdue = true
+            isOverdue = true,
+            action = late.type.toActivityType()
         )
     }
 
@@ -256,28 +284,31 @@ class GardenAssistant(
 
         return seedRepository.getAllSeeds().first().flatMap { seed ->
             val done = activitiesBySeed[seed.id].orEmpty().filterNotNull()
+                .filter { DateUtils.millisToLocalDate(it.date) <= today }
             fun periods(type: PeriodType) =
                 seed.periods.filter { it.type == type }.map { PeriodTasks.Period(it.startDate, it.endDate) }
             val sowings = done.filter { it.typeKey == ActivityType.SOWING.storageKey }
                 .map { PeriodTasks.Sowing(DateUtils.millisToLocalDate(it.date), onPlot = it.gardenPlotId != null) }
             val plantings = done.datesOf(ActivityType.PLANTING)
 
-            val plant = PlantInfo(seed.name, seed.variety)
+            val plant = PlantInfo(seed.name, seed.variety, seedId = seed.id)
             val canBeSown = periods(PeriodType.SOWING).isNotEmpty()
             val isEmpty = seed.stockLevelKey == SeedStockLevel.EMPTY.storageKey
             fun outOfStock(task: PeriodTasks.Task) = isEmpty && task.state != PeriodTasks.State.DONE
+            fun task(type: PeriodType, taskAt: (List<PeriodTasks.Period>, LocalDate) -> PeriodTasks.Task?) =
+                periods(type).let { PeriodTasks.withUpcoming(it, today) { date -> taskAt(it, date) } }
+
             listOfNotNull(
-                PeriodTasks.task(periods(PeriodType.SOWING), sowings.map { it.date }, today)
+                task(PeriodType.SOWING) { periods, date -> PeriodTasks.task(periods, sowings.map { it.date }, date) }
                     ?.let { PlantTask(plant, AdviceType.SOWING, it, outOfStock(it)) },
-                PeriodTasks.planting(
-                    periods(PeriodType.PLANTING), canBeSown, sowings, plantings, today
-                )?.takeIf { it.state == PeriodTasks.State.DONE || seed.id !in heldBackIds }
+                task(PeriodType.PLANTING) { periods, date ->
+                    PeriodTasks.planting(periods, canBeSown, sowings, plantings, date)
+                }?.takeIf { it.state == PeriodTasks.State.DONE || seed.id !in heldBackIds }
                     // Un semis déjà levé se plante même si le sachet est vide
                     ?.let { PlantTask(plant, AdviceType.PLANTING, it, !canBeSown && outOfStock(it)) },
-                PeriodTasks.harvest(
-                    periods(PeriodType.HARVEST), sowings.map { it.date } + plantings,
-                    done.datesOf(ActivityType.HARVEST), today
-                )?.let { PlantTask(plant, AdviceType.HARVEST, it) }
+                task(PeriodType.HARVEST) { periods, date ->
+                    PeriodTasks.harvest(periods, sowings.map { it.date } + plantings, done.datesOf(ActivityType.HARVEST), date)
+                }?.let { PlantTask(plant, AdviceType.HARVEST, it) }
             )
         }
     }
@@ -289,20 +320,28 @@ class GardenAssistant(
 
         return perennialRepository.getAllPerennials().first().flatMap { perennial ->
             val done = activitiesByPerennial[perennial.id].orEmpty().filterNotNull()
+                .filter { DateUtils.millisToLocalDate(it.date) <= today }
             fun periods(type: PeriodType) =
                 perennial.periods.filter { it.type == type }.map { PeriodTasks.Period(it.startDate, it.endDate) }
-            val plant = PlantInfo(perennial.name, perennial.variety)
+            val plant = PlantInfo(perennial.name, perennial.variety, perennialId = perennial.id)
 
-            val flowering = PeriodTasks.task(periods(PeriodType.FLOWERING), done.datesOf(ActivityType.FLOWERING), today)
+            fun task(type: PeriodType, activityType: ActivityType) = periods(type).let {
+                PeriodTasks.withUpcoming(it, today) { date -> PeriodTasks.task(it, done.datesOf(activityType), date) }
+            }
+
+            val flowering = task(PeriodType.FLOWERING, ActivityType.FLOWERING)
                 // Une floraison s'observe : elle n'est jamais en retard
                 ?.let { if (it.state == PeriodTasks.State.LATE) it.copy(state = PeriodTasks.State.TODO) else it }
+            val harvest = periods(PeriodType.HARVEST).let {
+                PeriodTasks.withUpcoming(it, today) { date ->
+                    PeriodTasks.harvest(it, null, done.datesOf(ActivityType.HARVEST), date)
+                }
+            }
             listOfNotNull(
                 flowering?.let { PlantTask(plant, AdviceType.FLOWERING, it) },
-                PeriodTasks.harvest(periods(PeriodType.HARVEST), null, done.datesOf(ActivityType.HARVEST), today)
-                    ?.let { PlantTask(plant, AdviceType.HARVEST, it) },
-                PeriodTasks.task(periods(PeriodType.PRUNING), done.datesOf(ActivityType.PRUNING), today)
-                    ?.let { PlantTask(plant, AdviceType.PRUNING, it) },
-                PeriodTasks.task(periods(PeriodType.MULTIPLICATION), done.datesOf(ActivityType.MULTIPLICATION), today)
+                harvest?.let { PlantTask(plant, AdviceType.HARVEST, it) },
+                task(PeriodType.PRUNING, ActivityType.PRUNING)?.let { PlantTask(plant, AdviceType.PRUNING, it) },
+                task(PeriodType.MULTIPLICATION, ActivityType.MULTIPLICATION)
                     ?.let { PlantTask(plant, AdviceType.MULTIPLICATION, it) }
             )
         }

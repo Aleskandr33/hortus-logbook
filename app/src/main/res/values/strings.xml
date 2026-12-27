@@ -37,7 +37,11 @@
     <string name="advice_harvest_recent_title_grouped">Recently Harvested</string>
     <string name="advice_harvest_recent_desc_grouped">Plants harvested recently</string>
     <string name="advice_out_of_stock_title">Out of stock</string>
-    <string name="advice_out_of_stock_desc">It is the right time, but your stock is empty: buy some first</string>
+    <string name="advice_out_of_stock_desc">Your stock is empty for these plants to sow or plant now or soon</string>
+    <string name="advice_upcoming_title">Coming up</string>
+    <string name="advice_upcoming_desc">Starts within the next two weeks</string>
+    <string name="assistant_record">Record: %1$s</string>
+    <string name="assistant_open_sheet">Open details</string>
     <string name="advice_harvest_ending_title">Harvest ending soon</string>
     <string name="advice_harvest_ending_desc">The harvest period ends within 15 days</string>
     <string name="advice_pruning_pending_title_grouped">Prunings to Do</string>

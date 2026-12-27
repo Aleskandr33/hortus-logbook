@@ -4,16 +4,17 @@ import java.time.LocalDate
 
 /**
  * Où en est une plante dans sa période de semis, plantation, récolte, taille… : à faire, bientôt
- * trop tard ou fait. Une tâche est faite si elle a été notée pendant la période en cours.
+ * trop tard, fait ou à venir. Une tâche est faite si elle a été notée pendant la période en cours.
  */
 object PeriodTasks {
 
-    enum class State { TODO, LATE, DONE }
+    enum class State { TODO, LATE, DONE, UPCOMING }
 
     /** Période annuelle : seuls le jour et le mois comptent, elle peut chevaucher le 1er janvier. */
     data class Period(val start: LocalDate, val end: LocalDate)
 
-    data class Task(val state: State, val periodEnd: LocalDate)
+    /** [period] : dates réelles de la période en cours, ou de la prochaine si la tâche est à venir. */
+    data class Task(val state: State, val period: Period)
 
     data class Sowing(val date: LocalDate, val onPlot: Boolean)
 
@@ -28,6 +29,9 @@ object PeriodTasks {
 
     private const val HARVEST_PAUSE_MONTHS = 1L
 
+    /** Une tâche est annoncée deux semaines avant le début de sa période. */
+    private const val UPCOMING_DAYS = 14L
+
     /** Période en cours, avec ses dates réelles ; la dernière à finir s'il y en a plusieurs. */
     fun current(periods: List<Period>, today: LocalDate): Period? =
         periods.flatMap { period ->
@@ -40,16 +44,28 @@ object PeriodTasks {
 
     private fun pending(period: Period, today: LocalDate): Task {
         val late = today >= period.start.plusDays(LAST_DAYS) && today > period.end.minusDays(LAST_DAYS)
-        return Task(if (late) State.LATE else State.TODO, period.end)
+        return Task(if (late) State.LATE else State.TODO, period)
     }
 
     private fun isDone(period: Period, dates: List<LocalDate>, today: LocalDate): Boolean =
         dates.any { it <= today && it >= period.start.minusDays(EARLY_DAYS) }
 
+    /**
+     * La tâche calculée par [taskAt] aujourd'hui, ou à défaut celle du début de la prochaine période
+     * si elle commence dans les deux semaines et n'est pas déjà faite. [taskAt] ne doit recevoir
+     * que des activités déjà réalisées.
+     */
+    fun withUpcoming(periods: List<Period>, today: LocalDate, taskAt: (LocalDate) -> Task?): Task? {
+        if (current(periods, today) != null) return taskAt(today)
+        val start = (1..UPCOMING_DAYS).map { today.plusDays(it) }.firstOrNull { current(periods, it) != null }
+            ?: return null
+        return taskAt(start)?.let { if (it.state == State.DONE) it else it.copy(state = State.UPCOMING) }
+    }
+
     /** Semis, floraison, taille ou multiplication ; null hors période. */
     fun task(periods: List<Period>, doneDates: List<LocalDate>, today: LocalDate): Task? {
         val period = current(periods, today) ?: return null
-        return if (isDone(period, doneDates, today)) Task(State.DONE, period.end) else pending(period, today)
+        return if (isDone(period, doneDates, today)) Task(State.DONE, period) else pending(period, today)
     }
 
     /**
@@ -66,7 +82,7 @@ object PeriodTasks {
         val lastPlanting = plantings.filter { it <= today }.maxOrNull()
         return when {
             waitingSowing != null && (lastPlanting == null || lastPlanting < waitingSowing) -> pending(period, today)
-            isDone(period, plantings, today) -> Task(State.DONE, period.end)
+            isDone(period, plantings, today) -> Task(State.DONE, period)
             !canBeSown && sowings.none { it.onPlot && it.date <= today && it.date >= period.start.minusDays(EARLY_DAYS) } ->
                 pending(period, today)
             else -> null
@@ -84,6 +100,6 @@ object PeriodTasks {
         val period = current(periods, today) ?: return null
         if (cropDates != null && cropDates.none { it <= today && it > period.start.minusYears(1) }) return null
         val recent = harvests.any { it <= today && it >= today.minusMonths(HARVEST_PAUSE_MONTHS) }
-        return if (recent) Task(State.DONE, period.end) else pending(period, today)
+        return if (recent) Task(State.DONE, period) else pending(period, today)
     }
 }

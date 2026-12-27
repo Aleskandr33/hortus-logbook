@@ -1031,7 +1031,11 @@
     <string name="advice_harvest_recent_title_grouped">Kürzlich geerntet</string>
     <string name="advice_harvest_recent_desc_grouped">Kürzlich geerntete Pflanzen</string>
     <string name="advice_out_of_stock_title">Nachkaufen</string>
-    <string name="advice_out_of_stock_desc">Die Zeit ist richtig, aber Ihr Vorrat ist aufgebraucht</string>
+    <string name="advice_out_of_stock_desc">Ihr Vorrat ist aufgebraucht für diese Pflanzen, die jetzt oder bald gesät oder gepflanzt werden</string>
+    <string name="advice_upcoming_title">Demnächst</string>
+    <string name="advice_upcoming_desc">Beginnt in den nächsten zwei Wochen</string>
+    <string name="assistant_record">Eintragen: %1$s</string>
+    <string name="assistant_open_sheet">Details öffnen</string>
     <string name="advice_harvest_ending_title">Ernte endet bald</string>
     <string name="advice_harvest_ending_desc">Die Erntezeit endet innerhalb von 15 Tagen</string>
     <string name="advice_pruning_pending_title_grouped">Zu schneiden</string>

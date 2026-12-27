@@ -25,6 +25,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.hortusapp.hortuslogbook.di.DialogEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
 
 class ActivityFormDialog(
@@ -32,8 +33,12 @@ class ActivityFormDialog(
     private val lifecycleOwner: LifecycleOwner,
     private val selectedDate: Long?,
     private val existingActivity: GardenActivity? = null,
+    /** Nouvelle activité préremplie (depuis l'assistant). */
+    private val prefill: Prefill? = null,
     private val onActivityCreated: (GardenActivity, Boolean) -> Unit
 ) {
+    class Prefill(val type: ActivityType, val seed: Seed? = null, val perennial: Perennial? = null)
+
     private val dialog = BottomSheetDialog(context)
     private val binding = DialogAddActivityBinding.inflate(LayoutInflater.from(context))
 
@@ -91,6 +96,14 @@ class ActivityFormDialog(
         lifecycleOwner.lifecycleScope.launch {
             val currency = settingsManager.currency.first()
             binding.costInputLayout.hint = context.getString(R.string.purchase_cost_hint_format, currency)
+        }
+
+        if (existingActivity == null && prefill != null) {
+            prefill.seed?.let { selectedSeeds.add(it) }
+            prefill.perennial?.let { selectedPerennials.add(it) }
+            updateSelectedPlantsVisibility()
+            binding.typeDropdown.setText(prefill.type.toLocalizedString(context), false)
+            updateFormVisibility(prefill.type)
         }
 
         existingActivity?.let { activity ->
@@ -978,10 +991,10 @@ class ActivityFormDialog(
         }
     }
 
-    fun saveAssociatedPlants(activityId: Long) {
-        if (activityId == 0L) return  // Si l'ID d'activité est 0, on ne fait rien
+    fun saveAssociatedPlants(activityId: Long): Job? {
+        if (activityId == 0L) return null  // Si l'ID d'activité est 0, on ne fait rien
 
-        lifecycleOwner.lifecycleScope.launch {
+        return lifecycleOwner.lifecycleScope.launch {
             try {
                 val seedIds = selectedSeeds.map { it.id }
                 activityPlantRepository.updateActivitySeedAssociations(activityId, seedIds)
