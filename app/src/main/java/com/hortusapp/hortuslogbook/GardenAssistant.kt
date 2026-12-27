@@ -65,7 +65,7 @@ class GardenAssistant(
 
         // Semis, plantations, récoltes… : les retards d'abord
         advice.addAll(getPeriodAdvice(today))
-        advice.addAll(getCompanionPlantingAdvice())
+        advice.addAll(getCompanionPlantingAdvice(today))
         advice.addAll(getRotationAdvice())
         advice.addAll(getProblemAdvice(today))
         advice.addAll(getFrostAdvice(today))
@@ -305,13 +305,7 @@ class GardenAssistant(
             .groupBy({ it.activityId }, { seedsById[it.seedId]?.name })
         val perennialActivityIds = activityPlantAssociationDao.getAllActivityPerennialAssociations().first()
             .map { it.activityId }.toSet()
-        // Une vivace dessinée est rattachée à la première parcelle du plan, où qu'elle soit posée :
-        // seule sa position dit dans quelle parcelle elle se trouve
-        val planIdByPlot = plots.associate { it.id to it.gardenPlanId }
-        val perennialPlacements = plantPlacementDao.getAllPlacements().first().filter { it.perennialId != null }
-        fun hasPerennialInside(plot: GardenPlot) = perennialPlacements.any {
-            planIdByPlot[it.gardenPlotId] == plot.gardenPlanId && PlotRotation.isInside(plot, it.xPosition, it.yPosition)
-        }
+        val perennialsByPlot = perennialPlacementsByPlot(plots)
 
         data class PlotAnalysis(val plot: GardenPlot, val analysis: PlotRotation.Analysis, val hasPerennials: Boolean)
 
@@ -331,7 +325,7 @@ class GardenAssistant(
             }
             PlotAnalysis(
                 plot, PlotRotation.analyze(crops, today),
-                perennialActivities.isNotEmpty() || hasPerennialInside(plot)
+                perennialActivities.isNotEmpty() || perennialsByPlot[plot.id].orEmpty().isNotEmpty()
             )
         }
 
@@ -355,7 +349,7 @@ class GardenAssistant(
             )
         }
 
-        val severalPlans = shown.map { it.plot.gardenPlanId }.distinct().size > 1
+        val labels = plotLabels(shown.map { it.plot }, plans)
         return shown
             .sortedWith(
                 compareBy<PlotAnalysis> { it.analysis.status == PlotRotation.Status.OCCUPIED } // libres d'abord
@@ -363,9 +357,8 @@ class GardenAssistant(
                     .thenBy { it.plot.name }
             )
             .map { (plot, analysis, _) ->
-                val planName = plans[plot.gardenPlanId]?.name
                 AdviceItem(
-                    title = if (severalPlans && planName != null) "${plot.name} – $planName" else plot.name,
+                    title = labels.getValue(plot.id),
                     description = describeRotation(analysis),
                     priority = when {
                         !analysis.hasProblem -> AdvicePriority.LOW
@@ -375,6 +368,27 @@ class GardenAssistant(
                     type = AdviceType.ROTATION
                 )
             }
+    }
+
+    /** Vivaces dessinées dans chaque parcelle. Elles sont toutes rattachées à la première parcelle
+     *  du plan, où qu'elles soient posées : seule leur position dit où elles se trouvent. */
+    private suspend fun perennialPlacementsByPlot(plots: List<GardenPlot>): Map<Int, List<PlantPlacement>> {
+        val planIdByPlot = plots.associate { it.id to it.gardenPlanId }
+        val placements = plantPlacementDao.getAllPlacements().first().filter { it.perennialId != null && !it.completed }
+        return plots.associate { plot ->
+            plot.id to placements.filter {
+                planIdByPlot[it.gardenPlotId] == plot.gardenPlanId && PlotRotation.isInside(plot, it.xPosition, it.yPosition)
+            }
+        }
+    }
+
+    /** Nom de chaque parcelle, suivi de celui de son plan quand il y en a plusieurs. */
+    private fun plotLabels(plots: List<GardenPlot>, plans: Map<Int, GardenPlan>): Map<Int, String> {
+        val severalPlans = plots.map { it.gardenPlanId }.distinct().size > 1
+        return plots.associate { plot ->
+            val planName = plans[plot.gardenPlanId]?.name
+            plot.id to if (severalPlans && planName != null) "${plot.name} – $planName" else plot.name
+        }
     }
 
     private fun describeRotation(analysis: PlotRotation.Analysis): String {
@@ -426,9 +440,78 @@ class GardenAssistant(
     }
 
     /**
-     * Generate companion planting advice based on user's plants
+     * Associations : entre les plantes en place dans une même parcelle, ou à défaut entre toutes
+     * les plantes du jardinier.
      */
-    private suspend fun getCompanionPlantingAdvice(): List<AdviceItem> {
+    private suspend fun getCompanionPlantingAdvice(today: LocalDate): List<AdviceItem> =
+        getPlotCompanionAdvice(today) ?: getGeneralCompanionAdvice()
+
+    /** Null si aucune parcelle ne contient de plante connue. */
+    private suspend fun getPlotCompanionAdvice(today: LocalDate): List<AdviceItem>? {
+        val plots = gardenPlotDao.getAllPlots().first()
+        val plans = gardenPlanDao.getAllGardenPlans().first().associateBy { it.id }
+        val seedNames = seedRepository.getAllSeeds().first().associate { it.id to it.name }
+        val perennialNames = perennialRepository.getAllPerennials().first().associate { it.id to it.name }
+        val seedsByActivity = activityPlantAssociationDao.getAllActivitySeedAssociations().first()
+            .groupBy({ it.activityId }, { seedNames[it.seedId] })
+        val perennialsByActivity = activityPlantAssociationDao.getAllActivityPerennialAssociations().first()
+            .groupBy({ it.activityId }, { perennialNames[it.perennialId] })
+        val perennialsByPlot = perennialPlacementsByPlot(plots)
+
+        // En place : comme sur le plan, tant que la culture n'est pas marquée terminée. Les vivaces
+        // restent, une annuelle oubliée ne compte plus au bout d'un an
+        val activitiesByPlot = gardenRepository.getCropActivitiesOnPlots()
+            .filter { activity ->
+                val date = DateUtils.millisToLocalDate(activity.date)
+                !activity.isCompleted && date <= today &&
+                    (date > today.minusYears(1) || activity.id in perennialsByActivity)
+            }
+            .groupBy { it.gardenPlotId?.toInt() }
+
+        val owned = (seedNames.values + perennialNames.values).map { CompanionPlantNames.normalize(it) }.toSet()
+        val analyses = plots.mapNotNull { plot ->
+            val activities = activitiesByPlot[plot.id].orEmpty()
+            // Copie de plan sans culture : ses vivaces sont celles du plan d'origine
+            if (activities.isEmpty() && plans[plot.gardenPlanId]?.isDefault != true) return@mapNotNull null
+            val names = activities.flatMap { activity ->
+                (seedsByActivity[activity.id].orEmpty() + perennialsByActivity[activity.id].orEmpty())
+                    .filterNotNull().ifEmpty { listOf(activity.description) }
+            } + perennialsByPlot[plot.id].orEmpty().mapNotNull { perennialNames[it.perennialId] }
+            val inPlace = names.map { CompanionPlantNames.normalize(it) }.filter { PlotCompanions.isKnown(it) }.toSet()
+            if (inPlace.isEmpty()) null else plot to PlotCompanions.analyze(inPlace, owned)
+        }.sortedBy { it.first.name }
+        if (analyses.isEmpty()) return null
+
+        val labels = plotLabels(analyses.map { it.first }, plans)
+        fun card(title: Int, desc: Int, priority: AdvicePriority, details: (PlotCompanions.Analysis) -> String): AdviceItem? {
+            val rows = analyses.map { (plot, analysis) -> PlantInfo(labels.getValue(plot.id), details(analysis)) }
+                .filter { !it.variety.isNullOrEmpty() }
+            return if (rows.isEmpty()) null else AdviceItem(
+                title = context.getString(title),
+                description = context.getString(desc),
+                priority = priority,
+                type = AdviceType.COMPANION_PLANTING,
+                plants = rows,
+                isGroupedPlantActivity = true
+            )
+        }
+        fun pairs(list: List<PlotCompanions.Pair>) = list.joinToString("\n") {
+            "${companionPlantingService.translatePlant(it.first)} + ${companionPlantingService.translatePlant(it.second)}"
+        }
+        return listOfNotNull(
+            card(R.string.advice_companion_bad_title_grouped, R.string.advice_companion_bad_plot_desc, AdvicePriority.HIGH) {
+                pairs(it.bad)
+            },
+            card(R.string.advice_companion_suggestions_title_grouped, R.string.advice_companion_suggestions_plot_desc, AdvicePriority.LOW) {
+                it.suggestions.take(4).joinToString(", ") { name -> companionPlantingService.translatePlant(name) }
+            },
+            card(R.string.advice_companion_good_title_grouped, R.string.advice_companion_good_plot_desc, AdvicePriority.LOW) {
+                pairs(it.good)
+            }
+        )
+    }
+
+    private suspend fun getGeneralCompanionAdvice(): List<AdviceItem> {
         val advice = mutableListOf<AdviceItem>()
         
         // Get all plant names from user's garden
@@ -472,7 +555,7 @@ class GardenAssistant(
                 AdviceItem(
                     title = context.getString(R.string.advice_companion_bad_title_grouped),
                     description = context.getString(R.string.advice_companion_bad_desc_grouped),
-                    priority = AdvicePriority.HIGH,
+                    priority = AdvicePriority.MEDIUM,
                     type = AdviceType.COMPANION_PLANTING,
                     plants = antagonistPlants,
                     isGroupedPlantActivity = true
@@ -499,6 +582,9 @@ class GardenAssistant(
             )
         }
         
-        return advice
+        // La première carte dit comment obtenir des conseils sur les vrais voisinages
+        return advice.mapIndexed { index, item ->
+            if (index == 0) item.copy(description = context.getString(R.string.advice_companion_general_desc)) else item
+        }
     }
 }

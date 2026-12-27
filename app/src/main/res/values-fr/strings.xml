@@ -132,6 +132,10 @@
     <string name="advice_companion_bad_desc_grouped">Paires de plantes qui peuvent se nuire</string>
     <string name="advice_companion_suggestions_title_grouped">Suggestions de compagnonnage</string>
     <string name="advice_companion_suggestions_desc_grouped">Combinaisons recommandées à essayer</string>
+    <string name="advice_companion_bad_plot_desc">Plantes en place dans la même parcelle qui peuvent se gêner</string>
+    <string name="advice_companion_good_plot_desc">Plantes en place dans la même parcelle qui s\'entraident</string>
+    <string name="advice_companion_suggestions_plot_desc">À ajouter à ce qui pousse déjà, vos plantes en premier</string>
+    <string name="advice_companion_general_desc">Parmi toutes vos plantes. Rattachez vos semis et plantations à une parcelle pour des conseils sur les vrais voisinages.</string>
     
     <!-- Noms des plantes pour le compagnonnage -->
     <string name="plant_tomato">Tomate</string>

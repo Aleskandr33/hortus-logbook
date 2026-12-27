@@ -260,6 +260,10 @@
     <string name="advice_companion_bad_desc_grouped">Plant pairs that may hinder each other</string>
     <string name="advice_companion_suggestions_title_grouped">Companion Planting Suggestions</string>
     <string name="advice_companion_suggestions_desc_grouped">Recommended combinations to try</string>
+    <string name="advice_companion_bad_plot_desc">Plants growing in the same plot that may hinder each other</string>
+    <string name="advice_companion_good_plot_desc">Plants growing in the same plot that help each other</string>
+    <string name="advice_companion_suggestions_plot_desc">To add to what is already growing, starting with your own plants</string>
+    <string name="advice_companion_general_desc">Across all your plants. Link your sowings and plantings to a plot to get advice on actual neighbors.</string>
 
     <!-- Plant names for companion planting -->
     <string name="plant_tomato">Tomato</string>

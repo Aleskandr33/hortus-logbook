@@ -110,6 +110,10 @@
     <string name="advice_companion_bad_desc_grouped">Coppie di piante che potrebbero nuocersi</string>
     <string name="advice_companion_suggestions_title_grouped">Suggerimenti per consociazioni</string>
     <string name="advice_companion_suggestions_desc_grouped">Combinazioni consigliate da provare</string>
+    <string name="advice_companion_bad_plot_desc">Piante nello stesso appezzamento che possono ostacolarsi</string>
+    <string name="advice_companion_good_plot_desc">Piante nello stesso appezzamento che si aiutano</string>
+    <string name="advice_companion_suggestions_plot_desc">Da aggiungere a ciò che cresce già, prima le tue piante</string>
+    <string name="advice_companion_general_desc">Tra tutte le tue piante. Collega semine e piantagioni a un appezzamento per consigli sui veri vicini.</string>
     
     <!-- Plant names for companion planting -->
     <string name="plant_tomato">Pomodoro</string>

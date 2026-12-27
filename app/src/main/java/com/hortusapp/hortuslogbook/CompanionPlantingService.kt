@@ -108,196 +108,198 @@ class CompanionPlantingService(private val context: Context) {
         }
     }
 
-    // Database of companion planting relationships
-    // This could be externalized to a JSON file or database in a future version
-    private val companionshipDatabase = listOf(
-        PlantCompanionship(
-            name = "tomato",
-            companions = listOf("basil", "marigold", "nasturtium", "carrot", "garlic", "onion", "asparagus", "celery", "chive", "parsley", "spinach"),
-            antagonists = listOf("potato", "fennel", "cabbage", "corn", "dill", "kohlrabi"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "carrot",
-            companions = listOf("tomato", "chive", "sage", "rosemary", "leek", "onion", "pea", "lettuce", "radish", "bean"),
-            antagonists = listOf("dill", "parsley", "fennel"),
-            reason = "GROWTH_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "cucumber",
-            companions = listOf("bean", "pea", "corn", "sunflower", "nasturtium", "marigold", "lettuce", "radish", "dill"),
-            antagonists = listOf("potato", "aromatic herbs", "sage"),
-            reason = "GROWTH_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "bean",
-            companions = listOf("carrot", "cucumber", "cabbage", "corn", "strawberry", "sunflower", "potato", "beet", "celery", "lettuce", "rosemary"),
-            antagonists = listOf("onion", "garlic", "fennel", "chive", "leek"),
-            reason = "NITROGEN_FIXING"
-        ),
-        PlantCompanionship(
-            name = "lettuce",
-            companions = listOf("carrot", "radish", "cucumber", "strawberry", "onion", "beet", "cabbage", "corn", "dill", "marigold"),
-            antagonists = listOf("sunflower"),
-            reason = "SPACE_OPTIMIZATION"
-        ),
-        PlantCompanionship(
-            name = "potato",
-            companions = listOf("bean", "corn", "cabbage", "marigold", "nasturtium", "eggplant", "sweet alyssum"),
-            antagonists = listOf("tomato", "cucumber", "sunflower", "pumpkin", "squash", "raspberry", "turnip"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "corn",
-            companions = listOf("bean", "cucumber", "pea", "potato", "pumpkin", "squash", "nasturtium", "watermelon", "cantaloupe", "zucchini"),
-            antagonists = listOf("tomato"),
-            reason = "STRUCTURAL_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "pea",
-            companions = listOf("carrot", "turnip", "radish", "cucumber", "corn", "bean", "mint", "lettuce", "spinach", "celery"),
-            antagonists = listOf("onion", "garlic", "leek", "chive", "potato"),
-            reason = "NITROGEN_FIXING"
-        ),
-        PlantCompanionship(
-            name = "cabbage",
-            companions = listOf("bean", "spinach", "celery", "onion", "aromatic herbs", "dill", "nasturtium", "rosemary", "lettuce", "thyme"),
-            antagonists = listOf("tomato", "strawberry", "rue", "garlic"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "onion",
-            companions = listOf("carrot", "tomato", "lettuce", "cabbage", "strawberry", "beet", "chamomile", "summer savory", "parsley"),
-            antagonists = listOf("bean", "pea", "asparagus", "sage"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "basil",
-            companions = listOf("tomato", "pepper", "oregano", "asparagus", "eggplant", "marigold", "petunia"),
-            antagonists = listOf("rue", "sage"),
-            reason = "FLAVOR_ENHANCEMENT"
-        ),
-        PlantCompanionship(
-            name = "marigold",
-            companions = listOf("tomato", "pepper", "cucumber", "potato", "most vegetables", "eggplant", "broccoli", "cabbage", "kale"),
-            antagonists = listOf("bean"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "strawberry",
-            companions = listOf("bean", "lettuce", "onion", "spinach", "thyme", "borage", "bush bean", "sage", "caraway"),
-            antagonists = listOf("cabbage", "brassica", "potato", "fennel"),
-            reason = "SOIL_CONDITION"
-        ),
-        PlantCompanionship(
-            name = "zucchini",
-            companions = listOf("corn", "bean", "pea", "sunflower", "nasturtium", "mint", "oregano", "marigold"),
-            antagonists = listOf("potato", "cucumber"),
-            reason = "GROWTH_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "garlic",
-            companions = listOf("tomato", "carrot", "cucumber", "fruit trees", "rose", "pepper", "eggplant", "berry bushes"),
-            antagonists = listOf("bean", "pea", "parsley", "cabbage"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "pepper",
-            companions = listOf("basil", "tomato", "onion", "carrot", "marjoram", "oregano", "parsley", "geranium"),
-            antagonists = listOf("fennel", "kohlrabi", "cabbage"),
-            reason = "GROWTH_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "eggplant",
-            companions = listOf("thyme", "marigold", "tarragon", "nasturtium", "bean", "potato", "spinach"),
-            antagonists = listOf("fennel"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "spinach",
-            companions = listOf("strawberry", "cabbage", "eggplant", "pea", "bean", "radish", "lettuce"),
-            antagonists = listOf("potato"),
-            reason = "SPACE_OPTIMIZATION"
-        ),
-        PlantCompanionship(
-            name = "radish",
-            companions = listOf("bean", "cucumber", "lettuce", "spinach", "carrot", "pea", "nasturtium"),
-            antagonists = listOf("hyssop"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "broccoli",
-            companions = listOf("dill", "mint", "nasturtium", "onion", "rosemary", "sage", "thyme", "beet", "carrot"),
-            antagonists = listOf("lettuce", "strawberry", "tomato"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "cauliflower",
-            companions = listOf("bean", "celery", "dill", "onion", "pea", "rosemary", "sage", "thyme", "spinach"),
-            antagonists = listOf("strawberry", "tomato", "rue"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "squash",
-            companions = listOf("corn", "bean", "nasturtium", "dill", "marigold", "mint", "melon", "pea"),
-            antagonists = listOf("potato"),
-            reason = "SPACE_OPTIMIZATION"
-        ),
-        PlantCompanionship(
-            name = "beet",
-            companions = listOf("broccoli", "cabbage", "lettuce", "onion", "radish", "kohlrabi", "bush bean"),
-            antagonists = listOf("pole bean", "field mustard"),
-            reason = "SOIL_CONDITION"
-        ),
-        PlantCompanionship(
-            name = "celery",
-            companions = listOf("bean", "tomato", "cabbage", "leek", "cauliflower", "nasturtium"),
-            antagonists = listOf("corn", "aster"),
-            reason = "WATER_SHARING"
-        ),
-        PlantCompanionship(
-            name = "asparagus",
-            companions = listOf("tomato", "parsley", "basil", "nasturtium", "marigold", "comfrey"),
-            antagonists = listOf("onion", "garlic", "potato"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "melon",
-            companions = listOf("corn", "nasturtium", "sunflower", "marigold", "pumpkin"),
-            antagonists = listOf("potato"),
-            reason = "GROWTH_SUPPORT"
-        ),
-        PlantCompanionship(
-            name = "leek",
-            companions = listOf("carrot", "celery", "strawberry", "tomato", "apple trees"),
-            antagonists = listOf("bean", "pea"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "chive",
-            companions = listOf("carrot", "tomato", "apple trees", "rose", "strawberry", "grapes"),
-            antagonists = listOf("bean", "pea"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "thyme",
-            companions = listOf("cabbage", "eggplant", "tomato", "potato", "strawberry", "brussels sprouts"),
-            antagonists = emptyList(),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "rosemary",
-            companions = listOf("cabbage", "bean", "carrot", "sage", "broccoli", "cauliflower"),
-            antagonists = listOf("basil"),
-            reason = "PEST_CONTROL"
-        ),
-        PlantCompanionship(
-            name = "sage",
-            companions = listOf("rosemary", "cabbage", "broccoli", "cauliflower", "carrot", "strawberry"),
-            antagonists = listOf("cucumber", "rue"),
-            reason = "PEST_CONTROL"
+    companion object {
+        // Database of companion planting relationships
+        // This could be externalized to a JSON file or database in a future version
+        val companionshipDatabase = listOf(
+            PlantCompanionship(
+                name = "tomato",
+                companions = listOf("basil", "marigold", "nasturtium", "carrot", "garlic", "onion", "asparagus", "celery", "chive", "parsley", "spinach"),
+                antagonists = listOf("potato", "fennel", "cabbage", "corn", "dill", "kohlrabi"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "carrot",
+                companions = listOf("tomato", "chive", "sage", "rosemary", "leek", "onion", "pea", "lettuce", "radish", "bean"),
+                antagonists = listOf("dill", "parsley", "fennel"),
+                reason = "GROWTH_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "cucumber",
+                companions = listOf("bean", "pea", "corn", "sunflower", "nasturtium", "marigold", "lettuce", "radish", "dill"),
+                antagonists = listOf("potato", "aromatic herbs", "sage"),
+                reason = "GROWTH_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "bean",
+                companions = listOf("carrot", "cucumber", "cabbage", "corn", "strawberry", "sunflower", "potato", "beet", "celery", "lettuce", "rosemary"),
+                antagonists = listOf("onion", "garlic", "fennel", "chive", "leek"),
+                reason = "NITROGEN_FIXING"
+            ),
+            PlantCompanionship(
+                name = "lettuce",
+                companions = listOf("carrot", "radish", "cucumber", "strawberry", "onion", "beet", "cabbage", "corn", "dill", "marigold"),
+                antagonists = listOf("sunflower"),
+                reason = "SPACE_OPTIMIZATION"
+            ),
+            PlantCompanionship(
+                name = "potato",
+                companions = listOf("bean", "corn", "cabbage", "marigold", "nasturtium", "eggplant", "sweet alyssum"),
+                antagonists = listOf("tomato", "cucumber", "sunflower", "pumpkin", "squash", "raspberry", "turnip"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "corn",
+                companions = listOf("bean", "cucumber", "pea", "potato", "pumpkin", "squash", "nasturtium", "watermelon", "cantaloupe", "zucchini"),
+                antagonists = listOf("tomato"),
+                reason = "STRUCTURAL_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "pea",
+                companions = listOf("carrot", "turnip", "radish", "cucumber", "corn", "bean", "mint", "lettuce", "spinach", "celery"),
+                antagonists = listOf("onion", "garlic", "leek", "chive", "potato"),
+                reason = "NITROGEN_FIXING"
+            ),
+            PlantCompanionship(
+                name = "cabbage",
+                companions = listOf("bean", "spinach", "celery", "onion", "aromatic herbs", "dill", "nasturtium", "rosemary", "lettuce", "thyme"),
+                antagonists = listOf("tomato", "strawberry", "rue", "garlic"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "onion",
+                companions = listOf("carrot", "tomato", "lettuce", "cabbage", "strawberry", "beet", "chamomile", "summer savory", "parsley"),
+                antagonists = listOf("bean", "pea", "asparagus", "sage"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "basil",
+                companions = listOf("tomato", "pepper", "oregano", "asparagus", "eggplant", "marigold", "petunia"),
+                antagonists = listOf("rue", "sage"),
+                reason = "FLAVOR_ENHANCEMENT"
+            ),
+            PlantCompanionship(
+                name = "marigold",
+                companions = listOf("tomato", "pepper", "cucumber", "potato", "most vegetables", "eggplant", "broccoli", "cabbage", "kale"),
+                antagonists = listOf("bean"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "strawberry",
+                companions = listOf("bean", "lettuce", "onion", "spinach", "thyme", "borage", "bush bean", "sage", "caraway"),
+                antagonists = listOf("cabbage", "brassica", "potato", "fennel"),
+                reason = "SOIL_CONDITION"
+            ),
+            PlantCompanionship(
+                name = "zucchini",
+                companions = listOf("corn", "bean", "pea", "sunflower", "nasturtium", "mint", "oregano", "marigold"),
+                antagonists = listOf("potato", "cucumber"),
+                reason = "GROWTH_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "garlic",
+                companions = listOf("tomato", "carrot", "cucumber", "fruit trees", "rose", "pepper", "eggplant", "berry bushes"),
+                antagonists = listOf("bean", "pea", "parsley", "cabbage"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "pepper",
+                companions = listOf("basil", "tomato", "onion", "carrot", "marjoram", "oregano", "parsley", "geranium"),
+                antagonists = listOf("fennel", "kohlrabi", "cabbage"),
+                reason = "GROWTH_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "eggplant",
+                companions = listOf("thyme", "marigold", "tarragon", "nasturtium", "bean", "potato", "spinach"),
+                antagonists = listOf("fennel"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "spinach",
+                companions = listOf("strawberry", "cabbage", "eggplant", "pea", "bean", "radish", "lettuce"),
+                antagonists = listOf("potato"),
+                reason = "SPACE_OPTIMIZATION"
+            ),
+            PlantCompanionship(
+                name = "radish",
+                companions = listOf("bean", "cucumber", "lettuce", "spinach", "carrot", "pea", "nasturtium"),
+                antagonists = listOf("hyssop"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "broccoli",
+                companions = listOf("dill", "mint", "nasturtium", "onion", "rosemary", "sage", "thyme", "beet", "carrot"),
+                antagonists = listOf("lettuce", "strawberry", "tomato"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "cauliflower",
+                companions = listOf("bean", "celery", "dill", "onion", "pea", "rosemary", "sage", "thyme", "spinach"),
+                antagonists = listOf("strawberry", "tomato", "rue"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "squash",
+                companions = listOf("corn", "bean", "nasturtium", "dill", "marigold", "mint", "melon", "pea"),
+                antagonists = listOf("potato"),
+                reason = "SPACE_OPTIMIZATION"
+            ),
+            PlantCompanionship(
+                name = "beet",
+                companions = listOf("broccoli", "cabbage", "lettuce", "onion", "radish", "kohlrabi", "bush bean"),
+                antagonists = listOf("pole bean", "field mustard"),
+                reason = "SOIL_CONDITION"
+            ),
+            PlantCompanionship(
+                name = "celery",
+                companions = listOf("bean", "tomato", "cabbage", "leek", "cauliflower", "nasturtium"),
+                antagonists = listOf("corn", "aster"),
+                reason = "WATER_SHARING"
+            ),
+            PlantCompanionship(
+                name = "asparagus",
+                companions = listOf("tomato", "parsley", "basil", "nasturtium", "marigold", "comfrey"),
+                antagonists = listOf("onion", "garlic", "potato"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "melon",
+                companions = listOf("corn", "nasturtium", "sunflower", "marigold", "pumpkin"),
+                antagonists = listOf("potato"),
+                reason = "GROWTH_SUPPORT"
+            ),
+            PlantCompanionship(
+                name = "leek",
+                companions = listOf("carrot", "celery", "strawberry", "tomato", "apple trees"),
+                antagonists = listOf("bean", "pea"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "chive",
+                companions = listOf("carrot", "tomato", "apple trees", "rose", "strawberry", "grapes"),
+                antagonists = listOf("bean", "pea"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "thyme",
+                companions = listOf("cabbage", "eggplant", "tomato", "potato", "strawberry", "brussels sprouts"),
+                antagonists = emptyList(),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "rosemary",
+                companions = listOf("cabbage", "bean", "carrot", "sage", "broccoli", "cauliflower"),
+                antagonists = listOf("basil"),
+                reason = "PEST_CONTROL"
+            ),
+            PlantCompanionship(
+                name = "sage",
+                companions = listOf("rosemary", "cabbage", "broccoli", "cauliflower", "carrot", "strawberry"),
+                antagonists = listOf("cucumber", "rue"),
+                reason = "PEST_CONTROL"
+            )
         )
-    )
+    }
 
     /** Nom de référence (anglais) d'une plante, quelle que soit sa langue. */
     fun normalizePlantName(name: String): String = CompanionPlantNames.normalize(name)

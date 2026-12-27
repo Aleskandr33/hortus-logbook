@@ -104,6 +104,10 @@
     <string name="advice_companion_bad_desc_grouped">Pflanzenpaare die sich schaden könnten</string>
     <string name="advice_companion_suggestions_title_grouped">Mischkultur-Vorschläge</string>
     <string name="advice_companion_suggestions_desc_grouped">Empfohlene Kombinationen zum Ausprobieren</string>
+    <string name="advice_companion_bad_plot_desc">Pflanzen in derselben Parzelle, die sich behindern können</string>
+    <string name="advice_companion_good_plot_desc">Pflanzen in derselben Parzelle, die sich gegenseitig helfen</string>
+    <string name="advice_companion_suggestions_plot_desc">Zur Ergänzung der vorhandenen Pflanzen, Ihre eigenen zuerst</string>
+    <string name="advice_companion_general_desc">Unter all Ihren Pflanzen. Ordnen Sie Aussaaten und Pflanzungen einer Parzelle zu, um Tipps zu echten Nachbarn zu erhalten.</string>
     
     <!-- Plant names for companion planting -->
     <string name="plant_tomato">Tomate</string>

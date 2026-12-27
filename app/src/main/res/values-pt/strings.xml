@@ -258,6 +258,10 @@
     <string name="advice_companion_bad_desc_grouped">Pares de plantas que podem se prejudicar</string>
     <string name="advice_companion_suggestions_title_grouped">Sugestões de Cultivo Associado</string>
     <string name="advice_companion_suggestions_desc_grouped">Combinações recomendadas para tentar</string>
+    <string name="advice_companion_bad_plot_desc">Plantas no mesmo canteiro que podem se prejudicar</string>
+    <string name="advice_companion_good_plot_desc">Plantas no mesmo canteiro que se ajudam</string>
+    <string name="advice_companion_suggestions_plot_desc">Para acrescentar ao que já cresce, suas plantas primeiro</string>
+    <string name="advice_companion_general_desc">Entre todas as suas plantas. Vincule semeaduras e plantios a um canteiro para receber conselhos sobre os vizinhos reais.</string>
 
     <!-- Plant names for companion planting -->
     <string name="plant_tomato">Tomate</string>
