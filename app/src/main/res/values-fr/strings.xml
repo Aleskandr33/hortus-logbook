@@ -1006,6 +1006,10 @@
     <string name="advice_harvest_pending_desc_grouped">Annuelles récemment semées/plantées et vivaces prêtes à récolter</string>
     <string name="advice_harvest_recent_title_grouped">Récemment récoltées</string>
     <string name="advice_harvest_recent_desc_grouped">Plantes récoltées récemment</string>
+    <string name="advice_out_of_stock_title">À racheter</string>
+    <string name="advice_out_of_stock_desc">C\'est la bonne période, mais votre stock est épuisé</string>
+    <string name="advice_harvest_ending_title">Fin de récolte proche</string>
+    <string name="advice_harvest_ending_desc">La période de récolte se termine dans les 15 jours</string>
     <string name="advice_pruning_pending_title_grouped">Tailles à faire</string>
     <string name="advice_pruning_pending_desc_grouped">Vivaces prêtes pour la taille</string>
     <string name="advice_pruning_recent_title_grouped">Récemment taillées</string>

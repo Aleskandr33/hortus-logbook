@@ -36,6 +36,10 @@
     <string name="advice_harvest_pending_desc_grouped">Anuales y perennes sembradas/plantadas recientemente listas para cosecha</string>
     <string name="advice_harvest_recent_title_grouped">Recientemente Cosechado</string>
     <string name="advice_harvest_recent_desc_grouped">Plantas cosechadas recientemente</string>
+    <string name="advice_out_of_stock_title">Para reponer</string>
+    <string name="advice_out_of_stock_desc">Es el momento adecuado, pero tus existencias están agotadas</string>
+    <string name="advice_harvest_ending_title">Cosecha a punto de terminar</string>
+    <string name="advice_harvest_ending_desc">El período de cosecha termina en menos de 15 días</string>
     <string name="advice_pruning_pending_title_grouped">Podas Pendientes</string>
     <string name="advice_pruning_pending_desc_grouped">Perennes listas para poda</string>
     <string name="advice_pruning_recent_title_grouped">Recientemente Podado</string>

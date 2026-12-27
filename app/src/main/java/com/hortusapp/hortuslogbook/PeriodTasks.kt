@@ -76,6 +76,7 @@ object PeriodTasks {
     /**
      * Récolte. [cropDates] : semis et plantations d'une annuelle, null pour une vivace. Une culture
      * concerne cette récolte si elle a commencé après le début de la récolte précédente.
+     * [State.LATE] : la période de récolte se termine bientôt.
      */
     fun harvest(
         periods: List<Period>, cropDates: List<LocalDate>?, harvests: List<LocalDate>, today: LocalDate
@@ -83,6 +84,6 @@ object PeriodTasks {
         val period = current(periods, today) ?: return null
         if (cropDates != null && cropDates.none { it <= today && it > period.start.minusYears(1) }) return null
         val recent = harvests.any { it <= today && it >= today.minusMonths(HARVEST_PAUSE_MONTHS) }
-        return Task(if (recent) State.DONE else State.TODO, period.end)
+        return if (recent) Task(State.DONE, period.end) else pending(period, today)
     }
 }

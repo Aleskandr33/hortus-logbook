@@ -36,6 +36,10 @@
     <string name="advice_harvest_pending_desc_grouped">Anuais e perenes recentemente semeadas/plantadas prontas para colheita</string>
     <string name="advice_harvest_recent_title_grouped">Recentemente Colhidas</string>
     <string name="advice_harvest_recent_desc_grouped">Plantas colhidas recentemente</string>
+    <string name="advice_out_of_stock_title">Para repor</string>
+    <string name="advice_out_of_stock_desc">É a época certa, mas seu estoque está esgotado</string>
+    <string name="advice_harvest_ending_title">Colheita perto do fim</string>
+    <string name="advice_harvest_ending_desc">O período de colheita termina em até 15 dias</string>
     <string name="advice_pruning_pending_title_grouped">Podas a Fazer</string>
     <string name="advice_pruning_pending_desc_grouped">Perenes prontas para poda</string>
     <string name="advice_pruning_recent_title_grouped">Recentemente Podadas</string>

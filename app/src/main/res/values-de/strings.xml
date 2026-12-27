@@ -1030,6 +1030,10 @@
     <string name="advice_harvest_pending_desc_grouped">Kürzlich gesäte/gepflanzte Einjährige und Stauden erntereif</string>
     <string name="advice_harvest_recent_title_grouped">Kürzlich geerntet</string>
     <string name="advice_harvest_recent_desc_grouped">Kürzlich geerntete Pflanzen</string>
+    <string name="advice_out_of_stock_title">Nachkaufen</string>
+    <string name="advice_out_of_stock_desc">Die Zeit ist richtig, aber Ihr Vorrat ist aufgebraucht</string>
+    <string name="advice_harvest_ending_title">Ernte endet bald</string>
+    <string name="advice_harvest_ending_desc">Die Erntezeit endet innerhalb von 15 Tagen</string>
     <string name="advice_pruning_pending_title_grouped">Zu schneiden</string>
     <string name="advice_pruning_pending_desc_grouped">Stauden bereit zum Schnitt</string>
     <string name="advice_pruning_recent_title_grouped">Kürzlich geschnitten</string>

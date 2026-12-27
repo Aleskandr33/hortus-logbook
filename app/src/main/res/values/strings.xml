@@ -36,6 +36,10 @@
     <string name="advice_harvest_pending_desc_grouped">Recently sown/planted annuals and perennials ready for harvest</string>
     <string name="advice_harvest_recent_title_grouped">Recently Harvested</string>
     <string name="advice_harvest_recent_desc_grouped">Plants harvested recently</string>
+    <string name="advice_out_of_stock_title">Out of stock</string>
+    <string name="advice_out_of_stock_desc">It is the right time, but your stock is empty: buy some first</string>
+    <string name="advice_harvest_ending_title">Harvest ending soon</string>
+    <string name="advice_harvest_ending_desc">The harvest period ends within 15 days</string>
     <string name="advice_pruning_pending_title_grouped">Prunings to Do</string>
     <string name="advice_pruning_pending_desc_grouped">Perennials ready for pruning</string>
     <string name="advice_pruning_recent_title_grouped">Recently Pruned</string>

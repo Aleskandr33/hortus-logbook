@@ -81,6 +81,7 @@ class PeriodTasksTest {
         assertNull("Tomates de l'an dernier", PeriodTasks.harvest(tomato, listOf(d("2025-05-10")), emptyList(), d("2026-07-10")))
         assertNull(PeriodTasks.harvest(tomato, emptyList(), emptyList(), d("2026-07-10")))
         assertEquals(State.DONE, PeriodTasks.harvest(tomato, listOf(d("2026-05-10")), listOf(d("2026-07-05")), d("2026-07-10"))?.state)
+        assertEquals("Bientôt finie", State.LATE, PeriodTasks.harvest(tomato, listOf(d("2026-05-10")), emptyList(), d("2026-10-05"))?.state)
         assertEquals("Vivace", State.TODO, PeriodTasks.harvest(tomato, null, emptyList(), d("2026-07-10"))?.state)
     }
 }
