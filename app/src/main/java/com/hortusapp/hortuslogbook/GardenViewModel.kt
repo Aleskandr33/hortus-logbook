@@ -397,8 +397,10 @@ class GardenViewModel @Inject constructor(
         val syncEnabled = settingsManager.calendarSyncEnabled.first()
         if (!syncEnabled) return
 
-        // Ne synchroniser que les activités futures non complétées
-        if (activity.isCompleted || activity.date < System.currentTimeMillis()) return
+        // Ne synchroniser que les activités futures non complétées, ou celles qui ont déjà un
+        // événement (date ramenée dans le passé : l'événement doit suivre)
+        val isPast = activity.date < System.currentTimeMillis()
+        if (activity.isCompleted || (isPast && activity.calendarEventId == null)) return
 
         val calendarId = settingsManager.calendarId.first()
         if (calendarId == -1L) return

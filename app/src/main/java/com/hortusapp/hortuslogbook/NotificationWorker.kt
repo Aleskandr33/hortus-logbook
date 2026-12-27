@@ -98,12 +98,15 @@ class NotificationWorker @AssistedInject constructor(
             val currentTime: Long = System.currentTimeMillis()
             val remainingDelay: Long = finalTime - currentTime
 
-            if (remainingDelay > MAX_DELAY) {
+            // Trop tôt : attendre encore, même s'il reste moins de 7 jours
+            if (remainingDelay > 0) {
                 Log.d(TAG, "Scheduling next intermediate work, remaining delay: $remainingDelay")
                 // Programme le prochain work intermédiaire
-                val nextWork = createWorkRequest(applicationContext, activityId, finalTime, 0)
-                WorkManager.getInstance(applicationContext)
-                    .enqueue(nextWork)
+                val nextWork = createWorkRequest(applicationContext, activityId, finalTime, 0) as OneTimeWorkRequest
+                // Même nom, à la suite de celui-ci : une date modifiée remplace aussi cette étape
+                WorkManager.getInstance(applicationContext).enqueueUniqueWork(
+                    NotificationHelper.workName(activityId), ExistingWorkPolicy.APPEND_OR_REPLACE, nextWork
+                )
                 return Result.success()
             }
         }

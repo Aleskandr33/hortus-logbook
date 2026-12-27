@@ -22,6 +22,9 @@ import com.hortusapp.hortuslogbook.constants.ActivityType
 
 class NotificationHelper(private val context: Context) {
     companion object {
+        /** Nom unique du rappel d'une activité : un nouveau rappel remplace l'ancien. */
+        fun workName(activityId: String) = "notification_$activityId"
+
         const val CHANNEL_ID = "garden_activities"
     }
 
@@ -96,6 +99,10 @@ class NotificationHelper(private val context: Context) {
         }
     }
 
+    fun cancelActivityNotification(activityId: Long) {
+        WorkManager.getInstance(context).cancelUniqueWork(workName(activityId.toString()))
+    }
+
     fun scheduleActivityNotification(activity: GardenActivity, daysBeforeNotification: Int) {
         Log.d(TAG, "Scheduling notification for activity ID: ${activity.id}")
         try {
@@ -109,7 +116,7 @@ class NotificationHelper(private val context: Context) {
             // Enqueue avec gestion explicite de l'opération
             val operation = WorkManager.getInstance(context)
                 .enqueueUniqueWork(
-                    "notification_${activity.id}",
+                    workName(activity.id.toString()),
                     ExistingWorkPolicy.REPLACE,
                     workRequest as OneTimeWorkRequest
                 )

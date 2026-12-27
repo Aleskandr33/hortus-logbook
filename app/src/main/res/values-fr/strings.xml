@@ -244,6 +244,7 @@
     <string name="version_unknown">Version inconnue</string>
     <string name="export_pdf">PDF</string>
     <string name="new_activity">Nouvelle activité</string>
+    <string name="activity_date">Date</string>
     <string name="activity_type">Type d\'activité</string>
     <string name="description">Description</string>
     <string name="image_title">Image titre</string>

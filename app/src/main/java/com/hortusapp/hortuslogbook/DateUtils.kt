@@ -39,6 +39,22 @@ object DateUtils {
             .format(java.util.Date(timestamp))
     }
 
+    /**
+     * [timestamp] déplacé au jour [day], à la même heure locale. Pour aujourd'hui, l'heure est
+     * [now] : une activité du jour est faite, pas à venir.
+     */
+    fun moveToDay(
+        timestamp: Long, day: LocalDate,
+        now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()
+    ): Long {
+        val current = Instant.ofEpochMilli(timestamp).atZone(zone)
+        return when (day) {
+            current.toLocalDate() -> timestamp
+            Instant.ofEpochMilli(now).atZone(zone).toLocalDate() -> now
+            else -> day.atTime(current.toLocalTime()).atZone(zone).toInstant().toEpochMilli()
+        }
+    }
+
     fun clearCache() {
         // Vider les caches si nécessaire
     }

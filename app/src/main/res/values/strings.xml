@@ -170,6 +170,7 @@
 
     <!-- Activities -->
     <string name="new_activity">New Activity</string>
+    <string name="activity_date">Date</string>
     <string name="activity_type">Activity Type</string>
     <string name="description">Description</string>
     <string name="empty_state_message">No activities recorded</string>

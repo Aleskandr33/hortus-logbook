@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import android.app.DatePickerDialog
 import android.content.DialogInterface
 import java.text.DateFormat
+import java.time.LocalDate
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -31,7 +32,7 @@ import kotlinx.coroutines.withContext
 class ActivityFormDialog(
     private val context: Context,
     private val lifecycleOwner: LifecycleOwner,
-    private val selectedDate: Long?,
+    selectedDate: Long?,
     private val existingActivity: GardenActivity? = null,
     /** Nouvelle activité préremplie (depuis l'assistant). */
     private val prefill: Prefill? = null,
@@ -45,6 +46,9 @@ class ActivityFormDialog(
     // Listes des plantes sélectionnées
     private val selectedSeeds = mutableListOf<Seed>()
     private val selectedPerennials = mutableListOf<Perennial>()
+
+    // Date de l'activité, modifiable dans le formulaire
+    private var activityDate: Long = selectedDate ?: existingActivity?.date ?: System.currentTimeMillis()
 
     // Date de levée du semis (suivi de la germination)
     private var emergenceDate: Long? = existingActivity?.emergenceDate
@@ -77,6 +81,7 @@ class ActivityFormDialog(
 
     fun show() {
         setupTypeDropdown()
+        setupDateField()
         setupCategoryDropdown()
         setupMultiplicationMethodDropdown()
         setupPurchaseCategoryDropdown()
@@ -148,7 +153,7 @@ class ActivityFormDialog(
             }
 
             // Charger les plantes associées à l'activité existante
-            loadAssociatedPlants(activity.id)
+            loadAssociatedPlants(activity)
             
             // Charger la parcelle associée à l'activité si c'est une plantation ou un semis
             if ((activityType == ActivityType.PLANTING || activityType == ActivityType.SOWING) && activity.gardenPlotId != null) {
@@ -184,6 +189,26 @@ class ActivityFormDialog(
                 updateFormVisibility(selectedType)
             }
         }
+    }
+
+    private fun setupDateField() {
+        showActivityDate()
+        binding.activityDateInput.setOnClickListener {
+            val current = DateUtils.millisToLocalDate(activityDate)
+            DatePickerDialog(
+                context,
+                { _, year, month, day ->
+                    activityDate = DateUtils.moveToDay(activityDate, LocalDate.of(year, month + 1, day))
+                    showActivityDate()
+                    updateRepeatSummary()
+                },
+                current.year, current.monthValue - 1, current.dayOfMonth
+            ).show()
+        }
+    }
+
+    private fun showActivityDate() {
+        binding.activityDateInput.setText(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(activityDate)))
     }
 
     private fun setupCategoryDropdown() {
@@ -357,7 +382,7 @@ class ActivityFormDialog(
             binding.repeatSummaryText.isVisible = false
             return
         }
-        val first = GardenActivity(typeKey = ActivityType.SOWING.storageKey, date = selectedDate ?: System.currentTimeMillis(), description = "")
+        val first = GardenActivity(typeKey = ActivityType.SOWING.storageKey, date = activityDate, description = "")
         val last = ActivitySeries.occurrences(first, interval, count, seriesId = "").last()
         binding.repeatSummaryText.text = context.resources.getQuantityString(
             R.plurals.series_summary, count, count,
@@ -578,7 +603,8 @@ class ActivityFormDialog(
             .show()
     }
 
-    private fun loadAssociatedPlants(activityId: Long) {
+    private fun loadAssociatedPlants(activity: GardenActivity) {
+        val activityId = activity.id
         if (activityId == 0L) return
 
         lifecycleOwner.lifecycleScope.launch {
@@ -599,6 +625,16 @@ class ActivityFormDialog(
 
                 // Mettre à jour l'affichage
                 updateSelectedPlantsVisibility()
+
+                // Les noms des plantes sont ajoutés à l'enregistrement : ne montrer que la note
+                if (binding.descriptionInput.text.toString() == activity.description) {
+                    binding.descriptionInput.setText(
+                        ActivityDescription.note(
+                            activity.description,
+                            selectedSeeds.map { it.name to it.variety } + selectedPerennials.map { it.name to it.variety }
+                        )
+                    )
+                }
             } catch (e: Exception) {
                 showMessage(context.getString(R.string.error_loading_plants, e.message))
             }
@@ -788,10 +824,9 @@ class ActivityFormDialog(
                     binding.emergedCountInputLayout.error = null
                 }
 
-                val sowingDate = selectedDate ?: existingActivity?.date ?: System.currentTimeMillis()
                 val emergence = emergenceDate
                 if (emergence != null && Germination.delayDays(
-                        GardenActivity(typeKey = activityType.storageKey, date = sowingDate, description = "", emergenceDate = emergence)
+                        GardenActivity(typeKey = activityType.storageKey, date = activityDate, description = "", emergenceDate = emergence)
                     ) == null
                 ) {
                     binding.emergenceDateInputLayout.error = context.getString(R.string.germination_error_before_sowing)
@@ -849,28 +884,11 @@ class ActivityFormDialog(
                 category.storageKey
             } else null
 
-            val plantsNames = mutableListOf<String>()
-
-            selectedSeeds.forEach { seed ->
-                val plantText = seed.variety?.let { "${seed.name} (${seed.variety})" } ?: seed.name
-                plantsNames.add(plantText)
-            }
-
-            selectedPerennials.forEach { perennial ->
-                val plantText = perennial.variety?.let { "${perennial.name} (${perennial.variety})" } ?: perennial.name
-                plantsNames.add(plantText)
-            }
-
-            val originalDescription = binding.descriptionInput.text.toString().trim()
-            val plantsDescription = if (plantsNames.isNotEmpty()) {
-                if (originalDescription.isNotEmpty()) {
-                    "\n\n${plantsNames.joinToString(", ")}"
-                } else {
-                    plantsNames.joinToString(", ")
-                }
-            } else {
-                ""
-            }
+            val description = ActivityDescription.join(
+                note = binding.descriptionInput.text.toString(),
+                plantLabels = selectedSeeds.map { ActivityDescription.plantLabel(it.name, it.variety) } +
+                    selectedPerennials.map { ActivityDescription.plantLabel(it.name, it.variety) }
+            )
 
             val isSowing = activityType == ActivityType.SOWING
 
@@ -909,13 +927,13 @@ class ActivityFormDialog(
             // (activité faite, événement d'agenda, série)
             val base = existingActivity ?: GardenActivity(
                 typeKey = activityType.storageKey,
-                date = selectedDate ?: System.currentTimeMillis(),
+                date = activityDate,
                 description = ""
             )
             val activity = base.copy(
                 typeKey = activityType.storageKey,
-                date = selectedDate ?: base.date,
-                description = originalDescription + plantsDescription,
+                date = activityDate,
+                description = description,
                 categoryKey = categoryKey,
                 quantity = if (binding.quantityLayout.isVisible) {
                     binding.quantityInput.text.toString().toFloatOrNull()
@@ -949,6 +967,7 @@ class ActivityFormDialog(
 
             if (existingActivity != null) {
                 saveAssociatedPlants(existingActivity.id)
+                updateReminder(existingActivity, activity)
             }
             return activity
         } catch (e: IllegalArgumentException) {
@@ -970,6 +989,7 @@ class ActivityFormDialog(
             val saveThisOne = {
                 onActivityCreated(edited, false)
                 saveAssociatedPlants(original.id)
+                updateReminder(original, edited)
             }
             if (followers.isEmpty()) {
                 saveThisOne()
@@ -988,6 +1008,19 @@ class ActivityFormDialog(
                 .setNegativeButton(R.string.series_scope_this_one) { _, _ -> saveThisOne() }
                 .setCancelable(false)
                 .show()
+        }
+    }
+
+    /** Date modifiée : le rappel suit, ou disparaît si l'activité n'est plus à venir. */
+    private fun updateReminder(original: GardenActivity, edited: GardenActivity) {
+        if (edited.date == original.date) return
+        lifecycleOwner.lifecycleScope.launch {
+            val notifications = NotificationHelper(context)
+            if (edited.date > System.currentTimeMillis() && !edited.isCompleted) {
+                notifications.scheduleActivityNotification(edited, settingsManager.daysBeforeNotification.first())
+            } else {
+                notifications.cancelActivityNotification(edited.id)
+            }
         }
     }
 

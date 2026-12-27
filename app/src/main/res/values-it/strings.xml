@@ -256,6 +256,7 @@
 
     <!-- Activities -->
     <string name="new_activity">Nuova attività</string>
+    <string name="activity_date">Data</string>
     <string name="activity_type">Tipo di attività</string>
     <string name="description">Descrizione</string>
     <string name="empty_state_message">Nessuna attività registrata</string>
