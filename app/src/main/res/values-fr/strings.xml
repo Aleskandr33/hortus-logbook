@@ -1068,11 +1068,16 @@
     <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
     
     <!-- Advanced Rotation Advice -->
-    <string name="rotation_monoculture_detected">Monoculture %1$s détectée</string>
     <string name="rotation_bad_succession">Succession défavorable %1$s → %2$s</string>
-    <string name="rotation_general_advice">Pensez à la rotation des cultures pour préserver la santé du sol</string>
-    <string name="rotation_succession_advice">Après %1$s → %2$s</string>
-    <string name="rotation_change_family">Changer de famille (précédent : %1$s)</string>
+    <string name="rotation_never_cultivated">Aucune culture enregistrée sur cette parcelle</string>
+    <string name="rotation_current_crop">Culture en cours : %1$s</string>
+    <string name="rotation_last_crop">Dernière culture : %1$s (%2$s)</string>
+    <string name="rotation_resting">Au repos, aucune culture depuis %1$s (%2$s)</string>
+    <string name="rotation_too_soon">%1$s : retour trop rapide, en %2$s puis en %3$s (délai conseillé : %4$d ans)</string>
+    <string name="rotation_suggest_now">À semer ou planter maintenant : %1$s</string>
+    <string name="rotation_suggest_next">Pour l\'an prochain : %1$s</string>
+    <string name="rotation_waiting">À éviter pour l\'instant : %1$s</string>
+    <string name="rotation_waiting_item">%1$s (à partir de %2$s)</string>
     
     <!-- Explications de rotation basées sur les niveaux nutritionnels -->
     
@@ -1091,8 +1096,6 @@
     <string name="benefit_smooth_transition">Transition douce</string>
     
     <!-- Nom par défaut des parcelles -->
-    <string name="default_plot_name_card">Parcelle %1$d</string>
-    <string name="rotation_no_plots_title">Conseils de rotation généraux</string>
     
     <!-- Seasons -->
     <string name="season_spring">Printemps</string>

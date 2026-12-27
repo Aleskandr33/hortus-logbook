@@ -1092,11 +1092,16 @@
     <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
     
     <!-- Advanced Rotation Advice -->
-    <string name="rotation_monoculture_detected">Monokultur %1$s erkannt</string>
     <string name="rotation_bad_succession">Ungünstige Aufeinanderfolge %1$s → %2$s</string>
-    <string name="rotation_general_advice">Denken Sie an Fruchtfolge zur Erhaltung der Bodengesundheit</string>
-    <string name="rotation_succession_advice">Nach %1$s → %2$s</string>
-    <string name="rotation_change_family">Familie wechseln (vorher: %1$s)</string>
+    <string name="rotation_never_cultivated">Keine Kultur auf dieser Parzelle erfasst</string>
+    <string name="rotation_current_crop">Aktuelle Kultur: %1$s</string>
+    <string name="rotation_last_crop">Letzte Kultur: %1$s (%2$s)</string>
+    <string name="rotation_resting">In Ruhe, keine Kultur seit %1$s (%2$s)</string>
+    <string name="rotation_too_soon">%1$s: zu früh wieder angebaut, %2$s und dann %3$s (empfohlener Abstand: %4$d Jahre)</string>
+    <string name="rotation_suggest_now">Jetzt säen oder pflanzen: %1$s</string>
+    <string name="rotation_suggest_next">Für nächstes Jahr: %1$s</string>
+    <string name="rotation_waiting">Vorerst vermeiden: %1$s</string>
+    <string name="rotation_waiting_item">%1$s (ab %2$s)</string>
     
     <!-- Fruchtfolge-Erklärungen basierend auf Nährstoffebenen -->
     
@@ -1156,8 +1161,6 @@
     <string name="benefit_smooth_transition">Sanfter Übergang</string>
     
     <!-- Standard-Parzellennamen -->
-    <string name="default_plot_name_card">Parzelle %1$d</string>
-    <string name="rotation_no_plots_title">Allgemeine Fruchtfolge-Tipps</string>
 
     <!-- Yield by plant type statistics -->
     <string name="yield_by_plant_type">Ertrag nach Pflanzentyp</string>

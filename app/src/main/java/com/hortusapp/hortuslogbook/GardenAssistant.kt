@@ -3,10 +3,7 @@ package com.hortusapp.hortuslogbook
 import android.content.Context
 import com.hortusapp.hortuslogbook.constants.PeriodType
 import com.hortusapp.hortuslogbook.constants.ActivityType
-import com.hortusapp.hortuslogbook.constants.PlantFamily
 import com.hortusapp.hortuslogbook.constants.toLocalizedString
-import com.hortusapp.hortuslogbook.constants.getNutritionLevel
-import com.hortusapp.hortuslogbook.constants.NutritionLevel
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -24,6 +21,8 @@ class GardenAssistant(
     private val gardenActivityDao: GardenActivityDao,
     private val activityPlantAssociationDao: ActivityPlantAssociationDao,
     private val gardenPlotDao: GardenPlotDao,
+    private val gardenPlanDao: GardenPlanDao,
+    private val plantPlacementDao: PlantPlacementDao,
     private val plantProblemDao: PlantProblemDao,
     private val settingsManager: SettingsManager
 ) {
@@ -856,661 +855,139 @@ class GardenAssistant(
         return advice
     }
     
+    /**
+     * Rotation des cultures : une carte par parcelle existante, d'après les plantations et les
+     * semis en place déjà faits (voir [PlotRotation]).
+     */
     private suspend fun getRotationAdvice(): List<AdviceItem> {
-        val advice = mutableListOf<AdviceItem>()
-        
-        try {
-            // Get all plots with plantings in the last 5 years for better rotation analysis
-            val fiveYearsAgo = LocalDate.now().minusYears(5)
-            val fiveYearsAgoTimestamp = fiveYearsAgo.toEpochDay() * 24 * 60 * 60 * 1000
-            
-            val plotsWithPlantings = gardenRepository.getPlotsWithPlantings(fiveYearsAgoTimestamp)
-            
-            if (plotsWithPlantings.isEmpty()) {
-                // No planting data, give general rotation advice
-                advice.add(
-                    AdviceItem(
-                        title = context.getString(R.string.advice_rotation_title),
-                        description = context.getString(R.string.advice_rotation_desc),
-                        priority = AdvicePriority.LOW,
-                        type = AdviceType.ROTATION
-                    )
-                )
-                return advice
-            }
-            
-            // Data class to hold plot recommendation info for sorting
-            data class PlotRecommendationInfo(
-                val plotAnalysis: PlotRotationHistory,
-                val recommendation: PlantInfo,
-                val isCurrentlyEmpty: Boolean, // true = empty (current season), false = occupied (next year)
-                val sortOrder: Int // For fine-grained sorting within each category
-            )
-            
-            // Collect all plot recommendations with sorting information
-            val plotRecommendations = mutableListOf<PlotRecommendationInfo>()
-            
-            for (plotId in plotsWithPlantings) {
-                val plotAnalysis = analyzePlotRotationHistory(plotId, fiveYearsAgoTimestamp)
-                val recommendation = generatePlotRotationRecommendation(plotAnalysis)
-                
-                if (recommendation != null) {
-                    val lastPlanting = plotAnalysis.plantingHistory.firstOrNull()
-                    val isCurrentlyEmpty = lastPlanting?.yearsSinceNow?.let { it >= 1 } ?: true
-                    
-                    // Determine sort order within category (higher urgency = lower number = sorted first)
-                    val sortOrder = when {
-                        recommendation.name.startsWith("[URGENT]") -> 1
-                        recommendation.name.startsWith("[WARN]") -> 2
-                        recommendation.name.startsWith("[SPRING]") -> 3
-                        recommendation.name.startsWith("[SUMMER]") -> 4
-                        recommendation.name.startsWith("[AUTUMN]") -> 5
-                        recommendation.name.startsWith("[WINTER]") -> 6
-                        recommendation.name.startsWith("[TIP]") -> 7
-                        recommendation.name.startsWith("[PLAN]") -> 8
-                        else -> 9
-                    }
-                    
-                    plotRecommendations.add(
-                        PlotRecommendationInfo(
-                            plotAnalysis = plotAnalysis,
-                            recommendation = recommendation,
-                            isCurrentlyEmpty = isCurrentlyEmpty,
-                            sortOrder = sortOrder
-                        )
-                    )
-                }
-            }
-            
-            // Sort: Empty plots first (current season), then occupied plots (next year)
-            // Within each category, sort by urgency/season priority
-            val sortedRecommendations = plotRecommendations.sortedWith(
-                compareBy<PlotRecommendationInfo> { !it.isCurrentlyEmpty } // false (empty) before true (occupied)
-                    .thenBy { it.sortOrder } // Then by urgency/season within each category
-            )
-            
-            // Create AdviceItems from sorted recommendations
-            for (plotInfo in sortedRecommendations) {
-                val recommendation = plotInfo.recommendation
-                val plotAnalysis = plotInfo.plotAnalysis
-                
-                // Determine priority based on urgency indicators in the recommendation content
-                val advicePriority = when {
-                    recommendation.name.startsWith("[URGENT]") -> AdvicePriority.HIGH
-                    recommendation.name.startsWith("[WARN]") -> AdvicePriority.HIGH
-                    recommendation.name.startsWith("[TIP]") -> AdvicePriority.MEDIUM
-                    else -> AdvicePriority.LOW
-                }
+        val today = LocalDate.now()
+        val plots = gardenPlotDao.getAllPlots().first()
+        val activitiesByPlot = gardenRepository.getCropActivitiesOnPlots().groupBy { it.gardenPlotId?.toInt() }
+        val seedsById = seedRepository.getAllSeeds().first().associateBy { it.id }
+        val seedNamesByActivity = activityPlantAssociationDao.getAllActivitySeedAssociations().first()
+            .groupBy({ it.activityId }, { seedsById[it.seedId]?.name })
+        val perennialActivityIds = activityPlantAssociationDao.getAllActivityPerennialAssociations().first()
+            .map { it.activityId }.toSet()
+        // Une vivace dessinée est rattachée à la première parcelle du plan, où qu'elle soit posée :
+        // seule sa position dit dans quelle parcelle elle se trouve
+        val planIdByPlot = plots.associate { it.id to it.gardenPlanId }
+        val perennialPlacements = plantPlacementDao.getAllPlacements().first().filter { it.perennialId != null }
+        fun hasPerennialInside(plot: GardenPlot) = perennialPlacements.any {
+            planIdByPlot[it.gardenPlotId] == plot.gardenPlanId && PlotRotation.isInside(plot, it.xPosition, it.yPosition)
+        }
 
-                // Create individual card for this plot with clean title
-                advice.add(
-                    AdviceItem(
-                        title = plotAnalysis.plotName,
-                        description = recommendation.variety ?: recommendation.getDisplayName(),
-                        priority = advicePriority,
-                        type = AdviceType.ROTATION,
-                        plants = listOf(recommendation),
-                        isGroupedPlantActivity = false // Individual plot card
-                    )
+        data class PlotAnalysis(val plot: GardenPlot, val analysis: PlotRotation.Analysis, val hasPerennials: Boolean)
+
+        val analyses = plots.map { plot ->
+            // Les vivaces restent en place : elles n'entrent pas dans la rotation
+            val (perennialActivities, cropActivities) = activitiesByPlot[plot.id].orEmpty().partition {
+                it.id in perennialActivityIds && it.id !in seedNamesByActivity
+            }
+            val crops = cropActivities.map { activity ->
+                val seedNames = seedNamesByActivity[activity.id].orEmpty().filterNotNull()
+                PlotRotation.Crop(
+                    date = DateUtils.millisToLocalDate(activity.date),
+                    families = if (seedNames.isNotEmpty()) {
+                        seedNames.map { PlantFamilyFinder.ofPlant(it) }.toSet()
+                    } else PlantFamilyFinder.inText(activity.description)
                 )
             }
-            
-            if (advice.isEmpty()) {
-                // Fallback to general advice
-                advice.add(
-                    AdviceItem(
-                        title = context.getString(R.string.rotation_no_plots_title),
-                        description = context.getString(R.string.rotation_general_advice),
-                        priority = AdvicePriority.LOW,
-                        type = AdviceType.ROTATION
-                    )
-                )
-            }
-            
-        } catch (e: Exception) {
-            // Fallback to general rotation advice on error
-            advice.add(
+            PlotAnalysis(
+                plot, PlotRotation.analyze(crops, today),
+                perennialActivities.isNotEmpty() || hasPerennialInside(plot)
+            )
+        }
+
+        // Une parcelle jamais cultivée n'est utile que sur un plan dont on se sert, pas sur une
+        // copie de plan ; une parcelle de vivaces n'a pas de rotation
+        val plans = gardenPlanDao.getAllGardenPlans().first().associateBy { it.id }
+        val usedPlanIds = analyses.filter { it.analysis.status != PlotRotation.Status.NEVER_CULTIVATED }
+            .map { it.plot.gardenPlanId }.toSet()
+        val shown = analyses.filter {
+            it.analysis.status != PlotRotation.Status.NEVER_CULTIVATED ||
+                (!it.hasPerennials && (plans[it.plot.gardenPlanId]?.isDefault == true || it.plot.gardenPlanId in usedPlanIds))
+        }
+        if (shown.isEmpty()) {
+            return listOf(
                 AdviceItem(
-                    title = context.getString(R.string.rotation_no_plots_title),
-                    description = context.getString(R.string.rotation_general_advice),
+                    title = context.getString(R.string.advice_rotation_title),
+                    description = context.getString(R.string.advice_rotation_desc),
                     priority = AdvicePriority.LOW,
                     type = AdviceType.ROTATION
                 )
             )
         }
-        
-        return advice
-    }
-    
-    
-    // Rotation analysis data classes
-    data class PlotRotationHistory(
-        val plotId: Long,
-        val plotName: String,
-        val plantingHistory: List<PlantingRecord>,
-        val familyRotationMap: Map<PlantFamily, Long>, // Family -> last planting timestamp
-        val rotationScore: Int // 0-100, higher = more urgent rotation needed
-    )
-    
-    data class PlantingRecord(
-        val plantName: String,
-        val family: PlantFamily,
-        val plantingDate: Long,
-        val yearsSinceNow: Int
-    )
-    
-    private suspend fun analyzePlotRotationHistory(plotId: Long, sinceTimestamp: Long): PlotRotationHistory {
-        val plantingActivities = gardenRepository.getPlantingActivitiesForPlot(plotId, sinceTimestamp)
-        
-        val plotName = try {
-            val plot = gardenPlotDao.getPlotByIdDirect(plotId.toInt())
-            plot?.name ?: context.getString(R.string.default_plot_name_card, plotId)
-        } catch (e: Exception) {
-            context.getString(R.string.default_plot_name_card, plotId)
-        }
-        
-        val now = LocalDate.now()
-        val plantingHistory = mutableListOf<PlantingRecord>()
-        val familyLastPlanting = mutableMapOf<PlantFamily, Long>()
-        
-        // Process all planting activities for this plot
-        for (activity in plantingActivities) {
-            val foundFamilies = extractPlantFamiliesFromDescription(activity.description)
-            val plantingDate = activity.date
-            val plantingLocalDate = LocalDate.ofEpochDay(plantingDate / (24 * 60 * 60 * 1000))
-            val yearsSince = now.year - plantingLocalDate.year
-            
-            // Handle multiple families found in the same activity
-            foundFamilies.forEach { (plantName, family) ->
-                plantingHistory.add(
-                    PlantingRecord(
-                        plantName = plantName,
-                        family = family,
-                        plantingDate = plantingDate,
-                        yearsSinceNow = yearsSince
-                    )
+
+        val severalPlans = shown.map { it.plot.gardenPlanId }.distinct().size > 1
+        return shown
+            .sortedWith(
+                compareBy<PlotAnalysis> { it.analysis.status == PlotRotation.Status.OCCUPIED } // libres d'abord
+                    .thenBy { !it.analysis.hasProblem }
+                    .thenBy { it.plot.name }
+            )
+            .map { (plot, analysis, _) ->
+                val planName = plans[plot.gardenPlanId]?.name
+                AdviceItem(
+                    title = if (severalPlans && planName != null) "${plot.name} – $planName" else plot.name,
+                    description = describeRotation(analysis),
+                    priority = when {
+                        !analysis.hasProblem -> AdvicePriority.LOW
+                        analysis.status == PlotRotation.Status.OCCUPIED -> AdvicePriority.MEDIUM
+                        else -> AdvicePriority.HIGH
+                    },
+                    type = AdviceType.ROTATION
                 )
-                
-                // Track the most recent planting for each family
-                if (!familyLastPlanting.containsKey(family) || plantingDate > familyLastPlanting[family]!!) {
-                    familyLastPlanting[family] = plantingDate
-                }
             }
-        }
-        
-        // Calculate rotation score (0-100, higher = more urgent)
-        val rotationScore = calculateRotationUrgencyScore(familyLastPlanting, plantingHistory)
-        
-        return PlotRotationHistory(
-            plotId = plotId,
-            plotName = plotName,
-            plantingHistory = plantingHistory.sortedByDescending { it.plantingDate },
-            familyRotationMap = familyLastPlanting,
-            rotationScore = rotationScore
-        )
     }
-    
-    private fun calculateRotationUrgencyScore(
-        familyLastPlanting: Map<PlantFamily, Long>, 
-        plantingHistory: List<PlantingRecord>
-    ): Int {
-        if (familyLastPlanting.isEmpty()) return 0
-        
-        val now = LocalDate.now()
-        var score = 0
-        
-        // Check for families planted too recently (same family in consecutive years)
-        for ((_, lastPlantingTimestamp) in familyLastPlanting) {
-            val lastPlantingDate = LocalDate.ofEpochDay(lastPlantingTimestamp / (24 * 60 * 60 * 1000))
-            val yearsSinceLastPlanting = now.year - lastPlantingDate.year
 
-            when (yearsSinceLastPlanting) {
-                0 -> score += 50 // Same year - very urgent to rotate
-                1 -> score += 30 // Last year - urgent
-                2 -> score += 15 // 2 years ago - moderate urgency
-                // 3+ years is good for rotation
-            }
-        }
-        
-        // Check for mono-culture (same family repeatedly)
-        val recentFamilies = plantingHistory
-            .filter { it.yearsSinceNow <= 3 }
-            .map { it.family }
-        
-        val familyFrequency = recentFamilies.groupingBy { it }.eachCount()
-        val maxFrequency = familyFrequency.values.maxOrNull() ?: 0
-        
-        if (maxFrequency >= 3) {
-            score += 25 // Same family 3+ times in 3 years
-        }
-        
-        return minOf(100, score)
-    }
-    
-    /**
-     * Generate smart rotation advice for a specific plot
-     */
-    private fun generatePlotRotationRecommendation(
-        analysis: PlotRotationHistory
-    ): PlantInfo? {
-        if (analysis.plantingHistory.isEmpty()) return null
-        
-        val lastPlanting = analysis.plantingHistory.first()
-        val currentSeason = Season.getCurrentSeason()
-        
-        // Determine the most significant family for rotation advice
-        val significantFamily = determineMostSignificantFamily(analysis)
-        
-        return when {
-            // Case 1: Crop still in place (planted this year)
-            lastPlanting.yearsSinceNow == 0 -> {
-                generateNextYearRecommendation(significantFamily, analysis.plotName)
-            }
-            
-            // Case 2: Plot is free, advice for current season
-            lastPlanting.yearsSinceNow >= 1 -> {
-                generateCurrentSeasonRecommendation(significantFamily, currentSeason, analysis.plotName, analysis)
-            }
-            
-            else -> null
-        }
-    }
-    
-    /**
-     * Generate recommendation for next year when plot currently has crops
-     */
-    private fun generateNextYearRecommendation(currentFamily: PlantFamily, plotName: String): PlantInfo {
-        // Handle OTHER family case
-        if (currentFamily == PlantFamily.OTHER) {
-            return PlantInfo("[TIP] $plotName", context.getString(R.string.rotation_general_advice))
-        }
-
-        val recommendedFamilies = CropRotationHelper.getBestSuccessionFamilies(currentFamily)
-        val suggestedCrops = recommendedFamilies.flatMap {
-            CropRotationHelper.getSuitableCropsForFamilyAndSeason(it, Season.SPRING, context)
-        }.take(3)
-
-        val familyName = currentFamily.toLocalizedString(context)
-        val description = if (suggestedCrops.isNotEmpty()) {
-            // Concise format: "Après Solanacées → Haricot, Pois, Fève"
-            context.getString(R.string.rotation_succession_advice, familyName, suggestedCrops.joinToString(", "))
-        } else {
-            context.getString(R.string.rotation_change_family, familyName)
-        }
-
-        return PlantInfo("[PLAN] $plotName", description)
-    }
-    
-    /**
-     * Generate recommendation for current season
-     */
-    private fun generateCurrentSeasonRecommendation(
-        lastFamily: PlantFamily,
-        season: Season,
-        plotName: String,
-        analysis: PlotRotationHistory
-    ): PlantInfo {
-        val problems = detectRotationProblems(analysis)
-        val isUrgent = problems.isNotEmpty()
-
-        val tag = if (isUrgent) "[URGENT]" else when (season) {
-            Season.SPRING -> "[SPRING]"
-            Season.SUMMER -> "[SUMMER]"
-            Season.AUTUMN -> "[AUTUMN]"
-            Season.WINTER -> "[WINTER]"
-        }
-
-        // Build concise description
+    private fun describeRotation(analysis: PlotRotation.Analysis): String {
+        val occupied = analysis.status == PlotRotation.Status.OCCUPIED
+        val lastFamilies = analysis.lastFamilies.joinToString(", ") { it.toLocalizedString(context) }
         val lines = mutableListOf<String>()
 
-        // Line 1: what to plant now
-        if (lastFamily != PlantFamily.OTHER) {
-            val recommendedFamilies = CropRotationHelper.getBestSuccessionFamilies(lastFamily)
-            val seasonalCrops = recommendedFamilies.flatMap {
-                CropRotationHelper.getSuitableCropsForFamilyAndSeason(it, season, context)
-            }.take(3)
-
-            if (seasonalCrops.isNotEmpty()) {
-                lines.add(context.getString(
-                    R.string.rotation_succession_advice,
-                    lastFamily.toLocalizedString(context),
-                    seasonalCrops.joinToString(", ")
-                ))
-            } else {
-                lines.add(context.getString(R.string.rotation_change_family, lastFamily.toLocalizedString(context)))
-            }
-        } else {
-            lines.add(context.getString(R.string.rotation_general_advice))
+        lines += when {
+            analysis.lastYear == null -> context.getString(R.string.rotation_never_cultivated)
+            occupied -> context.getString(R.string.rotation_current_crop, lastFamilies)
+            analysis.isResting ->
+                context.getString(R.string.rotation_resting, analysis.lastYear.toString(), lastFamilies)
+            else -> context.getString(R.string.rotation_last_crop, analysis.lastYear.toString(), lastFamilies)
         }
-
-        // Line 2 (optional): problems detected
-        if (problems.isNotEmpty()) {
-            lines.add(problems.joinToString(" · "))
-        }
-
-        return PlantInfo("$tag $plotName", lines.joinToString("\n"))
-    }
-    
-    /**
-     * Detect rotation problems in plot history
-     */
-    private fun detectRotationProblems(analysis: PlotRotationHistory): List<String> {
-        val problems = mutableListOf<String>()
-        val recentHistory = analysis.plantingHistory.take(3) // Last 3 years
-        
-        // Detect monoculture (same family multiple times)
-        val familyCounts = recentHistory.groupingBy { it.family }.eachCount()
-        familyCounts.forEach { (family, count) ->
-            if (count >= 2) {
-                problems.add(
-                    context.getString(
-                        R.string.rotation_monoculture_detected,
-                        family.toLocalizedString(context)
-                    )
-                )
-            }
-        }
-        
-        // Detect bad successions
-        if (recentHistory.size >= 2) {
-            val current = recentHistory[0].family
-            val previous = recentHistory[1].family
-            
-            val familiesToAvoid = CropRotationHelper.getFamiliesToAvoid(previous)
-            if (current in familiesToAvoid) {
-                problems.add(
-                    context.getString(
-                        R.string.rotation_bad_succession,
-                        previous.toLocalizedString(context),
-                        current.toLocalizedString(context)
-                    )
-                )
-            }
-        }
-        
-        return problems
-    }
-    
-    /**
-     * Determine the most significant plant family for rotation advice
-     * when multiple families are present in the plot history
-     */
-    private fun determineMostSignificantFamily(analysis: PlotRotationHistory): PlantFamily {
-        if (analysis.plantingHistory.isEmpty()) return PlantFamily.OTHER
-        
-        // Get the most recent year's plantings
-        val mostRecentYear = analysis.plantingHistory.first().yearsSinceNow
-        val mostRecentPlantings = analysis.plantingHistory.filter { 
-            it.yearsSinceNow == mostRecentYear 
-        }
-        
-        // Count families in the most recent plantings
-        val familyCounts = mostRecentPlantings.groupBy { it.family }
-            .mapValues { (_, plantings) -> plantings.size }
-        
-        // Remove OTHER family from consideration if there are other families
-        val validFamilies = if (familyCounts.size > 1) {
-            familyCounts.filterKeys { it != PlantFamily.OTHER }
-        } else {
-            familyCounts
-        }
-        
-        if (validFamilies.isEmpty()) return PlantFamily.OTHER
-        
-        // If only one family, return it
-        if (validFamilies.size == 1) {
-            return validFamilies.keys.first()
-        }
-        
-        // Multiple families: prioritize by rotation impact
-        val prioritizedFamilies = listOf(
-            PlantFamily.SOLANACEAE,    // High impact on soil - most important for rotation
-            PlantFamily.BRASSICACEAE,  // Heavy feeders - important to rotate
-            PlantFamily.CUCURBITACEAE, // Heavy feeders - important to rotate
-            PlantFamily.CHENOPODIACEAE, // Heavy feeders - important to rotate  
-            PlantFamily.POACEAE,       // Grasses - important for soil structure
-            PlantFamily.FABACEAE,      // Nitrogen fixers - beneficial but less critical
-            PlantFamily.AMARANTHACEAE, // Pseudo-cereals - moderate impact
-            PlantFamily.POLYGONACEAE,  // Buckwheats - moderate impact
-            PlantFamily.APIACEAE,      // Light feeders - less impact
-            PlantFamily.ALLIUM,        // Soil improvers - less impact
-            PlantFamily.LAMIACEAE,     // Aromatics - beneficial but less critical
-            PlantFamily.ROSACEAE,      // Fruits - less critical for rotation
-            PlantFamily.ASTERACEAE     // Light feeders - least impact
-        )
-        
-        // Return the highest priority family that's present
-        for (family in prioritizedFamilies) {
-            if (family in validFamilies.keys) {
-                return family
-            }
-        }
-        
-        // Fallback: return the family with the most plantings
-        return validFamilies.maxByOrNull { it.value }?.key ?: PlantFamily.OTHER
-    }
-    
-    /**
-     * Extract all plant families from activity description by finding all matches
-     * with known plant names in PlantFamily definitions
-     * Returns a list of (plantName, family) pairs for multi-crop activities
-     */
-    private fun extractPlantFamiliesFromDescription(description: String): List<Pair<String, PlantFamily>> {
-        val foundPlants = mutableListOf<Pair<String, PlantFamily>>()
-        
-        // Find all known plant names within the description using word boundary matching
-        PlantFamily.entries.forEach { family ->
-            if (family != PlantFamily.OTHER) { // Skip OTHER family
-                family.plantNames.forEach { plantName ->
-                    if (isPlantNameInDescription(description, plantName)) {
-                        // Use the centralized getPlantFamily function to verify
-                        val detectedFamily = PlantFamily.getPlantFamily(plantName)
-                        if (detectedFamily != PlantFamily.OTHER) {
-                            foundPlants.add(Pair(plantName, detectedFamily))
-                        }
-                    }
-                }
-            }
-        }
-        
-        // Remove duplicates (same family found multiple times)
-        val uniqueFamilies = foundPlants.groupBy { it.second }
-            .map { (_, matches) -> matches.first() } // Take first match for each family
-        
-        // If multiple plants found, prioritize by family importance for rotation
-        if (uniqueFamilies.size > 1) {
-            val prioritizedFamilies = listOf(
-                PlantFamily.SOLANACEAE,    // High impact on soil
-                PlantFamily.BRASSICACEAE,  // Heavy feeders
-                PlantFamily.CUCURBITACEAE, // Heavy feeders
-                PlantFamily.CHENOPODIACEAE, // Heavy feeders
-                PlantFamily.POACEAE,       // Grasses - important for soil structure
-                PlantFamily.FABACEAE,      // Nitrogen fixers
-                PlantFamily.AMARANTHACEAE, // Pseudo-cereals
-                PlantFamily.POLYGONACEAE,  // Buckwheats
-                PlantFamily.APIACEAE,      // Light feeders
-                PlantFamily.ALLIUM,        // Soil improvers
-                PlantFamily.LAMIACEAE,     // Aromatics
-                PlantFamily.ROSACEAE,      // Fruits
-                PlantFamily.ASTERACEAE     // Light feeders
+        analysis.tooSoon.forEach {
+            lines += context.getString(
+                R.string.rotation_too_soon, it.family.toLocalizedString(context),
+                it.previousYear.toString(), it.year.toString(), PlotRotation.returnDelayYears(it.family)
             )
-            
-            // Sort by family priority and take the most important one
-            val sortedPlants = uniqueFamilies.sortedBy { (_, family) ->
-                val index = prioritizedFamilies.indexOf(family)
-                if (index == -1) Int.MAX_VALUE else index
-            }
-            
-            return listOf(sortedPlants.first())
         }
-        
-        // If no match found, return original description with OTHER family
-        return uniqueFamilies.ifEmpty {
-            listOf(Pair(description, PlantFamily.OTHER))
+        analysis.badSuccessions.forEach {
+            lines += context.getString(
+                R.string.rotation_bad_succession,
+                it.previous.toLocalizedString(context), it.next.toLocalizedString(context)
+            )
         }
-    }
-    
-    /**
-     * Check if a plant name is present in the description using improved matching
-     * Supports word boundaries, plural forms, and common variations
-     */
-    private fun isPlantNameInDescription(description: String, plantName: String): Boolean {
-        val normalizedDesc = description.lowercase().trim()
-        val normalizedPlant = plantName.lowercase().trim()
-        
-        // Direct word boundary match
-        val wordBoundaryPattern = "\\b${Regex.escape(normalizedPlant)}s?\\b".toRegex()
-        if (wordBoundaryPattern.containsMatchIn(normalizedDesc)) {
-            return true
+
+        val season = if (occupied) Season.SPRING else Season.getCurrentSeason()
+        val crops = analysis.suggestedFamilies
+            .flatMap { CropRotationHelper.getSuitableCropsForFamilyAndSeason(it, season, context).take(2) }
+            .distinct().take(4)
+        if (crops.isNotEmpty()) {
+            lines += context.getString(
+                if (occupied) R.string.rotation_suggest_next else R.string.rotation_suggest_now,
+                crops.joinToString(", ")
+            )
         }
-        
-        // Handle compound words (like "pomme de terre")
-        if (normalizedPlant.contains(" ")) {
-            // For compound names, check if all words are present nearby
-            val words = normalizedPlant.split(" ")
-            var lastIndex = -1
-            var allWordsFound = true
-            
-            for (word in words) {
-                val wordPattern = "\\b${Regex.escape(word)}s?\\b".toRegex()
-                val match = wordPattern.find(normalizedDesc, lastIndex + 1)
-                if (match != null) {
-                    lastIndex = match.range.last
-                } else {
-                    allWordsFound = false
-                    break
+        if (analysis.waiting.isNotEmpty()) {
+            lines += context.getString(
+                R.string.rotation_waiting,
+                analysis.waiting.joinToString(", ") {
+                    context.getString(
+                        R.string.rotation_waiting_item, it.family.toLocalizedString(context), it.allowedFrom.toString()
+                    )
                 }
-            }
-            
-            if (allWordsFound) {
-                return true
-            }
+            )
         }
-        
-        // Handle common variations and abbreviations
-        val variations = getPlantNameVariations(normalizedPlant)
-        return variations.any { variation ->
-            val variationPattern = "\\b${Regex.escape(variation)}s?\\b".toRegex()
-            variationPattern.containsMatchIn(normalizedDesc)
-        }
+        return lines.joinToString("\n")
     }
-    
-    /**
-     * Get common variations and abbreviations for plant names in all supported languages
-     */
-    private fun getPlantNameVariations(plantName: String): List<String> {
-        return when (plantName.lowercase()) {
-            "tomate" -> listOf("tomate", "tomates", "tomato", "tomatoes", "pomodoro", "pomodori", "tomate") // ES/PT: tomate
-            "tomato" -> listOf("tomato", "tomatoes", "tomate", "tomates", "pomodoro", "pomodori")
-            "pomodoro" -> listOf("pomodoro", "pomodori", "tomate", "tomates", "tomato", "tomatoes")
 
-            "poivron" -> listOf("poivron", "poivrons", "pepper", "peppers", "peperone", "peperoni", "paprika", "pimiento", "pimientos", "pimentão", "pimentões") // ES: pimiento, PT: pimentão
-            "pepper" -> listOf("pepper", "peppers", "poivron", "poivrons", "peperone", "peperoni", "paprika", "pimiento", "pimientos", "pimentão", "pimentões")
-            "peperone" -> listOf("peperone", "peperoni", "poivron", "poivrons", "pepper", "peppers", "paprika", "pimiento", "pimientos", "pimentão", "pimentões")
-            "paprika" -> listOf("paprika", "poivron", "poivrons", "pepper", "peppers", "peperone", "peperoni", "pimiento", "pimientos", "pimentão", "pimentões")
-            "pimiento" -> listOf("pimiento", "pimientos", "poivron", "poivrons", "pepper", "peppers", "peperone", "peperoni", "paprika", "pimentão", "pimentões")
-            "pimentão" -> listOf("pimentão", "pimentões", "poivron", "poivrons", "pepper", "peppers", "peperone", "peperoni", "paprika", "pimiento", "pimientos")
-
-            "aubergine" -> listOf("aubergine", "aubergines", "eggplant", "eggplants", "melanzana", "melanzane", "berenjena", "berenjenas", "berinjela", "berinjelas") // ES: berenjena, PT: berinjela
-            "eggplant" -> listOf("eggplant", "eggplants", "aubergine", "aubergines", "melanzana", "melanzane", "berenjena", "berenjenas", "berinjela", "berinjelas")
-            "melanzana" -> listOf("melanzana", "melanzane", "aubergine", "aubergines", "eggplant", "eggplants", "berenjena", "berenjenas", "berinjela", "berinjelas")
-            "berenjena" -> listOf("berenjena", "berenjenas", "aubergine", "aubergines", "eggplant", "eggplants", "melanzana", "melanzane", "berinjela", "berinjelas")
-            "berinjela" -> listOf("berinjela", "berinjelas", "aubergine", "aubergines", "eggplant", "eggplants", "melanzana", "melanzane", "berenjena", "berenjenas")
-
-            "pomme de terre" -> listOf("pomme de terre", "pommes de terre", "potato", "potatoes", "patata", "patate", "kartoffel", "kartoffeln", "papa", "papas", "batata", "batatas") // ES: papa/patata, PT: batata
-            "potato" -> listOf("potato", "potatoes", "pomme de terre", "pommes de terre", "patata", "patate", "kartoffel", "kartoffeln", "papa", "papas", "batata", "batatas")
-            "patata" -> listOf("patata", "patate", "pomme de terre", "pommes de terre", "potato", "potatoes", "kartoffel", "kartoffeln", "papa", "papas", "batata", "batatas")
-            "kartoffel" -> listOf("kartoffel", "kartoffeln", "pomme de terre", "pommes de terre", "potato", "potatoes", "patata", "patate", "papa", "papas", "batata", "batatas")
-            "papa" -> listOf("papa", "papas", "pomme de terre", "pommes de terre", "potato", "potatoes", "patata", "patate", "kartoffel", "kartoffeln", "batata", "batatas")
-            "batata" -> listOf("batata", "batatas", "pomme de terre", "pommes de terre", "potato", "potatoes", "patata", "patate", "kartoffel", "kartoffeln", "papa", "papas")
-
-            "chou" -> listOf("chou", "choux", "cabbage", "cabbages", "cavolo", "cavoli", "kohl", "col", "coles", "repolho", "repolhos") // ES: col, PT: repolho
-            "cabbage" -> listOf("cabbage", "cabbages", "chou", "choux", "cavolo", "cavoli", "kohl", "col", "coles", "repolho", "repolhos")
-            "cavolo" -> listOf("cavolo", "cavoli", "chou", "choux", "cabbage", "cabbages", "kohl", "col", "coles", "repolho", "repolhos")
-            "kohl" -> listOf("kohl", "chou", "choux", "cabbage", "cabbages", "cavolo", "cavoli", "col", "coles", "repolho", "repolhos")
-            "col" -> listOf("col", "coles", "chou", "choux", "cabbage", "cabbages", "cavolo", "cavoli", "kohl", "repolho", "repolhos")
-            "repolho" -> listOf("repolho", "repolhos", "chou", "choux", "cabbage", "cabbages", "cavolo", "cavoli", "kohl", "col", "coles")
-
-            "radis" -> listOf("radis", "radish", "radishes", "ravanello", "ravanelli", "radieschen", "rábano", "rábanos", "rabanete", "rabanetes") // ES: rábano, PT: rabanete
-            "radish" -> listOf("radish", "radishes", "radis", "ravanello", "ravanelli", "radieschen", "rábano", "rábanos", "rabanete", "rabanetes")
-            "ravanello" -> listOf("ravanello", "ravanelli", "radis", "radish", "radishes", "radieschen", "rábano", "rábanos", "rabanete", "rabanetes")
-            "radieschen" -> listOf("radieschen", "radis", "radish", "radishes", "ravanello", "ravanelli", "rábano", "rábanos", "rabanete", "rabanetes")
-            "rábano" -> listOf("rábano", "rábanos", "radis", "radish", "radishes", "ravanello", "ravanelli", "radieschen", "rabanete", "rabanetes")
-            "rabanete" -> listOf("rabanete", "rabanetes", "radis", "radish", "radishes", "ravanello", "ravanelli", "radieschen", "rábano", "rábanos")
-
-            "carotte" -> listOf("carotte", "carottes", "carrot", "carrots", "carota", "carote", "karotte", "karotten", "zanahoria", "zanahorias", "cenoura", "cenouras") // ES: zanahoria, PT: cenoura
-            "carrot" -> listOf("carrot", "carrots", "carotte", "carottes", "carota", "carote", "karotte", "karotten", "zanahoria", "zanahorias", "cenoura", "cenouras")
-            "carota" -> listOf("carota", "carote", "carotte", "carottes", "carrot", "carrots", "karotte", "karotten", "zanahoria", "zanahorias", "cenoura", "cenouras")
-            "karotte" -> listOf("karotte", "karotten", "carotte", "carottes", "carrot", "carrots", "carota", "carote", "zanahoria", "zanahorias", "cenoura", "cenouras")
-            "zanahoria" -> listOf("zanahoria", "zanahorias", "carotte", "carottes", "carrot", "carrots", "carota", "carote", "karotte", "karotten", "cenoura", "cenouras")
-            "cenoura" -> listOf("cenoura", "cenouras", "carotte", "carottes", "carrot", "carrots", "carota", "carote", "karotte", "karotten", "zanahoria", "zanahorias")
-
-            "haricot" -> listOf("haricot", "haricots", "bean", "beans", "fagiolo", "fagioli", "bohne", "bohnen", "judía", "judías", "alubia", "alubias", "feijão", "feijões") // ES: judía/alubia, PT: feijão
-            "bean" -> listOf("bean", "beans", "haricot", "haricots", "fagiolo", "fagioli", "bohne", "bohnen", "judía", "judías", "alubia", "alubias", "feijão", "feijões")
-            "fagiolo" -> listOf("fagiolo", "fagioli", "haricot", "haricots", "bean", "beans", "bohne", "bohnen", "judía", "judías", "alubia", "alubias", "feijão", "feijões")
-            "bohne" -> listOf("bohne", "bohnen", "haricot", "haricots", "bean", "beans", "fagiolo", "fagioli", "judía", "judías", "alubia", "alubias", "feijão", "feijões")
-            "judía" -> listOf("judía", "judías", "haricot", "haricots", "bean", "beans", "fagiolo", "fagioli", "bohne", "bohnen", "alubia", "alubias", "feijão", "feijões")
-            "alubia" -> listOf("alubia", "alubias", "haricot", "haricots", "bean", "beans", "fagiolo", "fagioli", "bohne", "bohnen", "judía", "judías", "feijão", "feijões")
-            "feijão" -> listOf("feijão", "feijões", "haricot", "haricots", "bean", "beans", "fagiolo", "fagioli", "bohne", "bohnen", "judía", "judías", "alubia", "alubias")
-
-            "petit pois" -> listOf("petit pois", "petits pois", "pois", "pea", "peas", "pisello", "piselli", "erbse", "erbsen", "guisante", "guisantes", "ervilha", "ervilhas") // ES: guisante, PT: ervilha
-            "pea" -> listOf("pea", "peas", "petit pois", "petits pois", "pois", "pisello", "piselli", "erbse", "erbsen", "guisante", "guisantes", "ervilha", "ervilhas")
-            "pisello" -> listOf("pisello", "piselli", "petit pois", "petits pois", "pois", "pea", "peas", "erbse", "erbsen", "guisante", "guisantes", "ervilha", "ervilhas")
-            "erbse" -> listOf("erbse", "erbsen", "petit pois", "petits pois", "pois", "pea", "peas", "pisello", "piselli", "guisante", "guisantes", "ervilha", "ervilhas")
-            "guisante" -> listOf("guisante", "guisantes", "petit pois", "petits pois", "pois", "pea", "peas", "pisello", "piselli", "erbse", "erbsen", "ervilha", "ervilhas")
-            "ervilha" -> listOf("ervilha", "ervilhas", "petit pois", "petits pois", "pois", "pea", "peas", "pisello", "piselli", "erbse", "erbsen", "guisante", "guisantes")
-
-            "courgette" -> listOf("courgette", "courgettes", "zucchini", "zucchinis", "zucchina", "zucchine", "calabacín", "calabacines", "abobrinha", "abobrinhas") // ES: calabacín, PT: abobrinha
-            "zucchini" -> listOf("zucchini", "zucchinis", "courgette", "courgettes", "zucchina", "zucchine", "calabacín", "calabacines", "abobrinha", "abobrinhas")
-            "zucchina" -> listOf("zucchina", "zucchine", "courgette", "courgettes", "zucchini", "zucchinis", "calabacín", "calabacines", "abobrinha", "abobrinhas")
-            "calabacín" -> listOf("calabacín", "calabacines", "courgette", "courgettes", "zucchini", "zucchinis", "zucchina", "zucchine", "abobrinha", "abobrinhas")
-            "abobrinha" -> listOf("abobrinha", "abobrinhas", "courgette", "courgettes", "zucchini", "zucchinis", "zucchina", "zucchine", "calabacín", "calabacines")
-
-            "concombre" -> listOf("concombre", "concombres", "cucumber", "cucumbers", "cetriolo", "cetrioli", "gurke", "gurken", "pepino", "pepinos") // ES/PT: pepino
-            "cucumber" -> listOf("cucumber", "cucumbers", "concombre", "concombres", "cetriolo", "cetrioli", "gurke", "gurken", "pepino", "pepinos")
-            "cetriolo" -> listOf("cetriolo", "cetrioli", "concombre", "concombres", "cucumber", "cucumbers", "gurke", "gurken", "pepino", "pepinos")
-            "gurke" -> listOf("gurke", "gurken", "concombre", "concombres", "cucumber", "cucumbers", "cetrioli", "cetrioli", "pepino", "pepinos")
-            "pepino" -> listOf("pepino", "pepinos", "concombre", "concombres", "cucumber", "cucumbers", "cetriolo", "cetrioli", "gurke", "gurken")
-
-            "pastèque" -> listOf("pastèque", "pastèques", "watermelon", "watermelons", "anguria", "angurie", "wassermelone", "wassermelonen", "sandía", "sandías", "melancia", "melancias") // ES: sandía, PT: melancia
-            "watermelon" -> listOf("watermelon", "watermelons", "pastèque", "pastèques", "anguria", "angurie", "wassermelone", "wassermelonen", "sandía", "sandías", "melancia", "melancias")
-            "anguria" -> listOf("anguria", "angurie", "pastèque", "pastèques", "watermelon", "watermelons", "wassermelone", "wassermelonen", "sandía", "sandías", "melancia", "melancias")
-            "wassermelone" -> listOf("wassermelone", "wassermelonen", "pastèque", "pastèques", "watermelon", "watermelons", "anguria", "angurie", "sandía", "sandías", "melancia", "melancias")
-            "sandía" -> listOf("sandía", "sandías", "pastèque", "pastèques", "watermelon", "watermelons", "anguria", "angurie", "wassermelone", "wassermelonen", "melancia", "melancias")
-            "melancia" -> listOf("melancia", "melancias", "pastèque", "pastèques", "watermelon", "watermelons", "anguria", "angurie", "wassermelone", "wassermelonen", "sandía", "sandías")
-
-            "laitue" -> listOf("laitue", "laitues", "lettuce", "lettuces", "salade", "salades", "lattuga", "lattughe", "salat", "lechuga", "lechugas", "alface", "alfaces") // ES: lechuga, PT: alface
-            "lettuce" -> listOf("lettuce", "lettuces", "laitue", "laitues", "salade", "salades", "lattuga", "lattughe", "salat", "lechuga", "lechugas", "alface", "alfaces")
-            "lattuga" -> listOf("lattuga", "lattughe", "laitue", "laitues", "lettuce", "lettuces", "salade", "salades", "salat", "lechuga", "lechugas", "alface", "alfaces")
-            "salat" -> listOf("salat", "laitue", "laitues", "lettuce", "lettuces", "salade", "salades", "lattuga", "lattughe", "lechuga", "lechugas", "alface", "alfaces")
-            "lechuga" -> listOf("lechuga", "lechugas", "laitue", "laitues", "lettuce", "lettuces", "salade", "salades", "lattuga", "lattughe", "salat", "alface", "alfaces")
-            "alface" -> listOf("alface", "alfaces", "laitue", "laitues", "lettuce", "lettuces", "salade", "salades", "lattuga", "lattughe", "salat", "lechuga", "lechugas")
-
-            "épinard" -> listOf("épinard", "épinards", "spinach", "spinaci", "spinat", "espinaca", "espinacas", "espinafre", "espinafres") // ES: espinaca, PT: espinafre
-            "spinach" -> listOf("spinach", "épinard", "épinards", "spinaci", "spinat", "espinaca", "espinacas", "espinafre", "espinafres")
-            "spinaci" -> listOf("spinaci", "épinard", "épinards", "spinach", "spinat", "espinaca", "espinacas", "espinafre", "espinafres")
-            "spinat" -> listOf("spinat", "épinard", "épinards", "spinach", "spinaci", "espinaca", "espinacas", "espinafre", "espinafres")
-            "espinaca" -> listOf("espinaca", "espinacas", "épinard", "épinards", "spinach", "spinaci", "spinat", "espinafre", "espinafres")
-            "espinafre" -> listOf("espinafre", "espinafres", "épinard", "épinards", "spinach", "spinaci", "spinat", "espinaca", "espinacas")
-
-            "oignon" -> listOf("oignon", "oignons", "onion", "onions", "cipolla", "cipolle", "zwiebel", "zwiebeln", "cebolla", "cebollas", "cebola", "cebolas") // ES: cebolla, PT: cebola
-            "onion" -> listOf("onion", "onions", "oignon", "oignons", "cipolla", "cipolle", "zwiebel", "zwiebeln", "cebolla", "cebollas", "cebola", "cebolas")
-            "cipolla" -> listOf("cipolla", "cipolle", "oignon", "oignons", "onion", "onions", "zwiebel", "zwiebeln", "cebolla", "cebollas", "cebola", "cebolas")
-            "zwiebel" -> listOf("zwiebel", "zwiebeln", "oignon", "oignons", "onion", "onions", "cipolla", "cipolle", "cebolla", "cebollas", "cebola", "cebolas")
-            "cebolla" -> listOf("cebolla", "cebollas", "oignon", "oignons", "onion", "onions", "cipolla", "cipolle", "zwiebel", "zwiebeln", "cebola", "cebolas")
-            "cebola" -> listOf("cebola", "cebolas", "oignon", "oignons", "onion", "onions", "cipolla", "cipolle", "zwiebel", "zwiebeln", "cebolla", "cebollas")
-
-            "ail" -> listOf("ail", "garlic", "aglio", "knoblauch", "ajo", "alho") // ES: ajo, PT: alho
-            "garlic" -> listOf("garlic", "ail", "aglio", "knoblauch", "ajo", "alho")
-            "aglio" -> listOf("aglio", "ail", "garlic", "knoblauch", "ajo", "alho")
-            "knoblauch" -> listOf("knoblauch", "ail", "garlic", "aglio", "ajo", "alho")
-            "ajo" -> listOf("ajo", "ail", "garlic", "aglio", "knoblauch", "alho")
-            "alho" -> listOf("alho", "ail", "garlic", "aglio", "knoblauch", "ajo")
-
-            else -> listOf(plantName) // Return the original name if no variations defined
-        }
-    }
-    
     // Helpers
     
     private fun isDateInPeriod(today: LocalDate, startDate: LocalDate, endDate: LocalDate): Boolean {

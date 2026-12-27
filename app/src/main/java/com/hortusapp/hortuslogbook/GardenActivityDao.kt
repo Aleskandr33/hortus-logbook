@@ -172,22 +172,15 @@ interface GardenActivityDao {
     """)
     suspend fun markActivityAsCompleted(activityId: Long, completedDate: Long)
     
+    // Une activité garde l'identifiant de sa parcelle même après la suppression de celle-ci
+    // (l'historique est conservé) : ne retenir que les parcelles qui existent encore
     @Query("""
-        SELECT * FROM activities 
-        WHERE type = 'PLANTING' 
-        AND garden_plot_id = :plotId
-        AND date >= :sinceDate
+        SELECT * FROM activities
+        WHERE type IN (:activityTypes)
+        AND garden_plot_id IN (SELECT id FROM garden_plots)
         ORDER BY date DESC
     """)
-    suspend fun getPlantingActivitiesForPlot(plotId: Long, sinceDate: Long): List<GardenActivity>
-    
-    @Query("""
-        SELECT DISTINCT garden_plot_id FROM activities 
-        WHERE type = 'PLANTING' 
-        AND garden_plot_id IS NOT NULL
-        AND date >= :sinceDate
-    """)
-    suspend fun getPlotsWithPlantings(sinceDate: Long): List<Long>
+    suspend fun getActivitiesOnExistingPlots(activityTypes: List<String>): List<GardenActivity>
 
     // --- Achats (phase 9.5) ---
 

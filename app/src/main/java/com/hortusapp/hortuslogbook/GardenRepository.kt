@@ -61,12 +61,11 @@ class GardenRepository(
             endDate = endDate
         )
     
-    // Methods needed for rotation advice
-    suspend fun getPlotsWithPlantings(sinceDate: Long): List<Long> =
-        gardenActivityDao.getPlotsWithPlantings(sinceDate)
-        
-    suspend fun getPlantingActivitiesForPlot(plotId: Long, sinceDate: Long): List<GardenActivity> =
-        gardenActivityDao.getPlantingActivitiesForPlot(plotId, sinceDate)
+    /** Plantations et semis en place, pour la rotation des cultures. */
+    suspend fun getCropActivitiesOnPlots(): List<GardenActivity> =
+        gardenActivityDao.getActivitiesOnExistingPlots(
+            listOf(ActivityType.PLANTING.storageKey, ActivityType.SOWING.storageKey)
+        )
 
     // --- Achats (phase 9.5) ---
 

@@ -729,11 +729,16 @@
     <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
     
     <!-- Advanced Rotation Advice -->
-    <string name="rotation_monoculture_detected">Monocultivo %1$s detectado</string>
     <string name="rotation_bad_succession">Sucesión desfavorable %1$s → %2$s</string>
-    <string name="rotation_general_advice">Considera la rotación de cultivos para mantener la salud del suelo</string>
-    <string name="rotation_succession_advice">Después de %1$s → %2$s</string>
-    <string name="rotation_change_family">Cambiar de familia (anterior: %1$s)</string>
+    <string name="rotation_never_cultivated">Ningún cultivo registrado en esta parcela</string>
+    <string name="rotation_current_crop">Cultivo actual: %1$s</string>
+    <string name="rotation_last_crop">Último cultivo: %1$s (%2$s)</string>
+    <string name="rotation_resting">En descanso, sin cultivo desde %1$s (%2$s)</string>
+    <string name="rotation_too_soon">%1$s: regreso demasiado rápido, en %2$s y luego en %3$s (intervalo aconsejado: %4$d años)</string>
+    <string name="rotation_suggest_now">Para sembrar o plantar ahora: %1$s</string>
+    <string name="rotation_suggest_next">Para el próximo año: %1$s</string>
+    <string name="rotation_waiting">Evitar por ahora: %1$s</string>
+    <string name="rotation_waiting_item">%1$s (a partir de %2$s)</string>
     
     <!-- Rotation explanations based on nutrition levels -->
     
@@ -752,8 +757,6 @@
     <string name="benefit_smooth_transition">Transición suave</string>
     
     <!-- Plot default naming -->
-    <string name="default_plot_name_card">Parcela %1$d</string>
-    <string name="rotation_no_plots_title">Consejo General de Rotación</string>
     
     <!-- Seasons -->
     <string name="season_spring">Primavera</string>

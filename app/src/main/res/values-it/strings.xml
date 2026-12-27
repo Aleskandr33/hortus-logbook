@@ -1106,11 +1106,16 @@
     <string name="plants_count_with_date">%1$d %2$s, %3$s</string>
     
     <!-- Advanced Rotation Advice -->
-    <string name="rotation_monoculture_detected">Monocoltura %1$s rilevata</string>
     <string name="rotation_bad_succession">Successione sfavorevole %1$s → %2$s</string>
-    <string name="rotation_general_advice">Pensate alla rotazione delle colture per preservare la salute del suolo</string>
-    <string name="rotation_succession_advice">Dopo %1$s → %2$s</string>
-    <string name="rotation_change_family">Cambiare famiglia (precedente: %1$s)</string>
+    <string name="rotation_never_cultivated">Nessuna coltura registrata su questo appezzamento</string>
+    <string name="rotation_current_crop">Coltura in corso: %1$s</string>
+    <string name="rotation_last_crop">Ultima coltura: %1$s (%2$s)</string>
+    <string name="rotation_resting">A riposo, nessuna coltura dal %1$s (%2$s)</string>
+    <string name="rotation_too_soon">%1$s: ritorno troppo rapido, nel %2$s e poi nel %3$s (intervallo consigliato: %4$d anni)</string>
+    <string name="rotation_suggest_now">Da seminare o piantare ora: %1$s</string>
+    <string name="rotation_suggest_next">Per il prossimo anno: %1$s</string>
+    <string name="rotation_waiting">Da evitare per ora: %1$s</string>
+    <string name="rotation_waiting_item">%1$s (dal %2$s)</string>
     
     <!-- Spiegazioni di rotazione basate sui livelli nutrizionali -->
     
@@ -1170,8 +1175,6 @@
     <string name="benefit_smooth_transition">Transizione morbida</string>
     
     <!-- Nome predefinito delle parcelle -->
-    <string name="default_plot_name_card">Parcella %1$d</string>
-    <string name="rotation_no_plots_title">Consigli di rotazione generali</string>
 
     <!-- Yield by plant type statistics -->
     <string name="yield_by_plant_type">Resa per tipo di pianta</string>

@@ -59,7 +59,7 @@ object DateUtils {
         return getDatesForPeriod(startDate, endDate)
     }
     
-    private fun millisToLocalDate(millis: Long): LocalDate {
+    fun millisToLocalDate(millis: Long): LocalDate {
         return Instant.ofEpochMilli(millis)
             .atZone(ZoneId.systemDefault())
             .toLocalDate()

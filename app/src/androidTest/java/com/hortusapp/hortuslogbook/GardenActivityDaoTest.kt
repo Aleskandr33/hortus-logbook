@@ -150,4 +150,28 @@ class GardenActivityDaoTest {
         val all = dao.getAllActivities().first()
         assertEquals(3, all.size)
     }
+
+    /** Une parcelle supprimée ne doit plus apparaître dans l'onglet Rotation de l'assistant. */
+    @Test
+    fun getActivitiesOnExistingPlots_ignoresDeletedPlots() = runTest {
+        val planId = database.gardenPlanDao()
+            .insertGardenPlan(GardenPlan(name = "Jardin", widthCm = 500, heightCm = 300)).toInt()
+        suspend fun plot(name: String): Long = database.gardenPlotDao().insertPlot(
+            GardenPlot(gardenPlanId = planId, name = name, shapeKey = "RECTANGLE",
+                xPosition = 0f, yPosition = 0f, widthCm = 100, heightCm = 100)
+        )
+        val kept = plot("A")
+        val deleted = plot("B")
+        dao.insertActivity(GardenActivity(typeKey = "PLANTING", date = 2000L, description = "Tomate", gardenPlotId = kept))
+        dao.insertActivity(GardenActivity(typeKey = "SOWING", date = 2000L, description = "Chou", gardenPlotId = deleted))
+        dao.insertActivity(GardenActivity(typeKey = "HARVEST", date = 2000L, description = "Tomate", gardenPlotId = kept))
+        suspend fun plotIds() = dao.getActivitiesOnExistingPlots(listOf("PLANTING", "SOWING")).map { it.gardenPlotId }
+        assertEquals(setOf(kept, deleted), plotIds().toSet())
+
+        database.gardenPlotDao().deletePlot(database.gardenPlotDao().getPlotByIdDirect(deleted.toInt())!!)
+
+        assertEquals(listOf<Long?>(kept), plotIds())
+        // L'activité reste dans l'historique
+        assertEquals(3, dao.getAllActivities().first().size)
+    }
 }
